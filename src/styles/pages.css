@@ -10,8 +10,8 @@
   display: flex;
   flex-direction: column;
   min-height: min(calc(100svh - 108px), 1000px);
-  padding-top: clamp(32px, 7.5vh, 110px);
-  padding-bottom: clamp(20px, 4vh, 56px);
+  padding-top: clamp(24px, 11vh, 140px);
+  padding-bottom: clamp(20px, 15vh, 170px);
   overflow: hidden;
   background: var(--bg);
 }
@@ -50,7 +50,6 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   width: fit-content;
   max-width: calc(100% - 2 * clamp(20px, 5vw, 40px));
   margin-inline: auto;
@@ -77,8 +76,10 @@
 }
 
 /* Live strategies sit inside the hero, over the dimmed digit cloud. */
+/* Title block sits near the header; the chart card rests lower, at least this far below. */
 .home-hero__strategies {
-  margin-top: clamp(36px, 7vh, 88px);
+  margin-top: auto;
+  padding-top: clamp(36px, 7vh, 88px);
 }
 
 
@@ -1748,7 +1749,7 @@ summary:hover .more-toggle::before {
 @media (max-width: 960px) {
   .home-hero {
     min-height: 0;
-    padding-top: 48px;
+    padding-top: 24px;
     padding-bottom: 56px;
   }
 
@@ -1757,7 +1758,8 @@ summary:hover .more-toggle::before {
   }
 
   .home-hero__strategies {
-    margin-top: 72px;
+    margin-top: 0;
+    padding-top: 72px;
   }
 
   .section-head h2,
