@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHead from "../components/SectionHead.astro";
 import MemberCard from "../components/MemberCard.astro";
 import AsciiArt from "../components/AsciiArt.astro";
-import FundCards from "../components/fund/FundCards.jsx";
+import FundLines from "../components/fund/FundLines.jsx";
 import {
   getHomeContent,
   getLatestBlogPosts,
@@ -18,7 +18,9 @@ import { LIVE_FUNDS, byLiveOrder } from "../lib/funds";
 import { SITE_URL, absoluteUrl } from "../lib/site";
 
 const home = await getHomeContent();
-const posts = await getLatestBlogPosts(3);
+const posts = await getLatestBlogPosts(6);
+const featuredPosts = posts.slice(0, 2);
+const morePosts = posts.slice(2);
 const teams = await getTeams();
 const council = teams.find((team) => toContentSlug(team.id) === "executives")?.data.members ?? [];
 const trophies = (await gettrophies()).map((entry) => entry.data);
@@ -48,50 +50,66 @@ const schema = [
   <section class="home-hero">
     <div class="home-hero__bg" aria-hidden="true"><AsciiArt variant="cloud" seed={5} /></div>
     <div class="wrap home-hero__inner">
-      <div class="home-hero__halo" aria-hidden="true"></div>
-      <h1 class="home-hero__title">{home.hero.title[0]}<br /> {home.hero.title[1]}</h1>
-      <p class="home-hero__sub">{home.hero.sub}</p>
+      <h1 class="home-hero__title">{home.hero.title.join(" ")}</h1>
       <div class="home-hero__actions">
-        <a class="btn btn--navy" href="/blog/">Explore the research</a>
-        <a class="btn btn--cream" href="/join/">Join QUARCC <span class="arrow">→</span></a>
+        <a class="btn btn--cream btn--glow" href="/join/">Join QUARCC</a>
+        <a class="btn btn--navy" href="/blog/">Explore the research <span class="arrow">↗</span></a>
       </div>
     </div>
 
-    <div class="strategies">
-      <div class="strategies__head">
-        <h2>{home.strategies.title}</h2>
-        <a class="strategies__all" href="/paper-fund/">All strategies <span class="arrow">→</span></a>
-      </div>
-      <FundCards client:visible portfolios={funds} variant="compact" />
+    <div class="wrap home-hero__strategies">
+      <FundLines client:visible portfolios={funds} />
     </div>
   </section>
 
   <section class="section home-research" aria-labelledby="research-title">
-    <div class="home-research__art" aria-hidden="true"><AsciiArt variant="logo" seed={7} align="center" /></div>
     <div class="wrap">
-      <SectionHead id="research-title" title={home.research.title} sub={home.research.sub} />
-      <div class="grid grid-3">
-        {posts.map((post) => (
-          <a class="card research-card" href={postUrl(post.id)}>
-            <p class="label">{post.data.category}</p>
-            <h3>{post.data.title}</h3>
-            <p>{post.data.description}</p>
-            <span class="research-card__path">{post.data.label ?? toContentSlug(post.id)}/ <span class="arrow">→</span></span>
+      <SectionHead id="research-title" title={home.research.title} sub={home.research.sub}>
+        <a class="btn btn--cream" href="/blog/">Read our research</a>
+      </SectionHead>
+      <div class="grid grid-2">
+        {featuredPosts.map((post, index) => (
+          <a class="card paper-card" href={postUrl(post.id)}>
+            <div class="paper-card__art" aria-hidden="true"><AsciiArt variant="field" seed={index + 3} /></div>
+            <div class="paper-card__body">
+              <p class="label label--muted">{post.data.category}</p>
+              <h3>{post.data.title}</h3>
+              <div class="paper-card__foot">
+                <p>{post.data.description}</p>
+                <span class="btn btn--navy btn--sm">Read</span>
+              </div>
+            </div>
           </a>
         ))}
       </div>
-      <a class="btn btn--navy research-more" href="/blog/">Explore the research</a>
+      {morePosts.length ? (
+        <ul class="paper-list" role="list">
+          {morePosts.map((post) => (
+            <li>
+              <a href={postUrl(post.id)}>
+                <span class="paper-list__cat">{post.data.category}</span>
+                <span class="paper-list__title">{post.data.title}</span>
+                <span class="paper-list__go" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   </section>
 
   <section class="section home-compete" aria-labelledby="compete-title">
     <div class="wrap">
-      <SectionHead id="compete-title" title={home.compete.title} sub={home.compete.sub} />
-      <div class="compete">
+      <SectionHead id="compete-title" title={home.compete.title} sub={home.compete.sub}>
+        <a class="btn btn--navy" href="/trophies/">All trophies <span class="arrow">↗</span></a>
+      </SectionHead>
+      <div class="panel compete">
         {featured ? (
           <a class="compete__feature" href="/trophies/">
+            <div class="compete__art" aria-hidden="true"><AsciiArt variant="logo" seed={9} align="center" /></div>
+            <p class="label">Featured result</p>
             <h3>{featured.title}</h3>
-            <p>{featured.summary} {featured.categories.length ? `Categories: ${featured.categories.join(", ")}.` : ""}</p>
+            <p class="compete__summary">{featured.summary} {featured.categories.length ? `Categories: ${featured.categories.join(", ")}.` : ""}</p>
             {featured.highlights.length ? (
               <dl class="compete__stats">
                 {featured.highlights.map((item) => (
@@ -124,7 +142,9 @@ const schema = [
 
   <section class="section home-people" aria-labelledby="people-title">
     <div class="wrap">
-      <SectionHead id="people-title" title={home.people.title} sub={home.people.sub} />
+      <SectionHead id="people-title" title={home.people.title} sub={home.people.sub}>
+        <a class="btn btn--navy" href="/teams/">Meet the teams <span class="arrow">↗</span></a>
+      </SectionHead>
       <div class="grid grid-4">
         {council.map((member) => <MemberCard {...member} />)}
       </div>

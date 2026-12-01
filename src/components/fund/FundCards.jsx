@@ -59,39 +59,8 @@ function stats(portfolio) {
   };
 }
 
-function oneDecimal(value) {
-  return signed(value, 1);
-}
-
-export default function FundCards({ portfolios: initial, variant = "feature" }) {
+export default function FundCards({ portfolios: initial }) {
   const portfolios = useLivePortfolios(initial);
-
-  if (variant === "compact") {
-    return (
-      <div className="fc-compact">
-        {portfolios.map((portfolio, index) => {
-          const s = stats(portfolio);
-          return (
-            <a key={portfolio.slug} className="fc-mini" href={`/paper-fund/${portfolio.slug}/`}>
-              <div className={`fc-mini__panel ${index % 2 ? "is-lilac" : ""}`}>
-                <div className="fc-mini__top">
-                  <span className="fc-mini__ret">
-                    {oneDecimal(s.ytd)}
-                    <small>YTD</small>
-                  </span>
-                </div>
-                <AreaChart daily={s.daily} width={560} height={150} tone={index % 2 ? "lilac" : "purple"} dot glyph={7} />
-              </div>
-              <strong className="fc-mini__name">{displayName(portfolio.name)}</strong>
-              <span className="fc-mini__meta">
-                Sharpe {num(s.sharpe, 2)} · {s.asset} · {s.names ?? NA} names
-              </span>
-            </a>
-          );
-        })}
-      </div>
-    );
-  }
 
   return (
     <div className="fc-feature">

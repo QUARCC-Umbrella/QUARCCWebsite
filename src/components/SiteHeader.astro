@@ -5,10 +5,16 @@ const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.ur
 const isActive = (href: string) => path.startsWith(href);
 ---
 
+<div class="announce">
+  <span class="pulse-dot" aria-hidden="true"></span>
+  <span><strong>Two paper funds are live</strong><span class="announce__extra"> · marked daily against live prices</span></span>
+  <a href="/paper-fund/">See strategies <span aria-hidden="true">↗</span></a>
+</div>
+
 <header class="site-header" data-site-header>
   <div class="site-header__inner">
     <a href="/" class="site-logo" aria-label="QUARCC home">
-      <img src="/quarcc-logo.png" alt="QUARCC" width="84" height="56" />
+      <img src="/quarcc-logo.png" alt="QUARCC" width="60" height="40" />
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       {NAV.map((item) => (
@@ -17,7 +23,7 @@ const isActive = (href: string) => path.startsWith(href);
         </a>
       ))}
     </nav>
-    <a href="/join/" class="site-header__cta" aria-current={isActive("/join/") ? "page" : undefined}>
+    <a href="/join/" class="site-header__cta btn--glow" aria-current={isActive("/join/") ? "page" : undefined}>
       Join QUARCC
     </a>
     <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>

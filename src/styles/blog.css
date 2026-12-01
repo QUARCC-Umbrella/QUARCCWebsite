@@ -2,7 +2,7 @@
 
 .post-hero {
   position: relative;
-  padding: 180px 0 48px;
+  padding: 96px 0 48px;
   overflow: hidden;
 }
 
@@ -14,7 +14,7 @@
   width: 1200px;
   height: 700px;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(178, 68, 208, 0.16), rgba(178, 68, 208, 0));
+  background: radial-gradient(closest-side, rgba(178, 68, 208, 0.064), rgba(178, 68, 208, 0));
   pointer-events: none;
 }
 
@@ -57,7 +57,7 @@
   margin: 0 0 40px;
   padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 20px;
   background: rgba(239, 230, 214, 0.025);
   display: grid;
   place-items: center;
@@ -185,7 +185,7 @@
 .blog-prose a {
   color: #d58bec;
   text-decoration: underline;
-  text-decoration-color: rgba(178, 68, 208, 0.45);
+  text-decoration-color: rgba(239, 230, 214, 0.22);
   text-underline-offset: 3px;
 }
 
@@ -213,7 +213,7 @@
   overflow-x: auto;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: rgba(8, 12, 28, 0.6);
+  background: rgba(10, 8, 12, 0.6);
 }
 
 .blog-prose pre code {

@@ -15,7 +15,7 @@ const community = [
     <div class="site-footer__grid">
       <div class="site-footer__brand">
         <a href="/" aria-label="QUARCC home">
-          <img src="/quarcc-logo.png" alt="QUARCC" width="84" height="56" loading="lazy" />
+          <img src="/quarcc-logo.png" alt="QUARCC" width="72" height="48" loading="lazy" />
         </a>
         <p>The community that builds the top quant projects in Montreal.</p>
       </div>
@@ -31,7 +31,7 @@ const community = [
         <h2 id="footer-community">Community</h2>
         <ul>
           {community.map((item) => (
-            <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a></li>
+            <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label} <span aria-hidden="true">↗</span></a></li>
           ))}
         </ul>
       </nav>
@@ -46,8 +46,9 @@ const community = [
     </div>
     <div class="site-footer__bottom">
       <span>© {year} QUARCC · {SITE_FULL_NAME}</span>
-      <span class="mono">Made in Montréal</span>
+      <span class="site-footer__meta">
+        <span class="mono"><span class="pulse-dot" aria-hidden="true"></span>Made in Montréal</span>
+      </span>
     </div>
   </div>
-  <div class="site-footer__mark" aria-hidden="true">QUARCC</div>
 </footer>

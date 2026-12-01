@@ -54,7 +54,7 @@ const schema = [
     <div class="wrap">
       {live.length ? (
         <>
-          <FundCards client:load portfolios={live} variant="feature" />
+          <FundCards client:load portfolios={live} />
           <div class="fxi funds-table">
             <FundIndex client:load portfolios={live} />
           </div>

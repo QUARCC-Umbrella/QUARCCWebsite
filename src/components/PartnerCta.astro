@@ -1,4 +1,5 @@
 ---
+import AsciiArt from "./AsciiArt.astro";
 import { CONTACT, PARTNER_MAILTO } from "../lib/site";
 
 const offers = [
@@ -10,29 +11,36 @@ const offers = [
 
 <section class="partner" aria-labelledby="partner-title">
   <div class="wrap">
-    <div class="partner__box">
-      <div>
-        <h2 id="partner-title">We filter the signal<br />from the noise</h2>
+    <div class="panel partner__box">
+      <div class="partner__main">
+        <div class="partner__art" aria-hidden="true"><AsciiArt variant="logo" seed={11} align="center" /></div>
+        <p class="label">Partner with us</p>
+        <h2 id="partner-title">We filter the signal <br />from the noise</h2>
         <p class="partner__lead">
           Hire students with practical experience. Get first access to our résumé book, guest-judge a
           competition, or fund a research grant.
         </p>
         <div class="partner__actions">
-          <a class="btn btn--cream" href={PARTNER_MAILTO}>Partner with QUARCC</a>
-          <a class="btn btn--ghost" href={`mailto:${CONTACT.email}`}>{CONTACT.email} <span class="arrow">→</span></a>
+          <a class="btn btn--cream" href={PARTNER_MAILTO}>Partner with QUARCC <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href={`mailto:${CONTACT.email}`}>{CONTACT.email} <span class="arrow">↗</span></a>
         </div>
       </div>
-      <ol class="partner__list">
-        {offers.map(([title, body], index) => (
-          <li>
-            <span class="num">{String(index + 1).padStart(2, "0")}</span>
-            <div>
-              <strong>{title}</strong>
-              <span>{body}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div class="partner__side">
+        <div class="partner__row partner__row--head">
+          <span>What we offer</span>
+        </div>
+        <ol class="partner__list" role="list">
+          {offers.map(([title, body], index) => (
+            <li class="partner__row">
+              <span class="num">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <strong>{title}</strong>
+                <span>{body}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </div>
 </section>

@@ -1096,7 +1096,7 @@ a.fxi-row:hover .fxi-name strong {
      content and hides the edge once the table is scrolled to its end. */
   .fx-scroll {
     background:
-      linear-gradient(to left, var(--bg, #0a060e) 40%, rgba(10, 6, 14, 0)) right center / 24px 100% no-repeat local,
-      radial-gradient(farthest-side at 100% 50%, rgba(178, 68, 208, 0.28), rgba(178, 68, 208, 0)) right center / 14px 100% no-repeat scroll;
+      linear-gradient(to left, var(--bg, #08060a) 40%, rgba(5, 4, 6, 0)) right center / 24px 100% no-repeat local,
+      radial-gradient(farthest-side at 100% 50%, rgba(178, 68, 208, 0.112), rgba(178, 68, 208, 0)) right center / 14px 100% no-repeat scroll;
   }
 }

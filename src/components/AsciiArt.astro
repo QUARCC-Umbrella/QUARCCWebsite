@@ -3,7 +3,7 @@
 //   variant="logo"  – the QUARCC logo as ASCII (inner-page hero backgrounds)
 //   variant="cloud" – the home hero's digit clouds, redrawn from a density map
 //   variant="field" – faint digit noise (blog thumbnails)
-// "logo" and "cloud" animate: glyphs fade in, brightness waves drift across, and a
+// All variants are drawn dim, as texture behind the type. "logo" and "cloud" animate: glyphs fade in, brightness waves drift across, and a
 // few characters re-roll every tick. Motion stops for prefers-reduced-motion.
 interface Props {
   variant?: "logo" | "cloud" | "field";
@@ -98,7 +98,7 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
 
   async function buildLogo(canvas: HTMLCanvasElement, width: number, height: number): Promise<Art | null> {
     const img = await loadImage(LOGO_SRC);
-    const style: Style = { font: `13px "Geist Mono", ui-monospace, monospace`, color: "rgb(170, 140, 190)", cw: 7.8, ch: 13.3, level: 0.72 };
+    const style: Style = { font: `13px "Geist Mono", ui-monospace, monospace`, color: "rgb(196, 178, 206)", cw: 7.8, ch: 13.3, level: 0.6 };
     // Fit the logo inside the canvas without stretching, so a shorter box shrinks
     // the art instead of slicing it.
     const drawW = Math.min(width, height * LOGO_ASPECT);
@@ -239,7 +239,7 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
 
   async function buildCloud(canvas: HTMLCanvasElement, width: number, height: number): Promise<Art> {
     const img = await loadImage(CLOUD_SRC);
-    const style: Style = { font: `10px "Geist Mono", ui-monospace, monospace`, color: "rgb(204, 190, 222)", cw: CLOUD.cw, ch: CLOUD.ch, level: 1 };
+    const style: Style = { font: `10px "Geist Mono", ui-monospace, monospace`, color: "rgb(214, 204, 222)", cw: CLOUD.cw, ch: CLOUD.ch, level: 0.5 };
     const seed = Number(canvas.dataset.seed) || 1;
     const cols = Math.ceil(width / CLOUD.cw);
     const rows = Math.ceil(height / CLOUD.ch);
@@ -382,7 +382,7 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
         const dx = x / cols - gx;
         const dy = y / rows - gy;
         const glow = Math.max(0, 1 - Math.sqrt(dx * dx * 1.6 + dy * dy) * 1.9);
-        const a = 0.05 + glow * 0.13 + rand() * 0.04;
+        const a = 0.03 + glow * 0.09 + rand() * 0.03;
         ctx.fillStyle = `rgba(199, 173, 208, ${a.toFixed(3)})`;
         const glyph = rand() < 0.85 ? DIGITS[Math.floor(rand() * 10)] : " .+-x="[Math.floor(rand() * 6)];
         ctx.fillText(glyph, x * cw, y * ch);

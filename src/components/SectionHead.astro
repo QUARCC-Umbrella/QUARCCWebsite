@@ -7,17 +7,20 @@ interface Props {
 }
 
 const { title, sub, id, align = "center" } = Astro.props;
+const hasAction = Astro.slots.has("default");
 ---
 
 <div class:list={["section-head", { "section-head--top": align === "top" }]}>
-  <h2 id={id}>
-    {title.map((line, index) => (
-      <>
-        {index ? <>{" "}<br /></> : null}
-        {line}
-      </>
-    ))}
-  </h2>
-  {sub ? <p>{sub}</p> : <span></span>}
-  <slot />
+  <div class="section-head__text">
+    <h2 id={id}>
+      {title.map((line, index) => (
+        <>
+          {index ? <>{" "}<br /></> : null}
+          {line}
+        </>
+      ))}
+    </h2>
+    {sub ? <p>{sub}</p> : null}
+  </div>
+  {hasAction ? <div class="section-head__action"><slot /></div> : null}
 </div>
