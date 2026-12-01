@@ -4,7 +4,6 @@ import { NA, dayMonth, shortDate, longDate } from "./format.js";
 
 const DAY_MS = 864e5;
 const RANGES = [
-  { key: "1W", days: 7 },
   { key: "1M", days: 30 },
   { key: "1Y", days: 365.25 },
   { key: "3Y", days: 3 * 365.25 },
