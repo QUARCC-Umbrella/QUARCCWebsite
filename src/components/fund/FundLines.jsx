@@ -1,13 +1,17 @@
 import { useMemo, useRef, useState } from "react";
+import AsciiFill from "./AsciiFill.jsx";
 import useLivePortfolios from "./useLivePortfolios.js";
 import { displayName, longDate, signed } from "./format.js";
 
-// Every live fund on one chart: cumulative return over the last 12 months, each line
+// Every live fund on one chart: cumulative return over the last WINDOW_MONTHS months, each line
 // rebased to 0% at the start of the window so they share an axis. Hovering the chart
-// highlights the line nearest the pointer and names it; the pills below do the same.
+// highlights the line nearest the pointer and names it in a tooltip.
+// Each line has the dimmed ASCII fill beneath it, as on the earlier fund cards.
 
-const COLORS = ["#c86ae4", "#e6d6ee", "#d07ab0", "#9b86f0", "#e8b27a"];
-const YEAR_MS = 365.25 * 864e5;
+// The first two match the original fund cards (purple, lilac).
+const COLORS = ["#c45be0", "#d9c4e2", "#d07ab0", "#9b86f0", "#e8b27a"];
+// How far back the chart reaches, in calendar months from the latest mark.
+const WINDOW_MONTHS = 3;
 // SVG user units; the chart stretches to its box (strokes don't scale).
 const W = 1000;
 const H = 300;
@@ -45,7 +49,9 @@ function useChart(portfolios) {
     const all = portfolios.map(rawSeries);
     const end = Math.max(...all.map((s) => (s.length ? s[s.length - 1].t : -Infinity)));
     if (!Number.isFinite(end)) return null;
-    const start = end - YEAR_MS;
+    const from = new Date(end);
+    from.setUTCMonth(from.getUTCMonth() - WINDOW_MONTHS);
+    const start = from.getTime();
 
     const series = portfolios.map((portfolio, index) => {
       const rows = all[index];
@@ -74,9 +80,8 @@ function useChart(portfolios) {
 
     for (const s of series) {
       s.line = s.points.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.r).toFixed(1)}`).join("");
-      s.area = s.points.length
-        ? `${s.line}L${x(s.points[s.points.length - 1].t).toFixed(1)},${H}L${x(s.points[0].t).toFixed(1)},${H}Z`
-        : "";
+      // Fractions of the chart box, for the ASCII fill canvas.
+      s.fill = s.points.map((p) => [x(p.t) / W, y(p.r) / H]);
       s.last = s.points[s.points.length - 1]?.r;
     }
 
@@ -88,13 +93,11 @@ export default function FundLines({ portfolios: initial }) {
   const portfolios = useLivePortfolios(initial);
   const chart = useChart(portfolios);
   const box = useRef(null);
-  // hover: pointer over the chart; focus: a pill is hovered or focused.
   const [hover, setHover] = useState(null);
-  const [focus, setFocus] = useState(null);
 
   if (!chart) return null;
   const { series, t0, t1, y } = chart;
-  const active = hover?.index ?? focus;
+  const active = hover?.index ?? null;
 
   function onMove(event) {
     const rect = box.current?.getBoundingClientRect();
@@ -127,7 +130,6 @@ export default function FundLines({ portfolios: initial }) {
         <a className="btn btn--navy btn--sm" href="/paper-fund/">
           All live strategies <span className="arrow">↗</span>
         </a>
-        <span className="fl__caption">Cumulative return · last 12 months</span>
       </div>
 
       <div
@@ -136,25 +138,20 @@ export default function FundLines({ portfolios: initial }) {
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
         role="img"
-        aria-label={`Live funds, cumulative return over the last 12 months: ${summary}.`}
+        aria-label={`Live funds, cumulative return over the last ${WINDOW_MONTHS} months: ${summary}.`}
       >
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            {series.map((s, index) => (
-              <linearGradient key={s.slug} id={`fl-fill-${index}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor={s.color} stopOpacity="0.16" />
-                <stop offset="1" stopColor={s.color} stopOpacity="0" />
-              </linearGradient>
-            ))}
-          </defs>
-          {series.map((s, index) => (
-            <path
-              key={`a-${s.slug}`}
-              d={s.area}
-              fill={`url(#fl-fill-${index})`}
-              opacity={active === null || active === index ? 1 : 0.15}
+        {series.map((s, index) =>
+          s.fill.length >= 2 ? (
+            <AsciiFill
+              key={`f-${s.slug}`}
+              points={s.fill}
+              color={s.color}
+              size={7}
+              className={`fl__fill ${active === null || active === index ? "" : "is-dim"}`}
             />
-          ))}
+          ) : null,
+        )}
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
           {series.map((s, index) => (
             <path
               key={`l-${s.slug}`}
@@ -192,31 +189,6 @@ export default function FundLines({ portfolios: initial }) {
           </>
         ) : null}
       </div>
-
-      <div className="fl__axis" aria-hidden="true">
-        <span>{longDate(iso(t0))}</span>
-        <span>{longDate(iso(t0 + (t1 - t0) / 2))}</span>
-        <span>{longDate(iso(t1))}</span>
-      </div>
-
-      <ul className="fl__pills" role="list">
-        {series.map((s, index) => (
-          <li key={s.slug}>
-            <a
-              className={`fl__pill ${active === index ? "is-active" : ""}`}
-              href={`/paper-fund/${s.slug}/`}
-              onMouseEnter={() => setFocus(index)}
-              onMouseLeave={() => setFocus(null)}
-              onFocus={() => setFocus(index)}
-              onBlur={() => setFocus(null)}
-            >
-              <i style={{ background: s.color }} />
-              {s.name}
-              <span className="arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
