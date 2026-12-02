@@ -1,0 +1,65 @@
+---
+// Home page: a slowly scrolling ribbon of companies where members have been placed.
+// Logos are white-on-transparent WebP at 2x their display size (Public/images/placements/);
+// w and h are the display size in CSS px. Companies without a usable logo file show their
+// mark next to the name, or just the name.
+type Placement = { name: string; file?: string; w?: number; h?: number; label?: boolean };
+
+const PLACEMENTS: Placement[] = [
+  { name: "Squarepoint", file: "squarepoint", w: 126, h: 30 },
+  { name: "Mackenzie Investments", file: "mackenzie", w: 122, h: 34 },
+  { name: "Lockheed Martin", file: "lockheed", w: 159, h: 24 },
+  { name: "TMX Group", file: "tmx", w: 41, h: 36 },
+  { name: "Capital One", file: "capitalone", w: 84, h: 30 },
+  { name: "MIT", file: "mit", w: 53, h: 28 },
+  { name: "Shopify", file: "shopify", w: 112, h: 32 },
+  { name: "Eurex Clearing", file: "ec", w: 36, h: 36, label: true },
+  { name: "PwC", file: "pwc", w: 74, h: 36 },
+  { name: "Casgrain & Company", file: "casgrain", w: 73, h: 32 },
+  { name: "National Bank of Canada", file: "nbc", w: 104, h: 36 },
+  { name: "Autodesk", file: "autodesk", w: 194, h: 20 },
+  { name: "NORD/LB", file: "nordlb", w: 72, h: 24 },
+  { name: "Intact", file: "intact", w: 79, h: 34 },
+  { name: "BNP Paribas", file: "bnp", w: 38, h: 36 },
+  { name: "AlgoConnect Technologies", file: "algoconnect", w: 150, h: 20 },
+  { name: "Inovia Capital", file: "inovia", w: 124, h: 26 },
+  { name: "Fidelity Investments Canada", file: "fidelityca", w: 110, h: 26 },
+  { name: "Flagstar Bank", file: "flagstar", w: 96, h: 34 },
+  { name: "RBC", file: "rbc", w: 30, h: 40 },
+  { name: "Bastion", file: "bastion", w: 48, h: 24, label: true },
+  { name: "Hilt", file: "hilt", w: 21, h: 32, label: true },
+  { name: "Abstract", file: "abstract", w: 134, h: 24 },
+  { name: "Subliminal Labs", file: "subliminal", w: 28, h: 28, label: true },
+  { name: "Dendrometric", file: "dendrometric", w: 172, h: 20 },
+];
+---
+
+<section class="placements" aria-labelledby="placements-title">
+  <div class="wrap">
+    <h2 class="placements__title" id="placements-title">Past placements</h2>
+  </div>
+  <div class="placements__viewport">
+    <div class="placements__track">
+      {[0, 1].map((copy) => (
+        // The second copy makes the loop seamless; screen readers only get the first.
+        <ul class="placements__list" role="list" aria-hidden={copy ? "true" : undefined}>
+          {PLACEMENTS.map((p) => (
+            <li class="placements__item">
+              {p.file ? (
+                <img
+                  src={`/images/placements/${p.file}.webp`}
+                  alt={p.label || copy ? "" : p.name}
+                  width={p.w}
+                  height={p.h}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : null}
+              {p.label ? <span class="placements__name">{p.name}</span> : null}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>

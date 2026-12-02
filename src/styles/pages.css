@@ -274,6 +274,110 @@
 }
 
 
+/* ---- Placements ribbon (PlacementsRibbon.astro) ---- */
+
+.placements {
+  padding: 8px 0 72px;
+}
+
+.placements__title {
+  margin: 0 0 28px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text-soft);
+}
+
+/* Edge to edge, fading out at both sides. */
+.placements__viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Two identical lists side by side; moving left by half the track loops seamlessly. */
+.placements__track {
+  display: flex;
+  width: max-content;
+  animation: placements-scroll 92s linear infinite;
+}
+
+.placements__viewport:hover .placements__track {
+  animation-play-state: paused;
+}
+
+.placements__list {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+  margin: 0;
+  padding: 0 72px 0 0;
+  list-style: none;
+}
+
+.placements__item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  opacity: 0.62;
+  transition: opacity 0.2s ease;
+}
+
+.placements__item:hover {
+  opacity: 1;
+}
+
+.placements__item img {
+  display: block;
+}
+
+.placements__name {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+@keyframes placements-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Reduced motion: no scrolling; the list can be swiped instead and the copy is hidden. */
+@media (prefers-reduced-motion: reduce) {
+  .placements__viewport {
+    overflow-x: auto;
+  }
+
+  .placements__track {
+    animation: none;
+  }
+
+  .placements__list[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .placements {
+    padding-bottom: 48px;
+  }
+
+  .placements__list {
+    gap: 48px;
+    padding-right: 48px;
+  }
+
+  .placements__item {
+    transform: scale(0.85);
+  }
+}
+
 /* ---- Research ---- */
 
 .paper-card {

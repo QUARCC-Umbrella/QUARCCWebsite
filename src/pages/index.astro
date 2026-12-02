@@ -7,6 +7,7 @@ import ThumbArt from "../components/ThumbArt.astro";
 import FundLines from "../components/fund/FundLines.jsx";
 import OfferSection from "../components/OfferSection.astro";
 import GlobePanel from "../components/GlobePanel.astro";
+import PlacementsRibbon from "../components/PlacementsRibbon.astro";
 import {
   getAboutContent,
   getHomeContent,
@@ -83,6 +84,8 @@ const schema = [
     </dl>
     <GlobePanel slot="aside" />
   </OfferSection>
+
+  <PlacementsRibbon />
 
   <section class="section home-research" aria-labelledby="research-title">
     <div class="wrap">
