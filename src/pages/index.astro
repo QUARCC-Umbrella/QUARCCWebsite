@@ -35,6 +35,30 @@ const funds = (await getPortfolios())
   .filter((portfolio) => LIVE_FUNDS.includes(portfolio.slug))
   .sort(byLiveOrder);
 
+// The hero chart only draws the last 3 months of daily marks (FundLines' WINDOW_MONTHS), so it gets
+// just those, with a month to spare, instead of each fund's full record and holdings. The full data
+// made the page about 600 KB bigger, which held up the hero cloud and the dots under the lines.
+type Mark = { date: string; fund: number };
+const dailyOf = (fund: (typeof funds)[number]): Mark[] =>
+  ((fund.factsheet as { series?: { daily?: Mark[] } } | undefined)?.series?.daily ?? []).filter(
+    (mark) => typeof mark?.date === "string" && Number.isFinite(mark.fund),
+  );
+const latestMark = Math.max(...funds.flatMap((fund) => dailyOf(fund).map((mark) => Date.parse(mark.date))));
+const chartFrom = new Date(Number.isFinite(latestMark) ? latestMark : Date.now());
+chartFrom.setUTCMonth(chartFrom.getUTCMonth() - 4);
+const heroFunds = funds.map((fund) => ({
+  id: fund.id,
+  slug: fund.slug,
+  name: fund.name,
+  factsheet: {
+    series: {
+      daily: dailyOf(fund)
+        .filter((mark) => Date.parse(mark.date) >= chartFrom.getTime())
+        .map(({ date, fund: value }) => ({ date, fund: value })),
+    },
+  },
+}));
+
 const schema = [
   {
     "@type": "WebPage",
@@ -67,8 +91,16 @@ const schema = [
     </div>
 
     <div class="home-hero__strategies">
-      <FundLines client:visible portfolios={funds} />
+      <!-- client:idle: the lines and their dots are painted without React (server markup plus
+           the prepaint script below), so React can wait until the hero cloud has drawn. -->
+      <FundLines client:idle portfolios={heroFunds} />
     </div>
+    <script>
+      // Paint the dots under the fund lines now, from the server-rendered markup; React redraws
+      // the same thing once it has loaded.
+      import { prepaintFills } from "../components/fund/asciiFillDraw.js";
+      prepaintFills();
+    </script>
   </section>
 
   <OfferSection offer={about.offer} headingId="offer-title" cards={false} class="home-offer">

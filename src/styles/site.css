@@ -1401,7 +1401,7 @@ a.card:hover {
   mask-image: var(--ascii-wave);
   animation: ascii-wave 16s linear infinite;
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.25s ease;
 }
 
 /* The dot cloud is painted in one pass, then faded in as a whole. */

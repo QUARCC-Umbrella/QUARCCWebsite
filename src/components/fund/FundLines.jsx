@@ -138,7 +138,8 @@ function useChart(portfolios) {
         s.under = `${s.line}L${last},${bottom}L${first},${bottom}Z`;
       }
       // Fractions of the chart box, for the ASCII fill canvas.
-      s.fill = s.points.map((p) => [x(p.t) / W, y(p.r) / H]);
+      // Rounded: it is also written into the page for the pre-React paint (AsciiFill prepaint).
+      s.fill = s.points.map((p) => [+(x(p.t) / W).toFixed(4), +(y(p.r) / H).toFixed(4)]);
       s.last = s.points[s.points.length - 1]?.r;
     }
 
@@ -338,6 +339,7 @@ export default function FundLines({ portfolios: initial }) {
               color={s.color}
               size={7}
               dots
+              prepaint
               className={`fl__fill ${active === null || active === index ? "" : "is-dim"}`}
             />
           ) : null,
