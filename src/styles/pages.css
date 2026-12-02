@@ -277,11 +277,11 @@
 /* ---- Placements ribbon (PlacementsRibbon.astro) ---- */
 
 .placements {
-  padding: 8px 0 72px;
+  padding: 8px 0 58px;
 }
 
 .placements__title {
-  margin: 0 0 28px;
+  margin: 0 0 14px;
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 400;
@@ -289,11 +289,81 @@
   color: var(--text-soft);
 }
 
-/* Edge to edge, fading out at both sides. */
+/* Edge to edge, fading out over the outer third on each side (eased, so the fade has no hard start). */
 .placements__viewport {
+  --fade: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 8%,
+    rgba(0, 0, 0, 0.3) 16%,
+    rgba(0, 0, 0, 0.65) 25%,
+    #000 36%,
+    #000 64%,
+    rgba(0, 0, 0, 0.65) 75%,
+    rgba(0, 0, 0, 0.3) 84%,
+    rgba(0, 0, 0, 0.08) 92%,
+    transparent 100%
+  );
+
+  position: relative;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  /* Room above and below so blurred logos aren't clipped. */
+  padding: 14px 0;
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+/* Progressive blur in the fade zones: stacked backdrop blurs, each stronger one masked
+   closer to the edge, so logos soften gradually as they fade out. */
+.placements__blur {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 36%;
+  pointer-events: none;
+}
+
+.placements__blur--l {
+  left: 0;
+}
+
+.placements__blur--r {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.placements__blur i {
+  position: absolute;
+  inset: 0;
+}
+
+.placements__blur i:nth-child(1) {
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 45%, transparent 100%);
+}
+
+.placements__blur i:nth-child(2) {
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent 75%);
+  mask-image: linear-gradient(90deg, #000 30%, transparent 75%);
+}
+
+.placements__blur i:nth-child(3) {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(90deg, #000 15%, transparent 55%);
+  mask-image: linear-gradient(90deg, #000 15%, transparent 55%);
+}
+
+.placements__blur i:nth-child(4) {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 35%);
+  mask-image: linear-gradient(90deg, #000 0%, transparent 35%);
 }
 
 /* Two identical lists side by side; moving left by half the track loops seamlessly. */
@@ -358,6 +428,11 @@
     animation: none;
   }
 
+  /* The blur layers would scroll away with the row here; the fade alone is enough. */
+  .placements__blur {
+    display: none;
+  }
+
   .placements__list[aria-hidden="true"] {
     display: none;
   }
@@ -365,7 +440,7 @@
 
 @media (max-width: 640px) {
   .placements {
-    padding-bottom: 48px;
+    padding-bottom: 34px;
   }
 
   .placements__list {
