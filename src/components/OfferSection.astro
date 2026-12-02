@@ -1,7 +1,8 @@
 ---
 // "Lectures, workshops, social events and research": the section heading and the four offer
 // cards, from src/content/about. Shown under the home hero and on About and Sponsor (which pass
-// their panels in as the slot); every copy looks the same.
+// their panels in as the slot). The home page also passes an "aside" (the globe panel), which
+// sits to the right of the heading, a "stats" slot under the heading, and hides the cards.
 import SectionHead from "./SectionHead.astro";
 
 interface Props {
@@ -12,25 +13,43 @@ interface Props {
   };
   /** id for the heading; must be unique on the page. */
   headingId: string;
+  /** Show the four activity cards (the home page shows only the heading and globe). */
+  cards?: boolean;
   class?: string;
 }
 
-const { offer, headingId, class: extra } = Astro.props;
+const { offer, headingId, cards = true, class: extra } = Astro.props;
 ---
 
 <section class:list={["section about-offer", extra]} aria-labelledby={headingId}>
   <div class="wrap">
-    <SectionHead id={headingId} title={offer.title} sub={offer.sub} />
-    <div class="grid grid-4 offer-cards">
-      {
-        offer.cards.map((card) => (
-          <article class="card">
-            <h3>{card.title}</h3>
-            <p>{card.body}</p>
-          </article>
-        ))
-      }
-    </div>
+    {
+      Astro.slots.has("aside") ? (
+        <div class="offer-intro">
+          <div class="offer-intro__text">
+            <SectionHead id={headingId} title={offer.title} sub={offer.sub} />
+            <slot name="stats" />
+          </div>
+          <slot name="aside" />
+        </div>
+      ) : (
+        <SectionHead id={headingId} title={offer.title} sub={offer.sub} />
+      )
+    }
+    {
+      cards ? (
+        <div class="grid grid-4 offer-cards">
+          {
+            offer.cards.map((card) => (
+              <article class="card">
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      ) : null
+    }
     <slot />
   </div>
 </section>

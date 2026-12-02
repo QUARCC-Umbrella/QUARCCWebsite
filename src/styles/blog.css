@@ -1,8 +1,8 @@
-/* Blog post page (/blog/[slug]/). Index-page styles live in pages.css. */
+/* Blog post page (/research/[slug]/). Index-page styles live in pages.css. */
 
 .post-hero {
   position: relative;
-  padding: 96px 0 48px;
+  padding: 136px 0 72px;
   overflow: hidden;
 }
 
@@ -18,29 +18,68 @@
   pointer-events: none;
 }
 
+/* Blurred, dimmed copy of the post's thumbnail behind the title; it fades out into the page
+   at the bottom so the hero image and body start on plain background. */
+.post-hero__art {
+  position: absolute;
+  inset: -60px -40px 0;
+  opacity: 0.4;
+  filter: blur(42px) saturate(1.15);
+  transform: translateZ(0);
+  -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+  pointer-events: none;
+}
+
+.post-hero__art .thumb-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Centred header: title, lead, tags, then category and dates. */
 .post-hero__inner {
   position: relative;
-  max-width: 920px;
-  margin-left: max(calc((100% - var(--wrap)) / 2), clamp(20px, 5vw, 40px));
+  max-width: 960px;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .post-title {
-  margin-top: 18px;
+  margin: 0;
   font-size: clamp(42px, 6vw, 68px);
-  line-height: 1;
+  line-height: 1.04;
   letter-spacing: var(--serif-tracking);
+  text-wrap: balance;
 }
 
 .post-lead {
-  margin-top: 26px;
-  max-width: 760px;
+  margin: 44px auto 0;
+  max-width: 720px;
+  text-wrap: pretty;
   font-size: 19px;
   line-height: 1.5;
   color: rgba(239, 230, 214, 0.72);
 }
 
 .post-tags {
-  margin-top: 26px;
+  margin-top: 32px;
+  justify-content: center;
+}
+
+.post-hero .post-meta {
+  margin: 22px 0 0;
+}
+
+@media (max-width: 640px) {
+  .post-hero {
+    padding: 88px 0 48px;
+  }
+
+  .post-lead {
+    margin-top: 32px;
+    font-size: 17px;
+  }
 }
 
 .post-tags .chip {

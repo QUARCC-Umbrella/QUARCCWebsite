@@ -8,8 +8,8 @@ import { NA, displayName, longDate, pct, signed } from "./format.js";
 // nearest line's closest mark and shows, from the start of the window to that mark, the return
 // and the annualised volatility. Clicking opens that fund's page (on touch, the
 // first tap shows the tooltip and a second tap on the same line opens it).
-// Each line has the dimmed ASCII fill beneath it, as on the earlier fund cards, over a solid
-// background-coloured area that hides the hero's digit cloud below the lines.
+// Each line has a dimmed dot fill beneath it (the fund cards' ASCII fill, drawn as dots), over a
+// solid background-coloured area that hides the hero's dot cloud below the lines.
 
 // The first two match the original fund cards (purple, lilac).
 const COLORS = ["#c45be0", "#d9c4e2", "#d07ab0", "#9b86f0", "#e8b27a"];
@@ -210,6 +210,7 @@ export default function FundLines({ portfolios: initial }) {
               points={s.fill}
               color={s.color}
               size={7}
+              dots
               className={`fl__fill ${active === null || active === index ? "" : "is-dim"}`}
             />
           ) : null,

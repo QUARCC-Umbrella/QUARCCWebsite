@@ -989,7 +989,7 @@ a.card:hover {
 }
 
 .partner h2 {
-  margin-top: 14px;
+  margin-top: 0;
   font-size: 54px;
   line-height: 1;
   letter-spacing: var(--serif-tracking);
@@ -1136,6 +1136,25 @@ a.card:hover {
   padding: 24px 24px 22px;
 }
 
+/* Whole card is the LinkedIn link (home page): a small arrow top-right hints at it. */
+.member--link {
+  display: block;
+}
+
+.member__go {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  font-size: 14px;
+  color: var(--text-soft);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.member--link:hover .member__go {
+  color: var(--cream);
+  transform: translate(2px, -2px);
+}
+
 .avatar {
   display: grid;
   place-items: center;
@@ -1273,6 +1292,13 @@ a.card:hover {
   -webkit-mask-image: var(--ascii-wave);
   mask-image: var(--ascii-wave);
   animation: ascii-wave 16s linear infinite;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+/* The dot cloud is painted in one pass, then faded in as a whole. */
+.ascii-canvas[data-ascii="cloud"].is-drawn {
+  opacity: 1;
 }
 
 .ascii-canvas[data-ascii="logo"] {

@@ -80,4 +80,28 @@ const isActive = (href: string) => path.startsWith(href);
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Glow handoff: while a [data-glow-handoff] button ("Read our research", "Sponsor QUARCC")
+  // is on screen it takes the glow and the header's "Join QUARCC" goes quiet.
+  const handoffs = document.querySelectorAll<HTMLElement>("[data-glow-handoff]");
+  if (header && handoffs.length && "IntersectionObserver" in window) {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          // isIntersecting is true for any overlap, so check the ratio: only a button that
+          // sits fully inside the band counts.
+          const inBand = entry.intersectionRatio > 0.98;
+          entry.target.classList.toggle("btn--glow", inBand);
+          if (inBand) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        header.classList.toggle("is-quiet", visible.size > 0);
+      },
+      // The band is the main reading area: below the header and above the bottom 30% of the
+      // window, so the handoff happens once the visitor has actually reached the section.
+      { rootMargin: "-120px 0px -30% 0px", threshold: [0, 0.5, 1] },
+    );
+    handoffs.forEach((button) => observer.observe(button));
+  }
 </script>

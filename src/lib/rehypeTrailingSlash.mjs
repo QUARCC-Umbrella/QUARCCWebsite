@@ -1,4 +1,4 @@
-// Adds a trailing slash to internal page links in Markdown ("/blog/x" -> "/blog/x/").
+// Adds a trailing slash to internal page links in Markdown ("/research/x" -> "/research/x/").
 // The host 301-redirects slashless page URLs, so linking to them directly avoids a redirect hop.
 // Files ("/papers/x.pdf"), anchors and query strings are left alone.
 export default function rehypeTrailingSlash() {

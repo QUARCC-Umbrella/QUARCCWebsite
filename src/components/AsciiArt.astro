@@ -1,10 +1,11 @@
 ---
 // Decorative ASCII art drawn on a canvas, so the characters never become page text.
 //   variant="logo"  – the QUARCC logo as ASCII (inner-page hero backgrounds)
-//   variant="cloud" – the home hero's digit clouds, redrawn from a density map
+//   variant="cloud" – the home hero's clouds as a field of dots, redrawn from a density map
 //   variant="field" – faint digit noise (blog thumbnails)
-// All variants are drawn dim, as texture behind the type. "logo" and "cloud" animate: glyphs fade in, brightness waves drift across, and a
-// few characters re-roll every tick. Motion stops for prefers-reduced-motion.
+// All variants are drawn dim, as texture behind the type. "logo" and "cloud" animate: they fade in, brightness waves drift across,
+// and a few characters re-roll (logo) or dots twinkle (cloud) every tick. Motion stops for prefers-reduced-motion.
+// The cloud needs no font, so it draws as soon as the script runs (its density map is preloaded on the home page).
 interface Props {
   variant?: "logo" | "cloud" | "field";
   seed?: number;
@@ -33,14 +34,8 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
   // squash: the art is compressed to this fraction of the hero's height and sits on its bottom
   // edge, so the banks read as low clouds behind the fund-line "mountains" in front of them.
   const CLOUD = { width: 1440, cw: 6, ch: 11, minScale: 0.34, squash: 0.55 };
-  // Denser cells get heavier glyphs, as in the mockup.
-  const CLOUD_RAMP: [number, string][] = [
-    [0.7, "0896850"],
-    [0.45, "0689356982"],
-    [0.25, "1727 0689 1"],
-    [0.12, "1 7 : 2 . -"],
-    [0, ": . - '  "],
-  ];
+  // The cloud is drawn as dots on a square grid: denser cells get larger, brighter dots.
+  const DOTS = { pitch: 6, minSize: 1.1, maxSize: 3.2, color: "214, 204, 222" };
 
   function rng(seed: number) {
     let a = seed >>> 0;
@@ -89,8 +84,8 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
     return { ctx, width: rect.width, height: rect.height, dpr };
   }
 
-  type Cell = { x: number; y: number; glyph: string; set: string; delay: number; base: number };
-  type Style = { font: string; color: string; cw: number; ch: number; level: number };
+  type Cell = { x: number; y: number; glyph: string; set: string; delay: number; base: number; size?: number; shimmer?: number };
+  type Style = { font: string; color: string; cw: number; ch: number; level: number; dots?: boolean };
   type Art = { cells: Cell[]; style: Style };
   type State = { frame?: number; t0: number };
 
@@ -167,7 +162,7 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
   // The density map, resampled onto this canvas's character grid and made fuller: it is
   // stretched to fill the whole hero (so the clouds reach every edge at any width), grown
   // with rounded billows, smoothed, given soft lumps, and its mid-tones lifted.
-  function cloudDensity(img: HTMLImageElement, cols: number, rows: number, width: number, height: number, seed: number) {
+  function cloudDensity(img: HTMLImageElement, cols: number, rows: number, width: number, height: number, seed: number, pitch: number) {
     const mapW = img.naturalWidth;
     const mapH = img.naturalHeight;
     const map = pixels(img, 0, 0, mapW, mapH, mapW, mapH);
@@ -190,19 +185,20 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
     const scaleY = Math.max(1, height / (mapH * CLOUD.ch)) * CLOUD.squash;
     const base = new Float32Array(cols * rows);
     for (let r = 0; r < rows; r++) {
-      const fromBottom = (rows - r - 0.5) * CLOUD.ch;
+      const fromBottom = (rows - r - 0.5) * pitch;
       const v = mapH - 0.5 - fromBottom / scaleY / CLOUD.ch;
       for (let c = 0; c < cols; c++) {
-        const u = ((c + 0.5) * CLOUD.cw - width / 2) / scaleX / CLOUD.cw + mapW / 2 - 0.5;
+        const u = ((c + 0.5) * pitch - width / 2) / scaleX / CLOUD.cw + mapW / 2 - 0.5;
         base[r * cols + c] = at(u, v);
       }
     }
 
-    // Soft spread: a near-Gaussian blur (two box passes per axis; cells are ~2x taller
-    // than wide, so the x radius is larger). Taking the max of the art and the boosted
-    // blur swells every cloud outward and fills its gaps, with density tapering off at
-    // the edges instead of stopping at a wall.
-    const blurred = boxBlur(boxBlur(base, cols, rows, 4, 2), cols, rows, 4, 2);
+    // Soft spread: a near-Gaussian blur (two box passes per axis, about 24px wide and 22px
+    // tall). Taking the max of the art and the boosted blur swells every cloud outward and
+    // fills its gaps, with density tapering off at the edges instead of stopping at a wall.
+    const rx = Math.max(1, Math.round(24 / pitch));
+    const ry = Math.max(1, Math.round(22 / pitch));
+    const blurred = boxBlur(boxBlur(base, cols, rows, rx, ry), cols, rows, rx, ry);
     const lumps = valueNoise(seed);
     const out = new Float32Array(cols * rows);
     for (let i = 0; i < out.length; i++) {
@@ -211,8 +207,8 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
       const spread = Math.max(base[i], blurred[i] * 1.55);
       // Low-frequency lumps push the outline in and out into rounded billows (flattened by
       // the same squash as the art).
-      const x = (c * CLOUD.cw) / 120;
-      const y = (r * CLOUD.ch) / (85 * CLOUD.squash);
+      const x = (c * pitch) / 120;
+      const y = (r * pitch) / (85 * CLOUD.squash);
       const lump = 0.6 * lumps(x, y) + 0.4 * lumps(x * 2.2 + 17, y * 2.2 + 5);
       const d = Math.min(1, spread * (0.5 + 1.0 * lump));
       // Lift the mid-tones so the cores read denser.
@@ -244,34 +240,47 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
 
   async function buildCloud(canvas: HTMLCanvasElement, width: number, height: number): Promise<Art> {
     const img = await loadImage(CLOUD_SRC);
-    const style: Style = { font: `10px "Geist Mono", ui-monospace, monospace`, color: "rgb(214, 204, 222)", cw: CLOUD.cw, ch: CLOUD.ch, level: 0.5 };
+    const { pitch } = DOTS;
+    const style: Style = { font: "", color: DOTS.color, cw: pitch, ch: pitch, level: 0.8, dots: true };
     const seed = Number(canvas.dataset.seed) || 1;
-    const cols = Math.ceil(width / CLOUD.cw);
-    const rows = Math.ceil(height / CLOUD.ch);
-    const density = cloudDensity(img, cols, rows, width, height, seed);
-    const rand = rng(seed);
-    // The reveal keeps its 1440px timing; wider screens spread the same sweep over their width.
-    const half = Math.max(width, CLOUD.width) / 2;
+    const cols = Math.ceil(width / pitch);
+    const rows = Math.ceil(height / pitch);
+    const density = cloudDensity(img, cols, rows, width, height, seed, pitch);
     const cells: Cell[] = [];
     for (let r = 0; r < rows; r++) {
-      const y = r * CLOUD.ch;
+      const y = r * pitch;
       for (let c = 0; c < cols; c++) {
-        const x = c * CLOUD.cw;
+        const x = c * pitch;
         const d = density[r * cols + c];
         if (d < 0.08) continue;
-        const set = CLOUD_RAMP.find(([min]) => d >= min)![1];
         cells.push({
           x,
           y,
-          glyph: set[Math.floor(rand() * set.length)],
-          set,
-          // Reveal spreads out from the centre of the hero.
-          delay: (Math.abs(x - width / 2) / half) * 1100 + (r / rows) * 400 + rand() * 800,
+          glyph: "",
+          set: "",
+          delay: 0, // painted all at once; the canvas fades in with CSS
           base: Math.min(1, 0.16 + d * 0.95),
+          size: DOTS.minSize + (DOTS.maxSize - DOTS.minSize) * d,
+          shimmer: 1,
         });
       }
     }
     return { cells, style };
+  }
+
+  // One soft round dot, drawn at the largest size and scaled down per cell.
+  function dotSprite(color: string, dpr: number) {
+    const size = Math.ceil(DOTS.maxSize * dpr * 2);
+    const sheet = document.createElement("canvas");
+    sheet.width = sheet.height = size;
+    const sctx = sheet.getContext("2d")!;
+    const g = sctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    g.addColorStop(0, `rgba(${color}, 1)`);
+    g.addColorStop(0.7, `rgba(${color}, 1)`);
+    g.addColorStop(1, `rgba(${color}, 0)`);
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, size, size);
+    return sheet;
   }
 
   // Pre-render each glyph once into a cell-sized sprite; drawing sprites is much cheaper
@@ -308,10 +317,11 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
     if (!width || !height) return;
     const art = canvas.dataset.ascii === "cloud" ? await buildCloud(canvas, width, height) : await buildLogo(canvas, width, height);
     if (!art) return;
-    const sprites = atlas(art, dpr);
-    const { cw, ch, level } = art.style;
-    const cellW = sprites.slotW / dpr;
-    const cellH = sprites.slotH / dpr;
+    const { cw, ch, level, dots } = art.style;
+    const sprites = dots ? null : atlas(art, dpr);
+    const dot = dots ? dotSprite(art.style.color, dpr) : null;
+    const cellW = sprites ? sprites.slotW / dpr : cw;
+    const cellH = sprites ? sprites.slotH / dpr : ch;
 
     const previous = states.get(canvas);
     if (previous?.frame) cancelAnimationFrame(previous.frame);
@@ -320,19 +330,28 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
 
     const paintCell = (cell: Cell, reveal: number) => {
       ctx.clearRect(cell.x, cell.y, cw, ch);
-      ctx.globalAlpha = Math.min(1, reveal * cell.base * level);
-      ctx.drawImage(sprites.sheet, sprites.index.get(cell.glyph)!, 0, sprites.slotW, sprites.slotH, cell.x, cell.y, cellW, cellH);
+      ctx.globalAlpha = Math.min(1, reveal * cell.base * (cell.shimmer ?? 1) * level);
+      if (dot) {
+        const size = cell.size!;
+        ctx.drawImage(dot, cell.x + (cw - size) / 2, cell.y + (ch - size) / 2, size, size);
+      } else {
+        ctx.drawImage(sprites!.sheet, sprites!.index.get(cell.glyph)!, 0, sprites!.slotW, sprites!.slotH, cell.x, cell.y, cellW, cellH);
+      }
     };
 
-    if (reduceMotion.matches) {
+    // The dot cloud paints every dot at once and the whole canvas fades in with CSS
+    // (.is-drawn), so it shows up the moment it is built; only the twinkle runs after.
+    if (dots || reduceMotion.matches) {
       for (const cell of art.cells) paintCell(cell, 1);
-      return;
+      canvas.classList.add("is-drawn");
+      if (reduceMotion.matches) return;
     }
 
-    const FADE = 600;
-    const revealEnd = Math.max(0, ...art.cells.map((cell) => cell.delay)) + FADE;
+    const FADE = dots ? 350 : 600;
+    const revealEnd = dots ? 0 : Math.max(0, ...art.cells.map((cell) => cell.delay)) + FADE;
     const rand = rng((Number(canvas.dataset.seed) || 1) + 99);
-    const rerolls = Math.max(1, Math.round(art.cells.length * 0.006));
+    // Logo: a few glyphs re-roll each tick. Cloud: a few dots change brightness (a twinkle).
+    const rerolls = Math.max(1, Math.round(art.cells.length * (dots ? 0.01 : 0.006)));
     let lastTick = 0;
     let lastT = -1;
     const step = (now: number) => {
@@ -349,7 +368,8 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
       } else {
         for (let i = 0; i < rerolls; i++) {
           const cell = art.cells[Math.floor(rand() * art.cells.length)];
-          cell.glyph = cell.set[Math.floor(rand() * cell.set.length)];
+          if (dots) cell.shimmer = 0.55 + rand() * 0.6;
+          else cell.glyph = cell.set[Math.floor(rand() * cell.set.length)];
           paintCell(cell, 1);
         }
       }
@@ -395,8 +415,10 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
     }
   }
 
-  function drawAll() {
+  function drawAll(which: "cloud" | "text" | "all" = "all") {
     document.querySelectorAll<HTMLCanvasElement>("canvas[data-ascii]").forEach((canvas) => {
+      const isCloud = canvas.dataset.ascii === "cloud";
+      if ((which === "cloud" && !isCloud) || (which === "text" && isCloud)) return;
       if (canvas.dataset.ascii === "field") {
         drawField(canvas);
         return;
@@ -407,8 +429,10 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
     });
   }
 
+  // The dot cloud draws right away; the text-based art waits for its font.
+  drawAll("cloud");
   const start = () => {
-    drawAll();
+    drawAll("text");
     let last = window.innerWidth;
     window.addEventListener("resize", () => {
       if (Math.abs(window.innerWidth - last) < 2) return;

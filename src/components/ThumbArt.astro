@@ -1,0 +1,19 @@
+---
+// One research thumbnail (see src/lib/thumbs.ts for the 10 styles and 20 colours).
+// Pass a post's slug and its front matter `thumbnail`, or an explicit style and colour.
+import { renderThumb, thumbFor, type ThumbColor, type ThumbStyle } from "../lib/thumbs";
+
+interface Props {
+  slug?: string;
+  thumbnail?: { style?: ThumbStyle; color?: ThumbColor };
+  style?: ThumbStyle;
+  color?: ThumbColor;
+  seed?: number;
+}
+
+const { slug = "", thumbnail, style, color, seed } = Astro.props;
+const pick = thumbFor(slug, { style: style ?? thumbnail?.style, color: color ?? thumbnail?.color });
+const svg = renderThumb(pick.style, pick.color, seed ?? pick.seed);
+---
+
+<Fragment set:html={svg} />

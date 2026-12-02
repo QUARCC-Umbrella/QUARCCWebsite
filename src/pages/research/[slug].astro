@@ -3,8 +3,8 @@ import { Image, getImage } from "astro:assets";
 import { render } from "astro:content";
 import "katex/dist/katex.min.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import AsciiArt from "../../components/AsciiArt.astro";
-import { getBlogPosts, postLabel, postUrl, shortDate, tagSlug, toContentSlug } from "../../lib/content";
+import ThumbArt from "../../components/ThumbArt.astro";
+import { getBlogPosts, postLabel, postUrl, shortDate, tagSlug, thumbColor, toContentSlug } from "../../lib/content";
 import { DEFAULT_IMAGE, ORG_ID, SITE_URL, absoluteUrl, breadcrumbSchema } from "../../lib/site";
 import "../../styles/blog.css";
 
@@ -44,14 +44,14 @@ const schema = [
     dateModified: modified.toISOString(),
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
-    isPartOf: { "@id": `${SITE_URL}/blog/#blog` },
+    isPartOf: { "@id": `${SITE_URL}/research/#research` },
     articleSection: post.data.category,
     keywords: post.data.tags.join(", "),
     inLanguage: "en-CA",
   },
   breadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Research", path: "/blog/" },
+    { name: "Research", path: "/research/" },
     { name: post.data.title, path: postUrl(post.id) },
   ]),
 ];
@@ -69,22 +69,24 @@ const schema = [
 >
   <article class="post">
     <header class="post-hero">
+      <!-- The post's card thumbnail, blurred and dimmed into a backdrop. -->
+      <div class="post-hero__art" aria-hidden="true"><ThumbArt slug={post.id} thumbnail={post.data.thumbnail} /></div>
       <div class="wrap post-hero__inner">
+        <h1 class="post-title">{post.data.title}</h1>
+        <p class="post-lead">{post.data.description}</p>
+        {post.data.tags.length ? (
+          <ul class="chips post-tags" role="list">
+            {[...new Set(post.data.tags.map(tagSlug))].map((tag) => (
+              <li><a class="chip chip--plain chip--sm" href={`/research/?tag=${tag}`}>#{tag}</a></li>
+            ))}
+          </ul>
+        ) : null}
         <p class="post-meta">
           <span class="label">{post.data.category}</span> · <time datetime={post.data.pubDate.toISOString()}>{shortDate(post.data.pubDate)}</time>
           {post.data.updatedDate ? (
             <> · Updated <time datetime={post.data.updatedDate.toISOString()}>{shortDate(post.data.updatedDate)}</time></>
           ) : null}
         </p>
-        <h1 class="post-title">{post.data.title}</h1>
-        <p class="post-lead">{post.data.description}</p>
-        {post.data.tags.length ? (
-          <ul class="chips post-tags" role="list">
-            {[...new Set(post.data.tags.map(tagSlug))].map((tag) => (
-              <li><a class="chip chip--plain chip--sm" href={`/blog/?tag=${tag}`}>#{tag}</a></li>
-            ))}
-          </ul>
-        ) : null}
       </div>
     </header>
 
@@ -117,13 +119,13 @@ const schema = [
       <div class="wrap">
         <div class="blog-year__head">
           <h2 id="more-title">More from the archive</h2>
-          <a class="btn btn--ghost" href="/blog/">All research <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="/research/">All research <span class="arrow">→</span></a>
         </div>
         <div class="grid grid-3">
-          {relatedPosts.map((entry, index) => (
+          {relatedPosts.map((entry) => (
             <article class="post-card">
-              <a class={`thumb thumb--g${index % 3}`} href={postUrl(entry.id)} tabindex="-1" aria-hidden="true">
-                <AsciiArt variant="field" seed={21 + index * 5} />
+              <a class="thumb" href={postUrl(entry.id)} tabindex="-1" aria-hidden="true" style={`--thumb: ${thumbColor(entry)}`}>
+                <ThumbArt slug={entry.id} thumbnail={entry.data.thumbnail} />
                 <span class="thumb__label">{postLabel(entry)}</span>
               </a>
               <p class="post-meta"><span class="label">{entry.data.category}</span> · {shortDate(entry.data.pubDate)}</p>

@@ -44,8 +44,10 @@ function lineAt(points, x) {
  * baseline: y fraction the fill runs to (1 = bottom edge)
  * color:    hex colour of the line the fill sits under
  * size:     glyph size in CSS px
+ * dots:     draw round dots instead of glyphs (home hero): same fade and dither, dots grow
+ *           near the line; needs no font, so it draws once, straight away
  */
-export default function AsciiFill({ points, baseline = 1, color, size = 8, className = "", style }) {
+export default function AsciiFill({ points, baseline = 1, color, size = 8, dots = false, className = "", style }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -70,8 +72,9 @@ export default function AsciiFill({ points, baseline = 1, color, size = 8, class
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      const cw = size * 0.68;
-      const ch = size * 0.98;
+      // Dots sit on a square grid; glyphs on the font's cell.
+      const cw = dots ? size * 0.8 : size * 0.68;
+      const ch = dots ? size * 0.8 : size * 0.98;
       const cols = Math.ceil(width / cw);
       const rows = Math.ceil(height / ch);
       const baseY = baseline * height;
@@ -96,21 +99,29 @@ export default function AsciiFill({ points, baseline = 1, color, size = 8, class
           const glyph = RAMP[index];
           if (glyph === " ") continue;
           ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.16 + 0.5 * level).toFixed(3)})`;
-          ctx.fillText(glyph, cx, cy);
+          if (dots) {
+            // Heavier "glyphs" become bigger dots.
+            const radius = cw * (0.12 + 0.26 * (index / (RAMP.length - 1)));
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillText(glyph, cx, cy);
+          }
         }
       }
     };
 
-    // Draw now with the fallback font, then again once Geist Mono is ready.
+    // Draw now (with the fallback font for glyphs), then again once Geist Mono is ready.
     draw();
-    document.fonts?.load(`${size}px "Geist Mono"`).then(draw, () => {});
+    if (!dots) document.fonts?.load(`${size}px "Geist Mono"`).then(draw, () => {});
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);
     return () => {
       cancelled = true;
       observer.disconnect();
     };
-  }, [points, baseline, color, size]);
+  }, [points, baseline, color, size, dots]);
 
   return <canvas ref={ref} className={`ascii-fill ${className}`} style={style} aria-hidden="true" />;
 }

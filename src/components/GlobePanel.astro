@@ -1,0 +1,186 @@
+---
+// Home page globe panel: a black-and-white globe of the Americas, zoomed in and cropped by the
+// panel, with a purple pin on Montreal. Layers, bottom to top:
+//   1. globe-americas.svg  sea, graticule, faint land, lakes, shading (lazy-loaded image)
+//   2. canvas              the land as dots, each twinkling on its own slow cycle
+//   3. pin                 Montreal
+// The dot positions (globe-dots.json, <1 KB gzipped) are only fetched as the panel nears the
+// screen. Both scripts/build-globe.mjs outputs share one 560x560 coordinate space.
+---
+
+<div class="panel offer-globe" data-globe>
+  <div class="offer-globe__map">
+    <img
+      src="/images/globe-americas.svg"
+      width="560"
+      height="560"
+      alt="Globe showing the Americas, with Montreal marked"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <canvas class="offer-globe__dots" aria-hidden="true"></canvas>
+  <div class="offer-globe__map" aria-hidden="true">
+    <!-- Position printed by scripts/build-globe.mjs (Montreal's spot on the globe). -->
+    <span class="offer-globe__pin" style="left: 52.53%; top: 28.37%;">
+      <span class="offer-globe__label">Montreal</span>
+    </span>
+  </div>
+</div>
+
+<script>
+  type Dots = { size: number; step: number; cols: number; r: number; bits: string };
+
+  const DOT_COLOR = "255, 255, 255";
+  const FRAME_MS = 50; // a slow twinkle needs no more than ~20 fps
+
+  function setup(panel: HTMLElement) {
+    const canvas = panel.querySelector<HTMLCanvasElement>(".offer-globe__dots");
+    const map = panel.querySelector<HTMLElement>(".offer-globe__map");
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !map || !ctx) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let data: { x: Float32Array; y: Float32Array; base: Float32Array; size: number; step: number } | null = null;
+    // Dots inside the panel, in canvas px.
+    let px = new Float32Array(0);
+    let py = new Float32Array(0);
+    let alpha = new Float32Array(0);
+    let phase = new Float32Array(0);
+    let speed = new Float32Array(0);
+    let count = 0;
+    let radius = 1;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let sprite: HTMLCanvasElement | null = null;
+
+    async function load() {
+      const res = await fetch("/images/globe-dots.json");
+      const d: Dots = await res.json();
+      const bytes = Uint8Array.from(atob(d.bits), (c) => c.charCodeAt(0));
+      const xs: number[] = [];
+      const ys: number[] = [];
+      const base: number[] = [];
+      const c = d.size / 2;
+      for (let i = 0; i < d.cols * d.cols; i++) {
+        if (!(bytes[i >> 3] & (1 << (i & 7)))) continue;
+        const x = (i % d.cols) * d.step + d.step / 2;
+        const y = Math.floor(i / d.cols) * d.step + d.step / 2;
+        // Same shading as the image: darker towards the lower-right limb.
+        const t = Math.min(1, Math.max(0, (Math.hypot(x - (c - 80), y - (c - 100)) / (d.r * 1.35) - 0.45) / 0.55));
+        xs.push(x);
+        ys.push(y);
+        base.push(0.7 * (1 - 0.7 * t));
+      }
+      data = { x: Float32Array.from(xs), y: Float32Array.from(ys), base: Float32Array.from(base), size: d.size, step: d.step };
+    }
+
+    function layout() {
+      if (!data) return;
+      const box = panel.getBoundingClientRect();
+      const m = map!.getBoundingClientRect();
+      width = box.width;
+      height = box.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas!.width = Math.round(width * dpr);
+      canvas!.height = Math.round(height * dpr);
+      const scale = m.width / data.size;
+      const ox = m.left - box.left;
+      const oy = m.top - box.top;
+      radius = 0.95 * scale;
+      const n = data.x.length;
+      px = new Float32Array(n);
+      py = new Float32Array(n);
+      alpha = new Float32Array(n);
+      phase = new Float32Array(n);
+      speed = new Float32Array(n);
+      count = 0;
+      for (let i = 0; i < n; i++) {
+        const x = ox + data.x[i] * scale;
+        const y = oy + data.y[i] * scale;
+        if (x < -radius || y < -radius || x > width + radius || y > height + radius) continue;
+        px[count] = x;
+        py[count] = y;
+        alpha[count] = data.base[i];
+        phase[count] = Math.random() * Math.PI * 2;
+        speed[count] = 0.6 + Math.random() * 1.8;
+        count++;
+      }
+      // One soft dot sprite at this size.
+      const s = Math.ceil(radius * 2 * dpr) + 2;
+      sprite = document.createElement("canvas");
+      sprite.width = sprite.height = s;
+      const sctx = sprite.getContext("2d")!;
+      const g = sctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+      g.addColorStop(0, `rgba(${DOT_COLOR}, 1)`);
+      g.addColorStop(0.7, `rgba(${DOT_COLOR}, 1)`);
+      g.addColorStop(1, `rgba(${DOT_COLOR}, 0)`);
+      sctx.fillStyle = g;
+      sctx.fillRect(0, 0, s, s);
+    }
+
+    function draw(time: number) {
+      if (!sprite) return;
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx!.clearRect(0, 0, width, height);
+      const d = radius * 2.1; // the sprite's soft edge makes this read as the old 1.9-unit dot
+      for (let i = 0; i < count; i++) {
+        // Each dot fades all the way to black and back on its own cycle; squaring the wave
+        // keeps dots dark for longer, so the lit ones stand out more.
+        const wave = 0.5 + 0.5 * Math.sin(time * speed[i] + phase[i]);
+        const twinkle = reduceMotion ? 0.6 : wave * wave;
+        ctx!.globalAlpha = alpha[i] * twinkle;
+        ctx!.drawImage(sprite, px[i] - d / 2, py[i] - d / 2, d, d);
+      }
+      ctx!.globalAlpha = 1;
+    }
+
+    let raf = 0;
+    let last = 0;
+    let running = false;
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      if (now - last < FRAME_MS) return;
+      last = now;
+      draw(now / 1000);
+    };
+    const play = () => {
+      if (running || reduceMotion || !data) return;
+      running = true;
+      raf = requestAnimationFrame(tick);
+    };
+    const pause = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+
+    let visible = false;
+    let loading: Promise<void> | null = null;
+    const start = () => {
+      loading ??= load().then(() => {
+        layout();
+        draw(performance.now() / 1000);
+        canvas!.classList.add("is-ready");
+        new ResizeObserver(() => {
+          layout();
+          draw(performance.now() / 1000);
+        }).observe(panel);
+      });
+      loading.then(() => (visible && !document.hidden ? play() : pause())).catch(() => {});
+    };
+
+    // Fetch the dots a little before the panel scrolls into view; animate only while visible.
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) start();
+        else pause();
+      },
+      { rootMargin: "200px 0px" },
+    ).observe(panel);
+    document.addEventListener("visibilitychange", () => (document.hidden || !visible ? pause() : play()));
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-globe]").forEach(setup);
+</script>

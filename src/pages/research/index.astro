@@ -2,8 +2,8 @@
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
-import AsciiArt from "../../components/AsciiArt.astro";
-import { getBlogPosts, postLabel, postUrl, shortDate, tagSlug } from "../../lib/content";
+import ThumbArt from "../../components/ThumbArt.astro";
+import { getBlogPosts, postLabel, postUrl, shortDate, tagSlug, thumbColor } from "../../lib/content";
 import { ORG_ID, SITE_URL, absoluteUrl, breadcrumbSchema } from "../../lib/site";
 
 const posts = await getBlogPosts();
@@ -32,8 +32,8 @@ const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
 const schema = [
   {
     "@type": "Blog",
-    "@id": `${SITE_URL}/blog/#blog`,
-    url: absoluteUrl("/blog/"),
+    "@id": `${SITE_URL}/research/#research`,
+    url: absoluteUrl("/research/"),
     name: "QUARCC Research",
     description: "News, publications and research from QUARCC.",
     publisher: { "@id": ORG_ID },
@@ -47,7 +47,7 @@ const schema = [
   },
   breadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Research", path: "/blog/" },
+    { name: "Research", path: "/research/" },
   ]),
 ];
 ---
@@ -75,8 +75,8 @@ const schema = [
   {latest ? (
     <section class="blog-latest" data-post data-tags={tagsOf(latest)}>
       <div class="wrap blog-latest__grid">
-        <a class="thumb thumb--lg" href={postUrl(latest.id)} tabindex="-1" aria-hidden="true">
-          <AsciiArt variant="field" seed={3} />
+        <a class="thumb thumb--lg" href={postUrl(latest.id)} tabindex="-1" aria-hidden="true" style={`--thumb: ${thumbColor(latest)}`}>
+          <ThumbArt slug={latest.id} thumbnail={latest.data.thumbnail} />
           <span class="thumb__label">{postLabel(latest)}</span>
         </a>
         <div class="blog-latest__body">
@@ -102,8 +102,8 @@ const schema = [
             <div class="grid grid-3">
               {yearPosts.map((post, index) => (
                 <article class="post-card" data-post data-tags={tagsOf(post)}>
-                  <a class={`thumb thumb--g${index % 3}`} href={postUrl(post.id)} tabindex="-1" aria-hidden="true">
-                    <AsciiArt variant="field" seed={11 + index * 7} />
+                  <a class="thumb" href={postUrl(post.id)} tabindex="-1" aria-hidden="true" style={`--thumb: ${thumbColor(post)}`}>
+                    <ThumbArt slug={post.id} thumbnail={post.data.thumbnail} />
                     <span class="thumb__label">{postLabel(post)}</span>
                   </a>
                   <p class="post-meta"><span class="label">{post.data.category}</span> · {shortDate(post.data.pubDate)}</p>

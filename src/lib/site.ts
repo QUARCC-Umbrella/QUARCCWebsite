@@ -26,7 +26,7 @@ export const PARTNER_MAILTO = `mailto:${PARTNER_EMAIL}?subject=${encodeURICompon
 
 export const NAV = [
   { href: "/paper-fund/", label: "Live Strategies" },
-  { href: "/blog/", label: "Research" },
+  { href: "/research/", label: "Research" },
   { href: "/trophies/", label: "Trophies" },
   { href: "/events/", label: "Events" },
   { href: "/teams/", label: "Teams" },

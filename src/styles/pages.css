@@ -272,7 +272,9 @@
   mask-image: linear-gradient(180deg, #000 30%, transparent);
 }
 
-.paper-card__art .ascii-canvas {
+.paper-card__art .ascii-canvas,
+.paper-card__art .thumb-art {
+  display: block;
   width: 100%;
   height: 100%;
 }
@@ -346,7 +348,7 @@
 }
 
 .compete__feature h3 {
-  margin-top: 14px;
+  margin-top: 0;
   font-size: 48px;
   line-height: 1;
 }
@@ -439,6 +441,161 @@ a.compete__row:hover {
 /* On the home page the hero's bottom padding already separates it from this section. */
 .home-offer {
   padding-top: 0;
+}
+
+/* Home: heading and subtitle on the left, the globe panel on the right, cards below. */
+.offer-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+
+.offer-intro .section-head {
+  margin-bottom: 0;
+}
+
+.offer-intro:last-child {
+  margin-bottom: 0;
+}
+
+/* Community numbers under the heading (same style as the competition card's stats). */
+.offer-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 200px));
+  margin: 36px 0 0;
+}
+
+.offer-stats > div {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.offer-stats > div + div {
+  padding-left: 18px;
+}
+
+.offer-stats dt {
+  font-family: var(--sans);
+  font-size: 34px;
+  font-weight: 350;
+  line-height: 1;
+  color: var(--cream);
+}
+
+.offer-stats dd {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+/* The globe is drawn larger than the panel and cropped by it (zoomed in), framed on North
+   America with Montreal (52.5% across, 28% down the globe) a little above the centre. */
+.offer-globe {
+  height: 380px;
+  background:
+    radial-gradient(60% 70% at 50% 45%, rgba(239, 230, 214, 0.05), rgba(239, 230, 214, 0) 70%),
+    radial-gradient(var(--dot) 1px, transparent 1.2px) 0 0 / 18px 18px,
+    var(--surface);
+}
+
+.offer-globe__map {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 800px;
+  aspect-ratio: 1;
+  transform: translate(-52.5%, -37%);
+}
+
+.offer-globe__map img {
+  width: 100%;
+  height: 100%;
+}
+
+/* The land dots, drawn and twinkled by GlobePanel's script, between the globe image and the pin. */
+.offer-globe__dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.offer-globe__dots.is-ready {
+  opacity: 1;
+}
+
+/* Montreal: a purple pin with a soft pulse. */
+.offer-globe__pin {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--purple-soft);
+  box-shadow: 0 0 0 2px rgba(5, 4, 6, 0.9), 0 0 14px rgba(200, 106, 228, 0.9);
+}
+
+.offer-globe__pin::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid var(--purple-soft);
+  animation: globe-pin 2.4s ease-out infinite;
+}
+
+@keyframes globe-pin {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.offer-globe__label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 3px 8px;
+  border: 1px solid rgba(200, 106, 228, 0.45);
+  border-radius: 999px;
+  background: rgba(5, 4, 6, 0.85);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-globe__pin::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .offer-intro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .offer-globe {
+    height: 320px;
+  }
+
+  .offer-globe__map {
+    width: 640px;
+  }
 }
 
 .offer-cards .card {
@@ -794,7 +951,9 @@ a.compete__row:hover {
   align-items: start;
 }
 
+/* Research thumbnails: the art is an inline SVG from src/lib/thumbs.ts; --thumb is its accent. */
 .thumb {
+  --thumb: var(--purple);
   position: relative;
   display: grid;
   place-items: center;
@@ -802,46 +961,26 @@ a.compete__row:hover {
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background:
-    radial-gradient(60% 70% at 70% 80%, rgba(178, 68, 208, 0.14), rgba(178, 68, 208, 0) 70%),
-    linear-gradient(180deg, #0f0c12 0%, #08060a 100%);
+  background: #0b090d;
 }
 
-.thumb--g0 {
-  background:
-    radial-gradient(55% 65% at 72% 78%, rgba(206, 112, 176, 0.16), rgba(206, 112, 176, 0) 70%),
-    linear-gradient(180deg, #0f0c12 0%, #08060a 100%);
-}
-
-.thumb--g1 {
-  background:
-    radial-gradient(50% 60% at 50% 105%, rgba(236, 220, 244, 0.12), rgba(236, 220, 244, 0) 70%),
-    linear-gradient(180deg, #0f0c12 0%, #0f0c12 100%);
-}
-
-.thumb--g2 {
-  background:
-    radial-gradient(60% 75% at 18% 10%, rgba(178, 68, 208, 0.248), rgba(178, 68, 208, 0) 72%),
-    linear-gradient(180deg, #0f0c12 0%, #08060a 100%);
-}
-
-.thumb .ascii-canvas {
+.thumb .ascii-canvas,
+.thumb .thumb-art {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .thumb--lg {
   aspect-ratio: 660 / 420;
-  background:
-    radial-gradient(45% 50% at 28% 30%, rgba(239, 230, 214, 0.22), rgba(178, 68, 208, 0) 70%),
-    linear-gradient(180deg, #0f0c12 0%, #08060a 100%);
 }
 
 .thumb__label {
   position: relative;
   padding: 10px 18px;
   border-radius: 8px;
-  border: 1px solid rgba(178, 68, 208, 0.6);
+  border: 1px solid color-mix(in srgb, var(--thumb) 65%, transparent);
   background: rgba(5, 4, 6, 0.85);
   font-family: var(--mono);
   font-size: 14px;
@@ -1966,6 +2105,12 @@ summary:hover .more-toggle::before {
     width: 44px;
     height: 44px;
     font-size: 12px;
+  }
+
+  /* Name only: line it up with the photo. */
+  .member--no-role .avatar {
+    grid-row: 1;
+    align-self: center;
   }
 
   .member .member__name {

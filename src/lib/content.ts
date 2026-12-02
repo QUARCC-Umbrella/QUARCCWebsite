@@ -1,3 +1,4 @@
+import { colorHex, thumbFor, type ThumbColor, type ThumbStyle } from "./thumbs";
 import { getCollection } from "astro:content";
 
 export function toContentSlug(id: string) {
@@ -26,11 +27,16 @@ export async function getLatestBlogPosts(limit = 3) {
   return posts.slice(0, limit);
 }
 
-export const postUrl = (id: string) => `/blog/${toContentSlug(id)}/`;
+export const postUrl = (id: string) => `/research/${toContentSlug(id)}/`;
 export const fundUrl = (slug: string) => `/paper-fund/${slug}/`;
 
 export function postLabel(post: { id: string; data: { label?: string } }) {
   return post.data.label || toContentSlug(post.id);
+}
+
+// Accent colour of a post's thumbnail (for the label border), from src/lib/thumbs.ts.
+export function thumbColor(post: { id: string; data: { thumbnail?: { style?: ThumbStyle; color?: ThumbColor } } }) {
+  return colorHex(thumbFor(post.id, post.data.thumbnail).color);
 }
 
 // "Quantitative Finance" and "quantitative-finance" are the same tag.

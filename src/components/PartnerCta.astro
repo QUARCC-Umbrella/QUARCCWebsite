@@ -14,14 +14,13 @@ const offers = [
     <div class="panel partner__box">
       <div class="partner__main">
         <div class="partner__art" aria-hidden="true"><AsciiArt variant="logo" seed={11} align="center" /></div>
-        <p class="label">Sponsor us</p>
         <h2 id="partner-title">We filter the signal <br />from the noise</h2>
         <p class="partner__lead">
           Hire students with practical experience. Get first access to our résumé book, guest-judge a
           competition, or fund a research grant.
         </p>
         <div class="partner__actions">
-          <a class="btn btn--cream" href={PARTNER_MAILTO}>Sponsor QUARCC <span class="arrow">→</span></a>
+          <a class="btn btn--cream" href={PARTNER_MAILTO} data-glow-handoff>Sponsor QUARCC <span class="arrow">→</span></a>
           <a class="btn btn--ghost" href={`mailto:${PARTNER_EMAIL}`}>{PARTNER_EMAIL} <span class="arrow">↗</span></a>
         </div>
       </div>

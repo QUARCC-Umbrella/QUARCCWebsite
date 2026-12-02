@@ -37,7 +37,7 @@ export const GET: APIRoute = async () => {
       changefreq: "daily",
       priority: "0.8",
     })),
-    { path: "/blog/", lastmod: lastPost, changefreq: "weekly", priority: "0.9" },
+    { path: "/research/", lastmod: lastPost, changefreq: "weekly", priority: "0.9" },
     ...posts.map((post) => ({
       path: postUrl(post.id),
       lastmod: postDate(post),

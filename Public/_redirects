@@ -1,0 +1,9 @@
+# Permanent redirects, applied by Cloudflare before static files are served.
+# Research moved from /blog/ to /research/ (Dec 2026); /news/ was the older name.
+# Exact paths first, then the splat rules.
+/blog                 /research/          301
+/blog/                /research/          301
+/news                 /research/          301
+/news/                /research/          301
+/blog/*               /research/:splat    301
+/news/*               /research/:splat    301

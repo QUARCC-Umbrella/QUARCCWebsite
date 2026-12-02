@@ -1,0 +1,64 @@
+---
+// Thumbnail reference sheet: every style and colour from src/lib/thumbs.ts.
+// Only exists under `npm run dev` (getStaticPaths returns nothing in a build), at /dev/thumbnails/.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ThumbArt from "../../components/ThumbArt.astro";
+import { THUMB_COLORS, THUMB_STYLES } from "../../lib/thumbs";
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { sheet: "thumbnails" } }] : [];
+}
+
+// Show each style in a spread of colours so the sheet doubles as a palette check.
+const styleColor = (i: number) => THUMB_COLORS[(i * 2) % THUMB_COLORS.length];
+---
+
+<BaseLayout title="Thumbnail templates | QUARCC" description="Research thumbnail styles and colours." noindex>
+  <section class="section">
+    <div class="wrap">
+      <h1 class="thumb-sheet__h">Research thumbnails</h1>
+      <p class="thumb-sheet__p">
+        Set in a post's front matter: <code>thumbnail: {"{"} style: line-equity, color: violet {"}"}</code>. Either can be
+        left out; the missing one is picked from the post's slug.
+      </p>
+
+      <h2 class="thumb-sheet__h2">10 styles</h2>
+      <div class="grid grid-3">
+        {THUMB_STYLES.map((s, i) => (
+          <figure class="thumb-sheet__item">
+            <div class="thumb" style={`--thumb: ${styleColor(i).hex}`}>
+              <ThumbArt style={s.id} color={styleColor(i).id} seed={i * 101 + 7} />
+              <span class="thumb__label">{s.id}</span>
+            </div>
+            <figcaption><b>{s.name}</b> · {s.family} · <code>{s.id}</code></figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <h2 class="thumb-sheet__h2">20 colours</h2>
+      <div class="thumb-sheet__colors">
+        {THUMB_COLORS.map((c, i) => (
+          <figure class="thumb-sheet__item">
+            <div class="thumb" style={`--thumb: ${c.hex}`}>
+              <ThumbArt style={THUMB_STYLES[i % THUMB_STYLES.length].id} color={c.id} seed={i * 37 + 3} />
+            </div>
+            <figcaption><span class="thumb-sheet__chip" style={`background: ${c.hex}`}></span><b>{c.name}</b> <code>{c.id}</code> {c.hex}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thumb-sheet__h { font-size: 56px; margin: 0 0 12px; }
+  .thumb-sheet__h2 { font-size: 32px; margin: 56px 0 20px; }
+  .thumb-sheet__p { color: var(--text-soft); max-width: 70ch; }
+  .thumb-sheet__item { margin: 0; }
+  .thumb-sheet__item figcaption { margin-top: 10px; font-size: 13px; color: var(--text-soft); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .thumb-sheet__item b { color: var(--cream); font-weight: 500; }
+  .thumb-sheet__colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .thumb-sheet__chip { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  code { font-family: var(--mono); font-size: 12px; }
+  @media (max-width: 960px) { .thumb-sheet__colors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

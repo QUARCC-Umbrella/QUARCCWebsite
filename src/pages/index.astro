@@ -3,8 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHead from "../components/SectionHead.astro";
 import MemberCard from "../components/MemberCard.astro";
 import AsciiArt from "../components/AsciiArt.astro";
+import ThumbArt from "../components/ThumbArt.astro";
 import FundLines from "../components/fund/FundLines.jsx";
 import OfferSection from "../components/OfferSection.astro";
+import GlobePanel from "../components/GlobePanel.astro";
 import {
   getAboutContent,
   getHomeContent,
@@ -25,7 +27,8 @@ const featuredPosts = await getLatestBlogPosts(2);
 const teams = await getTeams();
 const council = teams.find((team) => toContentSlug(team.id) === "executives")?.data.members ?? [];
 const trophies = (await gettrophies()).map((entry) => entry.data);
-const featured = trophies.find((trophy) => trophy.featured) ?? trophies[0];
+// The latest competition is the highlight; the table lists the rest, so each appears once.
+const [featured, ...otherTrophies] = trophies;
 const funds = (await getPortfolios())
   .map((entry) => ({ id: toContentSlug(entry.id), slug: toContentSlug(entry.id), ...entry.data }))
   .filter((portfolio) => LIVE_FUNDS.includes(portfolio.slug))
@@ -48,6 +51,8 @@ const schema = [
   description="QUARCC is Montreal's student quant club: published research, live paper funds, trading competitions, workshops and a speaker series at Concordia University."
   schema={schema}
 >
+  <!-- The hero's dot cloud is drawn from this small density map; fetch it with the HTML. -->
+  <link slot="head" rel="preload" href="/images/home-hero-density.png" as="image" fetchpriority="high" />
   <section class="home-hero">
     <div class="home-hero__bg" aria-hidden="true"><AsciiArt variant="cloud" seed={5} /></div>
     <div class="home-hero__col">
@@ -55,7 +60,7 @@ const schema = [
         <h1 class="home-hero__title">{home.hero.title.join(" ")}</h1>
         <div class="home-hero__actions">
           <a class="btn btn--navy" href="/join/">Join QUARCC</a>
-          <a class="btn btn--cream btn--glow" href="/blog/">Explore the research <span class="arrow">↗</span></a>
+          <a class="btn btn--cream btn--glow" href="/research/">Explore the research <span class="arrow">↗</span></a>
         </div>
       </div>
     </div>
@@ -65,17 +70,29 @@ const schema = [
     </div>
   </section>
 
-  <OfferSection offer={about.offer} headingId="offer-title" class="home-offer" />
+  <OfferSection offer={about.offer} headingId="offer-title" cards={false} class="home-offer">
+    <dl slot="stats" class="offer-stats">
+      <div>
+        <dt>350+</dt>
+        <dd>Discord members</dd>
+      </div>
+      <div>
+        <dt>50–75</dt>
+        <dd>In-person turnout</dd>
+      </div>
+    </dl>
+    <GlobePanel slot="aside" />
+  </OfferSection>
 
   <section class="section home-research" aria-labelledby="research-title">
     <div class="wrap">
       <SectionHead id="research-title" title={home.research.title} sub={home.research.sub}>
-        <a class="btn btn--cream home-research__cta" href="/blog/">Read our research</a>
+        <a class="btn btn--cream home-research__cta" href="/research/" data-glow-handoff>Read our research</a>
       </SectionHead>
       <div class="grid grid-2">
         {featuredPosts.map((post, index) => (
           <a class="card paper-card" href={postUrl(post.id)}>
-            <div class="paper-card__art" aria-hidden="true"><AsciiArt variant="field" seed={index + 3} /></div>
+            <div class="paper-card__art" aria-hidden="true"><ThumbArt slug={post.id} thumbnail={post.data.thumbnail} /></div>
             <div class="paper-card__body">
               <p class="label label--muted">{post.data.category}</p>
               <h3>{post.data.title}</h3>
@@ -99,7 +116,6 @@ const schema = [
         {featured ? (
           <a class="compete__feature" href="/trophies/">
             <div class="compete__art" aria-hidden="true"><AsciiArt variant="logo" seed={9} align="center" /></div>
-            <p class="label">Featured result</p>
             <h3>{featured.title}</h3>
             <p class="compete__summary">{featured.summary} {featured.categories.length ? `Categories: ${featured.categories.join(", ")}.` : ""}</p>
             {featured.highlights.length ? (
@@ -115,7 +131,7 @@ const schema = [
           </a>
         ) : null}
         <div class="compete__table">
-          {trophies.slice(0, 5).map((trophy) => (
+          {otherTrophies.slice(0, 5).map((trophy) => (
             <a class="compete__row" href="/trophies/">
               <span class="compete__name">{trophy.title}</span>
               <span class="compete__meta">
@@ -134,25 +150,8 @@ const schema = [
         <a class="btn btn--navy" href="/teams/">Meet the teams <span class="arrow">↗</span></a>
       </SectionHead>
       <div class="grid grid-4">
-        {council.map((member) => <MemberCard {...member} />)}
+        {council.map((member) => <MemberCard {...member} linkCard showRole={false} />)}
       </div>
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  // While "Read our research" is on screen it takes the glow, and the header's "Join QUARCC"
-  // button goes quiet; once it scrolls out of view the glow returns to the header.
-  const cta = document.querySelector<HTMLElement>(".home-research__cta");
-  const header = document.querySelector<HTMLElement>(".site-header");
-  if (cta && header && "IntersectionObserver" in window) {
-    new IntersectionObserver(
-      ([entry]) => {
-        cta.classList.toggle("btn--glow", entry.isIntersecting);
-        header.classList.toggle("is-quiet", entry.isIntersecting);
-      },
-      // Counts as on screen once fully inside the part of the window below the header.
-      { rootMargin: "-120px 0px 0px 0px", threshold: 1 },
-    ).observe(cta);
-  }
-</script>

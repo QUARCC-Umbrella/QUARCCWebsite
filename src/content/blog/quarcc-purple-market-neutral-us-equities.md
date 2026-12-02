@@ -7,6 +7,8 @@ heroImage: ../../assets/blog/quarcc-purple-value.svg
 heroImageAlt: "Line chart of $1 billion from January 2021 to August 2026. QUARCC Purple ends at $1.467 billion, T-bill plus 4% at $1.509 billion, and the S&P 500 price index at $2.046 billion."
 category: "Competition"
 label: "quarcc-purple"
+thumbnail:
+  color: violet
 tags:
   - Quantitative Finance
   - Portfolio Construction
@@ -41,7 +43,7 @@ The target is the centred cross-sectional rank of each stock's CAPM beta-adjuste
 - A walk-forward LightGBM forecast of next-quarter earnings surprises.
 - Short interest, used only once its settlement date is public.
 
-The [US Long-Short Portfolio](/blog/us-long-short-portfolio) takes a different route through the same panel. It finds that forecast skill sits heavily in small-capitalisation shorts, which this mandate largely excludes, and that contrast is worth reading alongside this fund.
+The [US Long-Short Portfolio](/research/us-long-short-portfolio) takes a different route through the same panel. It finds that forecast skill sits heavily in small-capitalisation shorts, which this mandate largely excludes, and that contrast is worth reading alongside this fund.
 
 **Market-state dial.** A $3 \times 2$ grid of correlation regime and trailing HML sign scales forecasts by how well the model has done in similar states, shrunk toward its overall record with $N_0 = 12$:
 
@@ -112,4 +114,4 @@ The book holds 246 to 357 names, with gross exposure averaging 136.5%, and breac
 - [Paper (PDF)](/papers/quarcc-purple-market-neutral-2026.pdf)
 - [QuarccPurple on GitHub](https://github.com/NicholasXydis/QuarccPurple)
 - [Fact sheet (PDF)](https://github.com/NicholasXydis/QuarccPurple/blob/main/finals/QUARCC_Purple_Fact_Sheet.pdf)
-- [US Long-Short Portfolio](/blog/us-long-short-portfolio)
+- [US Long-Short Portfolio](/research/us-long-short-portfolio)
