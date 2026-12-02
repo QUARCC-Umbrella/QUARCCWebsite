@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import AsciiFill from "./AsciiFill.jsx";
 import useLivePortfolios from "./useLivePortfolios.js";
 import { NA, displayName, longDate, pct, signed } from "./format.js";
@@ -10,6 +10,9 @@ import { NA, displayName, longDate, pct, signed } from "./format.js";
 // first tap shows the tooltip and a second tap on the same line opens it).
 // Each line has a dimmed dot fill beneath it (the fund cards' ASCII fill, drawn as dots), over a
 // solid background-coloured area that hides the hero's dot cloud below the lines.
+// So people notice the hover, the first time the chart is in view (once per visit) the top fund's
+// tooltip shows by itself for 2 seconds and follows the mouse's x anywhere on the page, so the
+// link between moving and the readout is obvious; then it fades (or becomes the normal hover).
 
 // The first two match the original fund cards (purple, lilac).
 const COLORS = ["#c45be0", "#d9c4e2", "#d07ab0", "#9b86f0", "#e8b27a"];
@@ -52,6 +55,23 @@ function nearestMark(points, t) {
   }
   return t - points[lo].t <= points[hi].t - t ? lo : hi;
 }
+
+// The line's value at time t, interpolated between the marks either side (so a moving dot rides
+// the line smoothly), plus the nearest real mark for the tooltip's stats.
+function pointAt(s, t, x, y) {
+  const pts = s.points;
+  const tt = Math.min(pts[pts.length - 1].t, Math.max(pts[0].t, t));
+  let k = 1;
+  while (k < pts.length - 1 && pts[k].t < tt) k += 1;
+  const a = pts[k - 1];
+  const b = pts[k];
+  const f = b.t === a.t ? 0 : (tt - a.t) / (b.t - a.t);
+  const r = a.r + (b.r - a.r) * f;
+  return { i: nearestMark(pts, tt), t: tt, fx: x(tt) / W, fy: y(r) / H };
+}
+
+// Demo timings (ms).
+const DEMO = { delay: 700, follow: 2000, fade: 400, key: "fl-demo-seen" };
 
 // Return and annualised volatility from the first mark to mark i, using running sums of the
 // daily returns.
@@ -134,6 +154,105 @@ export default function FundLines({ portfolios: initial }) {
   // Touch only: the line whose tooltip a first tap opened; tapping it again opens the fund.
   const [armed, setArmed] = useState(null);
   const pointerType = useRef("mouse");
+  // Demo: "idle" | "run" | "out" | "done". A ref too, so handlers can cancel it.
+  const [demo, setDemo] = useState("idle");
+  const demoRef = useRef("idle");
+  const overChart = useRef(false);
+  const setDemoState = (state) => {
+    demoRef.current = state;
+    setDemo(state);
+  };
+
+  useEffect(() => {
+    const el = box.current;
+    const live = chart?.series.filter((s) => s.points.length >= 2) ?? [];
+    if (!el || !live.length || demoRef.current !== "idle") return undefined;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(DEMO.key) === "1";
+    } catch {
+      // Storage blocked: show it anyway.
+    }
+    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      demoRef.current = "done";
+      return undefined;
+    }
+
+    // The top fund: the line that ends highest.
+    const lead = live.reduce((a, b) => (b.points[b.points.length - 1].r > a.points[a.points.length - 1].r ? b : a));
+    const index = chart.series.indexOf(lead);
+    const last = lead.points[lead.points.length - 1].t;
+    // Where the mouse is across the chart (0-1), tracked from page load; null until it moves.
+    let mouseFx = null;
+    const timers = [];
+    const show = () => {
+      const t = mouseFx === null ? last : chart.t0 + mouseFx * (chart.t1 - chart.t0);
+      setHover({ index, ...pointAt(lead, t, chart.x, chart.y) });
+    };
+    const onPointer = (event) => {
+      if (event.pointerType === "touch") return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width) return;
+      mouseFx = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+      if (demoRef.current === "run") show();
+    };
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    const cleanup = () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("pointermove", onPointer);
+    };
+    const finish = () => {
+      cleanup();
+      if (demoRef.current === "run" || demoRef.current === "out") setHover(null);
+      setDemoState("done");
+    };
+    const start = () => {
+      if (demoRef.current !== "idle" || document.hidden) return;
+      try {
+        sessionStorage.setItem(DEMO.key, "1");
+      } catch {
+        // ignore
+      }
+      setDemoState("run");
+      show();
+      timers.push(
+        setTimeout(() => {
+          if (demoRef.current !== "run") return;
+          window.removeEventListener("pointermove", onPointer);
+          // Mouse already on the chart: hand straight over to the normal hover.
+          if (overChart.current) {
+            setDemoState("done");
+            return;
+          }
+          setDemoState("out");
+          timers.push(setTimeout(finish, DEMO.fade));
+        }, DEMO.follow),
+      );
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.6 && demoRef.current === "idle") {
+          observer.disconnect();
+          timers.push(setTimeout(start, DEMO.delay));
+        }
+      },
+      { threshold: [0, 0.6, 1] },
+    );
+    observer.observe(el);
+    const onHidden = () => document.hidden && demoRef.current === "run" && finish();
+    document.addEventListener("visibilitychange", onHidden);
+    return () => {
+      observer.disconnect();
+      cleanup();
+      document.removeEventListener("visibilitychange", onHidden);
+    };
+  }, [chart]);
+
+  // A tap or click ends the demo at once; the real hover takes over.
+  const endDemo = () => {
+    if (demoRef.current === "idle" || demoRef.current === "run" || demoRef.current === "out") setDemoState("done");
+  };
 
   if (!chart) return null;
   const { series, t0, t1, x, y } = chart;
@@ -159,10 +278,15 @@ export default function FundLines({ portfolios: initial }) {
   }
 
   function onMove(event) {
+    overChart.current = true;
+    // While the demo runs, the top fund stays hovered (its window listener follows the mouse).
+    if (demoRef.current === "run" && event.pointerType !== "touch") return;
+    endDemo();
     setHover(nearest(event));
   }
 
   function onClick(event) {
+    endDemo();
     const hit = nearest(event);
     if (!hit) return;
     if (pointerType.current === "touch" && armed !== hit.index) {
@@ -174,6 +298,8 @@ export default function FundLines({ portfolios: initial }) {
   }
 
   function onLeave() {
+    overChart.current = false;
+    if (demoRef.current === "run" || demoRef.current === "out") return;
     setHover(null);
     setArmed(null);
   }
@@ -189,10 +315,11 @@ export default function FundLines({ portfolios: initial }) {
   return (
     <div className="fl">
       <div
-        className="fl__chart"
+        className={`fl__chart${demo === "run" ? " is-demo" : demo === "out" ? " is-demo is-demo-out" : ""}`}
         ref={box}
         onPointerDown={(event) => {
           pointerType.current = event.pointerType;
+          endDemo();
         }}
         onPointerMove={onMove}
         onPointerLeave={onLeave}

@@ -203,6 +203,26 @@
   transform: translate(calc(-100% - 16px), -50%);
 }
 
+/* Demo sweep (FundLines.jsx): the tooltip fades in as it starts gliding, and out at the end. */
+.fl__chart.is-demo .fl__tip,
+.fl__chart.is-demo .fl__guide,
+.fl__chart.is-demo .fl__dot {
+  animation: fl-demo-in 0.3s ease;
+  transition: opacity 0.4s ease;
+}
+
+.fl__chart.is-demo-out .fl__tip,
+.fl__chart.is-demo-out .fl__guide,
+.fl__chart.is-demo-out .fl__dot {
+  opacity: 0;
+}
+
+@keyframes fl-demo-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .fl__tip strong {
   display: flex;
   align-items: center;
