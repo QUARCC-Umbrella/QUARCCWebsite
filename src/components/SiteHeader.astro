@@ -1,5 +1,5 @@
 ---
-import { NAV } from "../lib/site";
+import { COMMUNITY, FOOTER_EXPLORE, NAV } from "../lib/site";
 
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const isActive = (href: string) => path.startsWith(href);
@@ -16,22 +16,39 @@ const isActive = (href: string) => path.startsWith(href);
     <a href="/" class="site-logo" aria-label="QUARCC home">
       <img src="/quarcc-logo.png" alt="QUARCC" width="75" height="50" />
     </a>
-    <div class="nav-dock" data-nav-dock>
-      <div class="nav-dock__clip">
-        <nav class="site-nav" id="site-nav" aria-label="Main">
-          {NAV.map((item) => (
-            <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
-              {item.label}
-            </a>
-          ))}
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <!-- Desktop, once scrolled: the links above fade up and this chevron fades in at the
+         centre. Hovering or clicking the bar opens the card below with every link. -->
+    <button class="nav-chevron" type="button" aria-controls="nav-card" aria-expanded="false" data-nav-chevron>
+      <span aria-hidden="true"></span>
+      <b class="sr-only">Show all pages</b>
+    </button>
+    <div class="nav-card" id="nav-card" data-nav-card>
+      <div class="nav-card__box">
+        <nav aria-labelledby="nav-card-pages">
+          <p class="nav-card__h" id="nav-card-pages">Pages</p>
+          <ul>
+            <li><a href="/" aria-current={path === "/" ? "page" : undefined}>Home</a></li>
+            {FOOTER_EXPLORE.map((item) => (
+              <li><a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-labelledby="nav-card-community">
+          <p class="nav-card__h" id="nav-card-community">Community</p>
+          <ul>
+            {COMMUNITY.map((item) => (
+              <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label} <span aria-hidden="true">↗</span></a></li>
+            ))}
+          </ul>
         </nav>
       </div>
-      <span class="nav-dock__iconbox">
-        <button class="nav-dock__toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-dock-toggle>
-          <span></span>
-          <b class="sr-only">Show menu</b>
-        </button>
-      </span>
     </div>
     <a href="/join/" class="site-header__cta btn--glow" aria-current={isActive("/join/") ? "page" : undefined}>
       Join QUARCC
@@ -51,24 +68,50 @@ const isActive = (href: string) => path.startsWith(href);
     toggle.setAttribute("aria-expanded", String(open));
   });
 
-  // Desktop: once scrolled, the nav links fold into a menu icon beside "Join QUARCC".
-  // Hover or keyboard focus opens them again (CSS); a click/tap pins them open.
-  const dock = document.querySelector<HTMLElement>("[data-nav-dock]");
-  const dockToggle = document.querySelector<HTMLButtonElement>("[data-dock-toggle]");
-  const setDockOpen = (open: boolean) => {
-    dock?.classList.toggle("is-open", open);
-    dockToggle?.setAttribute("aria-expanded", String(open));
+  // Desktop, once scrolled: the nav links fade up and a chevron takes their place. Hovering
+  // the bar or focusing inside it opens the dropdown card (CSS); a click anywhere on the bar
+  // (other than a link or button) or on the chevron pins it open. A second click, a click
+  // outside or Escape closes it; .is-card-dismissed keeps it shut while the pointer or focus
+  // is still on the bar, until the pointer re-enters or focus leaves.
+  const chevron = document.querySelector<HTMLButtonElement>("[data-nav-chevron]");
+  const card = document.querySelector<HTMLElement>("[data-nav-card]");
+  const setCardOpen = (open: boolean) => {
+    header?.classList.toggle("is-card-open", open);
+    header?.classList.toggle("is-card-dismissed", !open && (header.matches(":hover") || header.contains(document.activeElement)));
+    chevron?.setAttribute("aria-expanded", String(open));
   };
-  dockToggle?.addEventListener("click", () => setDockOpen(!dock?.classList.contains("is-open")));
+  const undismiss = () => {
+    if (header && !header.matches(":hover") && !header.contains(document.activeElement)) header.classList.remove("is-card-dismissed");
+  };
+  // A fresh hover always means "show me": entering the bar clears a dismissal.
+  header?.addEventListener("pointerenter", () => header.classList.remove("is-card-dismissed"));
+  header?.addEventListener("pointerleave", undismiss);
+  // Same for focus arriving from outside the bar.
+  header?.addEventListener("focusin", (event) => {
+    if (!header.contains(event.relatedTarget as Node | null)) header.classList.remove("is-card-dismissed");
+  });
+  header?.addEventListener("focusout", () => setTimeout(undismiss));
+  const cardOpen = () => header?.classList.contains("is-card-open") ?? false;
+  header?.addEventListener("click", (event) => {
+    if (!header.classList.contains("is-scrolled")) return;
+    const target = event.target as Element;
+    if (card?.contains(target)) return;
+    if (target.closest("a, button") && target.closest("[data-nav-chevron]") === null) return;
+    setCardOpen(!cardOpen());
+  });
   document.addEventListener("click", (event) => {
-    if (dock?.classList.contains("is-open") && !dock.contains(event.target as Node)) setDockOpen(false);
+    if (cardOpen() && !header?.contains(event.target as Node)) setCardOpen(false);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setDockOpen(false);
+    if (event.key !== "Escape" || !header?.classList.contains("is-scrolled")) return;
+    const focusInCard = card?.contains(document.activeElement) ?? false;
+    if (!cardOpen() && !focusInCard && !header.matches(":hover") && !header.contains(document.activeElement)) return;
+    if (focusInCard) chevron?.focus();
+    setCardOpen(false);
   });
 
   // The header "Join QUARCC" button stays quiet at the top of the page and gets its
-  // full glow once the visitor has scrolled down. The same point folds the nav.
+  // full glow once the visitor has scrolled down. The same point swaps the nav for the chevron.
   const SCROLL_GLOW = 160;
   let scrolled: boolean | null = null;
   const onScroll = () => {
@@ -76,7 +119,7 @@ const isActive = (href: string) => path.startsWith(href);
     if (next === scrolled) return;
     scrolled = next;
     header?.classList.toggle("is-scrolled", next);
-    if (!next) setDockOpen(false);
+    if (!next) setCardOpen(false);
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });

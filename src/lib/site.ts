@@ -36,6 +36,14 @@ export const NAV = [
 
 export const FOOTER_EXPLORE = [...NAV, { href: "/faq/", label: "FAQ" }];
 
+// External community links (footer and the header's dropdown card).
+export const COMMUNITY = [
+  { href: CONTACT.discord, label: "Discord" },
+  { href: CONTACT.linkedin, label: "LinkedIn" },
+  { href: CONTACT.instagram, label: "Instagram" },
+  { href: CONTACT.github, label: "GitHub" },
+];
+
 export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();
 }

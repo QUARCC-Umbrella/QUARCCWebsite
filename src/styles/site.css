@@ -345,134 +345,256 @@ p {
 
 .site-nav a[aria-current="page"] {
   color: var(--cream);
+  text-shadow: 0 0 12px rgba(239, 230, 214, 0.35);
 }
 
+/* Current page: a soft glow rising from under the link, in the glowing buttons' two tones
+   (warm cream core, cool purple halo). It breathes on the same 3.2s cycle as .btn--glow.
+   Its centre sits on the header's bottom edge (25.5px below the link) and the clip-path cuts
+   the lower half, so it reads as light coming up from the edge of the nav. */
 .site-nav a[aria-current="page"]::after {
   content: "";
   position: absolute;
+  z-index: -1;
   left: 50%;
-  bottom: -9px;
-  width: 4px;
-  height: 4px;
-  margin-left: -2px;
+  bottom: calc(-25.5px - 22px);
+  width: calc(100% + 56px);
+  height: 44px;
+  transform: translateX(-50%);
   border-radius: 50%;
-  background: var(--purple-soft);
-  box-shadow: 0 0 8px rgba(200, 106, 228, 0.9);
+  background:
+    radial-gradient(40% 32% at 50% 50%, rgba(255, 247, 234, 0.85), rgba(239, 230, 214, 0.35) 55%, rgba(239, 230, 214, 0) 100%),
+    radial-gradient(closest-side, rgba(200, 106, 228, 0.7), rgba(200, 106, 228, 0.28) 55%, rgba(200, 106, 228, 0));
+  filter: blur(6px);
+  clip-path: inset(-30px -30px 50% -30px);
+  opacity: 0.75;
+  pointer-events: none;
+  animation: nav-glow 3.2s ease-in-out infinite;
 }
 
-/* Nav dock: on desktop, once the page has scrolled (.is-scrolled), the links fold into a
-   menu icon left of "Join QUARCC". Hover, keyboard focus or a click (.is-open) unfolds them.
-   On mobile the wrappers disappear (display: contents) and the regular menu takes over. */
-.nav-dock,
-.nav-dock__clip {
-  display: contents;
+@keyframes nav-glow {
+  50% {
+    opacity: 0.52;
+  }
 }
 
-.nav-dock__iconbox {
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a[aria-current="page"]::after {
+    animation: none;
+  }
+}
+
+/* Scrolled nav (desktop): once the page has scrolled (.is-scrolled), the links fade upward
+   and a chevron fades in at the centre of the bar. Hovering the bar, keyboard focus inside
+   it, or a click (.is-card-open) drops a card down with every page and the community links.
+   Mobile keeps its own menu, so the chevron and card are desktop only. */
+.nav-chevron,
+.nav-card {
   display: none;
 }
 
 @media (min-width: 961px) {
-  .nav-dock {
-    display: flex;
-    align-items: center;
-    transition: margin-right 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .nav-dock__clip {
-    display: grid;
-    grid-template-columns: 1fr;
+  .site-nav {
     transition:
-      grid-template-columns 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-      opacity 0.25s ease;
+      opacity 0.25s ease,
+      transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s linear 0s;
   }
 
-  /* Links stay pinned to the right while the clip narrows, so they fold toward the icon.
-     Padding keeps the active-page dot from being clipped. */
-  .nav-dock__clip > .site-nav {
-    min-width: 0;
-    overflow: hidden;
-    justify-content: flex-end;
-    padding-block: 14px;
-    margin-block: -14px;
-  }
-
-  .nav-dock__iconbox {
-    display: block;
-    width: 0;
-    overflow: hidden;
+  .site-header.is-scrolled .site-nav {
     opacity: 0;
+    transform: translateY(-12px);
+    visibility: hidden;
+    pointer-events: none;
     transition:
-      width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-      opacity 0.2s ease;
+      opacity 0.25s ease,
+      transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s linear 0.3s;
   }
 
-  .nav-dock__toggle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
+  .nav-chevron {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
     padding: 0;
+    border: 0;
     border-radius: 999px;
-    border: 1px solid var(--line-strong);
     background: transparent;
     color: var(--cream);
     cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-
-  .nav-dock__toggle:hover {
-    border-color: rgba(239, 230, 214, 0.3);
-    background: rgba(239, 230, 214, 0.04);
-  }
-
-  .nav-dock__toggle span,
-  .nav-dock__toggle span::before,
-  .nav-dock__toggle span::after {
-    display: block;
-    position: relative;
-    width: 14px;
-    height: 1.5px;
-    background: currentColor;
-    content: "";
-  }
-
-  .nav-dock__toggle span::before {
-    position: absolute;
-    top: -4.5px;
-  }
-
-  .nav-dock__toggle span::after {
-    position: absolute;
-    top: 4.5px;
-  }
-
-  /* Folded state. The short delay stops it snapping shut when the pointer grazes the edge. */
-  .site-header.is-scrolled .nav-dock:not(:hover):not(:has(:focus-visible)):not(.is-open) {
-    margin-right: -16px;
-    transition-delay: 0.12s;
-  }
-
-  .site-header.is-scrolled .nav-dock:not(:hover):not(:has(:focus-visible)):not(.is-open) .nav-dock__clip {
-    grid-template-columns: 0fr;
     opacity: 0;
-    transition-delay: 0.12s;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
   }
 
-  .site-header.is-scrolled .nav-dock:not(:hover):not(:has(:focus-visible)):not(.is-open) .nav-dock__iconbox {
-    width: 34px;
+  /* A ">" turned 90 degrees: two strokes meeting at the bottom. */
+  .nav-chevron span {
+    width: 9px;
+    height: 9px;
+    margin-top: -5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.25s ease, margin 0.25s ease;
+  }
+
+  .nav-chevron:hover,
+  .nav-chevron:focus-visible {
+    background: rgba(239, 230, 214, 0.06);
+  }
+
+  /* Fades in just after the links have faded out. */
+  .site-header.is-scrolled .nav-chevron {
+    opacity: 0.85;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.3s ease 0.22s,
+      transform 0.35s ease 0.22s,
+      visibility 0s linear 0s;
+  }
+
+  .nav-card {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    display: block;
+    /* Transparent bridge so the pointer can travel from the bar to the card. */
+    padding-top: 10px;
+    transform: translate(-50%, -6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.18s ease 0.08s,
+      transform 0.22s ease 0.08s,
+      visibility 0s linear 0.3s;
+  }
+
+  .nav-card__box {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 48px;
+    width: 620px;
+    padding: 30px 36px 26px;
+    isolation: isolate;
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    background: #0d0b10;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.55),
+      0 0 40px rgba(200, 106, 228, 0.06);
+  }
+
+  .nav-card__h {
+    margin: 0 0 14px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: rgba(239, 230, 214, 0.92);
+  }
+
+  .nav-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-card nav:first-child ul {
+    columns: 2;
+    column-gap: 32px;
+  }
+
+  .nav-card li {
+    break-inside: avoid;
+  }
+
+  .nav-card a {
+    position: relative;
+    display: inline-block;
+    padding: 8px 0;
+    white-space: nowrap;
+    font-size: 16.5px;
+    color: rgba(239, 230, 214, 0.78);
+    transition: color 0.15s ease;
+  }
+
+  .nav-card a:hover,
+  .nav-card a:focus-visible {
+    color: var(--cream);
+  }
+
+  .nav-card a[aria-current="page"] {
+    color: var(--cream);
+    text-shadow: 0 0 12px rgba(239, 230, 214, 0.35);
+  }
+
+  /* Current page: the same two-tone glow as the bar's current link, here sitting under the text. */
+  .nav-card a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: calc(100% + 48px);
+    height: 34px;
+    transform: translate(-50%, -30%);
+    border-radius: 50%;
+    background:
+      radial-gradient(40% 32% at 50% 50%, rgba(255, 247, 234, 0.85), rgba(239, 230, 214, 0.35) 55%, rgba(239, 230, 214, 0) 100%),
+      radial-gradient(closest-side, rgba(200, 106, 228, 0.7), rgba(200, 106, 228, 0.28) 55%, rgba(200, 106, 228, 0));
+    filter: blur(7px);
+    opacity: 0.6;
+    pointer-events: none;
+    animation: nav-glow-card 3.2s ease-in-out infinite;
+  }
+
+  @keyframes nav-glow-card {
+    50% {
+      opacity: 0.42;
+    }
+  }
+
+  .site-header.is-scrolled:not(.is-card-dismissed):hover .nav-card,
+  .site-header.is-scrolled:not(.is-card-dismissed):focus-within .nav-card,
+  .site-header.is-scrolled.is-card-open .nav-card {
     opacity: 1;
-    transition-delay: 0.12s;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+    transition:
+      opacity 0.18s ease,
+      transform 0.22s ease,
+      visibility 0s linear 0s;
+  }
+
+  .site-header.is-scrolled:not(.is-card-dismissed):hover .nav-chevron span,
+  .site-header.is-scrolled:not(.is-card-dismissed):focus-within .nav-chevron span,
+  .site-header.is-scrolled.is-card-open .nav-chevron span {
+    margin-top: 5px;
+    transform: rotate(-135deg);
   }
 }
 
 @media (min-width: 961px) and (prefers-reduced-motion: reduce) {
-  .nav-dock,
-  .nav-dock__clip,
-  .nav-dock__iconbox {
+  .site-nav,
+  .nav-chevron,
+  .nav-chevron span,
+  .nav-card {
     transition: none !important;
+  }
+
+  .nav-card a[aria-current="page"]::after {
+    animation: none;
   }
 }
 
@@ -1136,23 +1258,9 @@ a.card:hover {
   padding: 24px 24px 22px;
 }
 
-/* Whole card is the LinkedIn link (home page): a small arrow top-right hints at it. */
+/* Whole card is the member's LinkedIn link. */
 .member--link {
   display: block;
-}
-
-.member__go {
-  position: absolute;
-  top: 20px;
-  right: 22px;
-  font-size: 14px;
-  color: var(--text-soft);
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.member--link:hover .member__go {
-  color: var(--cream);
-  transform: translate(2px, -2px);
 }
 
 .avatar {

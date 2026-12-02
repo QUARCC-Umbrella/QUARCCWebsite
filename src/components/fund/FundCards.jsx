@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import AsciiFill from "./AsciiFill.jsx";
 import useLivePortfolios from "./useLivePortfolios.js";
-import { NA, displayName, navBn, num, period, signed } from "./format.js";
+import { displayName, navBn, num, period, signed } from "./format.js";
 
 const YEAR_MS = 365.25 * 864e5;
 
@@ -49,12 +49,11 @@ function stats(portfolio) {
   const facts = portfolio.factsheet ?? {};
   const rows = facts.performance ?? [];
   return {
-    nav: navBn(facts.keyFacts?.nav, 2),
+    nav: navBn(facts.keyFacts?.nav, 1),
     y1: period(rows, "1y").fund,
     ytd: period(rows, "YTD").fund,
     sharpe: facts.keyStatistics?.sharpe?.fund,
     asset: facts.keyFacts?.assetClass ?? portfolio.strategy,
-    names: portfolio.exposures?.names,
     daily: facts.series?.daily ?? [],
   };
 }
@@ -67,30 +66,21 @@ export default function FundCards({ portfolios: initial }) {
       {portfolios.map((portfolio, index) => {
         const s = stats(portfolio);
         return (
-          <article key={portfolio.slug} className={`fc-card ${index % 2 ? "is-lilac" : ""}`}>
-            <div className="fc-card__top">
-              <span className="fc-live">Marked daily</span>
-              <a className="fc-card__link" href={`/paper-fund/${portfolio.slug}/`}>
-                Fact sheet <span className="arrow">→</span>
-              </a>
-            </div>
-            <h2 className="fc-card__name">
-              <a href={`/paper-fund/${portfolio.slug}/`}>{displayName(portfolio.name)}</a>
-            </h2>
-            <p className="fc-card__meta">
-              {s.asset} · {s.names ?? NA} names
-            </p>
+          // The whole card links to the fund's page.
+          <a key={portfolio.slug} className={`fc-card ${index % 2 ? "is-lilac" : ""}`} href={`/paper-fund/${portfolio.slug}/`}>
+            <h2 className="fc-card__name">{displayName(portfolio.name)}</h2>
+            {s.asset ? <p className="fc-card__meta">{s.asset}</p> : null}
             <div className="fc-card__stats">
               <div className="fc-nav">
                 <strong>{s.nav}</strong>
                 <span>NAV</span>
               </div>
               <div>
-                <strong>{signed(s.y1, 2)}</strong>
+                <strong>{signed(s.y1, 1)}</strong>
                 <span>1Y</span>
               </div>
               <div>
-                <strong>{signed(s.ytd, 2)}</strong>
+                <strong>{signed(s.ytd, 1)}</strong>
                 <span>YTD</span>
               </div>
               <div>
@@ -101,7 +91,7 @@ export default function FundCards({ portfolios: initial }) {
             <div className="fc-card__chart">
               <AreaChart daily={s.daily} width={524} height={120} tone={index % 2 ? "lilac" : "purple"} />
             </div>
-          </article>
+          </a>
         );
       })}
     </div>

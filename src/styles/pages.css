@@ -1643,37 +1643,44 @@ summary:hover .more-toggle::before {
   gap: 20px;
 }
 
+/* Each card is one link to its fund's page. */
 .fc-card {
   position: relative;
+  display: block;
   padding: 30px 32px 30px;
   border-radius: 20px;
   border: 1px solid var(--line);
   background: linear-gradient(180deg, #0f0c12 0%, #08060a 70%);
   overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.fc-card:hover {
+  border-color: rgba(239, 230, 214, 0.3);
+  transform: translateY(-2px);
+}
+
+.fc-card:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
 }
 
 .fc-card.is-lilac {
-  border-color: rgba(199, 173, 208, 0.22);
   background: linear-gradient(180deg, #0f0c12 0%, #08060a 72%);
+}
+
+.fc-card.is-lilac:not(:hover) {
+  border-color: rgba(199, 173, 208, 0.22);
 }
 
 .fc-card > * {
   position: relative;
 }
 
-.fc-card__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.fc-card__link {
-  font-size: 14.5px;
-  color: var(--cream);
-}
-
 .fc-card__name {
-  margin-top: 18px;
+  margin-top: 0;
   font-size: 40px;
   line-height: 1;
 }

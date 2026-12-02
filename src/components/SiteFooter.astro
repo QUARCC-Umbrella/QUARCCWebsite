@@ -1,13 +1,8 @@
 ---
-import { CONTACT, FOOTER_EXPLORE, PARTNER_MAILTO, SITE_FULL_NAME } from "../lib/site";
+import { COMMUNITY, CONTACT, FOOTER_EXPLORE, PARTNER_MAILTO, SITE_FULL_NAME } from "../lib/site";
 
 const year = new Date().getFullYear();
-const community = [
-  { href: CONTACT.discord, label: "Discord" },
-  { href: CONTACT.linkedin, label: "LinkedIn" },
-  { href: CONTACT.instagram, label: "Instagram" },
-  { href: CONTACT.github, label: "GitHub" },
-];
+const community = COMMUNITY;
 ---
 
 <footer class="site-footer">
