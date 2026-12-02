@@ -15,8 +15,8 @@ export const CONTACT = {
   instagramHandle: "@quarcc.mtl",
   linkedin: "https://www.linkedin.com/company/quarcc/",
   linkedinHandle: "/company/quarcc",
-  discord: "https://discord.gg/9w7AZxP5",
-  discordHandle: "discord.gg/9w7AZxP5",
+  discord: "https://discord.gg/Zum75d7Ppp",
+  discordHandle: "discord.gg/Zum75d7Ppp",
   github: "https://github.com/QUARCC-Umbrella",
 };
 

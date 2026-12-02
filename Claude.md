@@ -15,7 +15,7 @@ make a sitemap, schema, and robots.txt to ensure the website stays indexable. en
 - Unverified home claims hidden: alumni FIRM LOGO strip, "Apply for Winter 2027", "FIAM Finalists Fall 2026", "QUARCC Open", WRDS. Competition card/table come from trophies data.
 - Copy follows the mockups (content JSON updated).
 - Canonical domain: `https://www.quarcc.com`.
-- Fonts: Instrument Serif (headings), Geist (body), Geist Mono (labels), all self-hosted in `Public/fonts`.
+- Fonts: QUARCCSUFFIX (headings; modified Libre Caslon Text, OFL), Geist (body), Geist Mono (labels), all self-hosted in `Public/fonts`.
 - Commit on `nic-edits-colours` once screenshots pass. No push.
 
 ## Checklist (status 2026-11-07)

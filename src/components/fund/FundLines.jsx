@@ -1,17 +1,23 @@
 import { useMemo, useRef, useState } from "react";
 import AsciiFill from "./AsciiFill.jsx";
 import useLivePortfolios from "./useLivePortfolios.js";
-import { displayName, longDate, signed } from "./format.js";
+import { NA, displayName, longDate, pct, signed } from "./format.js";
 
 // Every live fund on one chart: cumulative return over the last WINDOW_MONTHS months, each line
-// rebased to 0% at the start of the window so they share an axis. Hovering the chart
-// highlights the line nearest the pointer and names it in a tooltip.
+// rebased to 0% at the start of the window so they share an axis. Hovering the chart snaps to the
+// nearest line's closest mark and shows, from the start of the window to that mark, the return
+// and the annualised volatility. Clicking opens that fund's page (on touch, the
+// first tap shows the tooltip and a second tap on the same line opens it).
 // Each line has the dimmed ASCII fill beneath it, as on the earlier fund cards.
 
 // The first two match the original fund cards (purple, lilac).
 const COLORS = ["#c45be0", "#d9c4e2", "#d07ab0", "#9b86f0", "#e8b27a"];
 // How far back the chart reaches, in calendar months from the latest mark.
 const WINDOW_MONTHS = 3;
+// Marks are daily (trading days).
+const PERIODS_PER_YEAR = 252;
+// Fewer daily returns than this and vol is too noisy to show.
+const MIN_RETURNS = 5;
 // SVG user units; the chart stretches to its box (strokes don't scale).
 const W = 1000;
 const H = 300;
@@ -19,6 +25,8 @@ const PAD_T = 18;
 const PAD_B = 18;
 
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
+const fundUrl = (slug) => `/paper-fund/${slug}/`;
+const shortDay = (t) => longDate(iso(t)).replace(/ \d{4}$/, "");
 
 function rawSeries(portfolio) {
   return (portfolio.factsheet?.series?.daily ?? [])
@@ -28,8 +36,8 @@ function rawSeries(portfolio) {
     .sort((a, b) => a.t - b.t);
 }
 
-// Value of a series at time t (linear between marks); null outside its range.
-function valueAt(points, t) {
+// Index of the mark nearest time t; null outside the series' range.
+function nearestMark(points, t) {
   if (!points.length || t < points[0].t || t > points[points.length - 1].t) return null;
   let lo = 0;
   let hi = points.length - 1;
@@ -38,10 +46,19 @@ function valueAt(points, t) {
     if (points[mid].t <= t) lo = mid;
     else hi = mid;
   }
-  const a = points[lo];
-  const b = points[hi];
-  if (b.t === a.t) return a.r;
-  return a.r + ((b.r - a.r) * (t - a.t)) / (b.t - a.t);
+  return t - points[lo].t <= points[hi].t - t ? lo : hi;
+}
+
+// Return and annualised volatility from the first mark to mark i, using running sums of the
+// daily returns.
+function statsTo(s, i) {
+  const n = i;
+  const ret = s.points[i].r;
+  if (n < MIN_RETURNS) return { ret, vol: null };
+  const mean = s.sum[i] / n;
+  const variance = (s.sumSq[i] - n * mean * mean) / (n - 1);
+  const vol = Math.sqrt(Math.max(variance, 0)) * Math.sqrt(PERIODS_PER_YEAR);
+  return { ret, vol };
 }
 
 function useChart(portfolios) {
@@ -58,11 +75,21 @@ function useChart(portfolios) {
       let inWindow = rows.filter((d) => d.t >= start);
       if (inWindow.length < 2) inWindow = rows;
       const base = inWindow[0]?.v;
+      // sum[i] / sumSq[i]: running totals of the daily returns up to mark i.
+      const sum = [0];
+      const sumSq = [0];
+      for (let i = 1; i < inWindow.length; i += 1) {
+        const daily = inWindow[i].v / inWindow[i - 1].v - 1;
+        sum.push(sum[i - 1] + daily);
+        sumSq.push(sumSq[i - 1] + daily * daily);
+      }
       return {
         slug: portfolio.slug,
         name: displayName(portfolio.name),
         color: COLORS[index % COLORS.length],
         points: base ? inWindow.map((d) => ({ t: d.t, r: d.v / base - 1 })) : [],
+        sum,
+        sumSq,
       };
     });
 
@@ -85,7 +112,7 @@ function useChart(portfolios) {
       s.last = s.points[s.points.length - 1]?.r;
     }
 
-    return { series, t0, t1, y };
+    return { series, t0, t1, x, y };
   }, [portfolios]);
 }
 
@@ -94,35 +121,60 @@ export default function FundLines({ portfolios: initial }) {
   const chart = useChart(portfolios);
   const box = useRef(null);
   const [hover, setHover] = useState(null);
+  // Touch only: the line whose tooltip a first tap opened; tapping it again opens the fund.
+  const [armed, setArmed] = useState(null);
+  const pointerType = useRef("mouse");
 
   if (!chart) return null;
-  const { series, t0, t1, y } = chart;
+  const { series, t0, t1, x, y } = chart;
   const active = hover?.index ?? null;
 
-  function onMove(event) {
+  // The line nearest the pointer, snapped to its closest mark, or null.
+  function nearest(event) {
     const rect = box.current?.getBoundingClientRect();
-    if (!rect?.width) return;
+    if (!rect?.width) return null;
     const fx = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-    const t = t0 + fx * (t1 - t0);
     const py = ((event.clientY - rect.top) / rect.height) * H;
+    const t = t0 + fx * (t1 - t0);
     let best = null;
     series.forEach((s, index) => {
-      const r = valueAt(s.points, t);
-      if (r === null) return;
-      const distance = Math.abs(y(r) - py);
-      if (!best || distance < best.distance) best = { index, r, distance };
+      const i = nearestMark(s.points, t);
+      if (i === null) return;
+      const distance = Math.abs(y(s.points[i].r) - py);
+      if (!best || distance < best.distance) best = { index, i, distance };
     });
-    if (!best) {
-      setHover(null);
+    if (!best) return null;
+    const p = series[best.index].points[best.i];
+    return { index: best.index, i: best.i, t: p.t, fx: x(p.t) / W, fy: y(p.r) / H };
+  }
+
+  function onMove(event) {
+    setHover(nearest(event));
+  }
+
+  function onClick(event) {
+    const hit = nearest(event);
+    if (!hit) return;
+    if (pointerType.current === "touch" && armed !== hit.index) {
+      setArmed(hit.index);
+      setHover(hit);
       return;
     }
-    setHover({ index: best.index, t, r: best.r, fx, fy: y(best.r) / H });
+    window.location.href = fundUrl(series[hit.index].slug);
+  }
+
+  function onLeave() {
+    setHover(null);
+    setArmed(null);
   }
 
   const summary = series
     .filter((s) => s.last !== undefined)
     .map((s) => `${s.name} ${signed(s.last, 1)}`)
     .join(", ");
+
+  const tip = hover && series[hover.index];
+  const stats = tip && statsTo(tip, hover.i);
 
   return (
     <div className="fl">
@@ -135,8 +187,12 @@ export default function FundLines({ portfolios: initial }) {
       <div
         className="fl__chart"
         ref={box}
+        onPointerDown={(event) => {
+          pointerType.current = event.pointerType;
+        }}
         onPointerMove={onMove}
-        onPointerLeave={() => setHover(null)}
+        onPointerLeave={onLeave}
+        onClick={onClick}
         role="img"
         aria-label={`Live funds, cumulative return over the last ${WINDOW_MONTHS} months: ${summary}.`}
       >
@@ -172,19 +228,29 @@ export default function FundLines({ portfolios: initial }) {
             <span className="fl__guide" style={{ left: `${hover.fx * 100}%` }} />
             <span
               className="fl__dot"
-              style={{ left: `${hover.fx * 100}%`, top: `${hover.fy * 100}%`, background: series[hover.index].color }}
+              style={{ left: `${hover.fx * 100}%`, top: `${hover.fy * 100}%`, background: tip.color }}
             />
             <div
-              className={`fl__tip ${hover.fx > 0.68 ? "is-left" : ""}`}
+              className={`fl__tip ${hover.fx > 0.6 ? "is-left" : ""}`}
               style={{ left: `${hover.fx * 100}%`, top: `${hover.fy * 100}%` }}
             >
               <strong>
-                <i style={{ background: series[hover.index].color }} />
-                {series[hover.index].name}
+                <i style={{ background: tip.color }} />
+                {tip.name}
               </strong>
               <span>
-                {longDate(iso(hover.t))} · {signed(hover.r, 1)}
+                {shortDay(tip.points[0].t)} – {longDate(iso(hover.t))}
               </span>
+              <dl className="fl__stats">
+                <div>
+                  <dt>Return</dt>
+                  <dd>{signed(stats.ret, 1)}</dd>
+                </div>
+                <div>
+                  <dt>Vol</dt>
+                  <dd>{stats.vol === null ? NA : pct(stats.vol, 1)}</dd>
+                </div>
+              </dl>
             </div>
           </>
         ) : null}

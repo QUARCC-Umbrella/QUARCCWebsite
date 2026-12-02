@@ -63,7 +63,7 @@
 .home-hero__title {
   font-size: 48px;
   line-height: 1.02;
-  letter-spacing: -0.012em;
+  letter-spacing: var(--serif-tracking);
   text-wrap: balance;
 }
 
@@ -127,7 +127,7 @@
   position: relative;
   height: clamp(100px, 15vh, 190px);
   margin: 18px -24px 0;
-  cursor: crosshair;
+  cursor: pointer;
   touch-action: pan-y;
 }
 
@@ -217,6 +217,33 @@
   border-radius: 50%;
 }
 
+/* Return / vol from the start of the window to the hovered mark. */
+.fl__stats {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: 18px;
+  margin: 10px 0 0;
+  padding: 10px 0 0 14px;
+  border-top: 1px solid var(--line);
+}
+
+.fl__stats dt {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.fl__stats dd {
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+}
+
+
 /* ---- Research ---- */
 
 .paper-card {
@@ -302,6 +329,7 @@
   grid-column: 1;
   margin-top: 6px;
   font-family: var(--serif);
+  letter-spacing: var(--serif-tracking);
   font-size: 26px;
   line-height: 1.15;
   color: var(--cream);
@@ -689,6 +717,7 @@ a.compete__row:hover {
 .event-row__day {
   display: block;
   font-family: var(--serif);
+  letter-spacing: var(--serif-tracking);
   font-size: 52px;
   line-height: 0.9;
   color: var(--cream);
@@ -987,6 +1016,7 @@ a.stat:hover {
 
 .stat__num {
   font-family: var(--serif);
+  letter-spacing: var(--serif-tracking);
   font-size: 50px;
   line-height: 0.9;
   color: var(--cream);
@@ -1059,6 +1089,7 @@ a.stat:hover {
 
 .stat__big {
   font-family: var(--serif);
+  letter-spacing: var(--serif-tracking);
   font-size: 52px;
   line-height: 1;
   color: var(--cream);
@@ -1140,6 +1171,7 @@ summary:hover .more-toggle::before {
 .feature-card__headline {
   margin-top: 14px;
   font-family: var(--serif);
+  letter-spacing: var(--serif-tracking);
   font-size: 72px;
   line-height: 1;
   color: var(--cream);
@@ -1227,6 +1259,7 @@ summary:hover .more-toggle::before {
   align-items: center;
   gap: 14px;
   font-family: var(--serif);
+  letter-spacing: var(--serif-tracking);
   font-size: 38px;
   line-height: 1;
   color: #d9b8e6;
@@ -1234,6 +1267,7 @@ summary:hover .more-toggle::before {
 
 .result__place span {
   font-size: 26px;
+  letter-spacing: var(--serif-tracking);
 }
 
 .result h3 {
@@ -1382,6 +1416,7 @@ summary:hover .more-toggle::before {
 .step__num {
   display: block;
   font-family: var(--serif);
+  letter-spacing: var(--serif-tracking);
   font-size: 56px;
   line-height: 1;
   color: var(--purple);
@@ -1458,6 +1493,7 @@ summary:hover .more-toggle::before {
   margin: 20px 0 0;
   max-width: 760px;
   font-family: var(--serif);
+  letter-spacing: var(--serif-tracking);
   font-size: 50px;
   line-height: 1;
   color: var(--cream);
@@ -1542,7 +1578,7 @@ summary:hover .more-toggle::before {
   font-size: 46px;
   font-weight: 400;
   line-height: 0.95;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--serif-tracking);
 }
 
 .fc-card__stats span {
