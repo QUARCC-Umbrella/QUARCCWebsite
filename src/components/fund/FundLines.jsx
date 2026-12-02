@@ -8,7 +8,8 @@ import { NA, displayName, longDate, pct, signed } from "./format.js";
 // nearest line's closest mark and shows, from the start of the window to that mark, the return
 // and the annualised volatility. Clicking opens that fund's page (on touch, the
 // first tap shows the tooltip and a second tap on the same line opens it).
-// Each line has the dimmed ASCII fill beneath it, as on the earlier fund cards.
+// Each line has the dimmed ASCII fill beneath it, as on the earlier fund cards, over a solid
+// background-coloured area that hides the hero's digit cloud below the lines.
 
 // The first two match the original fund cards (purple, lilac).
 const COLORS = ["#c45be0", "#d9c4e2", "#d07ab0", "#9b86f0", "#e8b27a"];
@@ -23,6 +24,9 @@ const W = 1000;
 const H = 300;
 const PAD_T = 18;
 const PAD_B = 18;
+// How far the solid area under the lines reaches below the chart, in chart heights (the hero
+// clips it at its bottom edge, where the next section's matching background takes over).
+const UNDER_DEPTH = 4;
 
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
 const fundUrl = (slug) => `/paper-fund/${slug}/`;
@@ -107,6 +111,12 @@ function useChart(portfolios) {
 
     for (const s of series) {
       s.line = s.points.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.r).toFixed(1)}`).join("");
+      if (s.points.length >= 2) {
+        const bottom = H * UNDER_DEPTH;
+        const first = x(s.points[0].t).toFixed(1);
+        const last = x(s.points[s.points.length - 1].t).toFixed(1);
+        s.under = `${s.line}L${last},${bottom}L${first},${bottom}Z`;
+      }
       // Fractions of the chart box, for the ASCII fill canvas.
       s.fill = s.points.map((p) => [x(p.t) / W, y(p.r) / H]);
       s.last = s.points[s.points.length - 1]?.r;
@@ -196,6 +206,9 @@ export default function FundLines({ portfolios: initial }) {
         role="img"
         aria-label={`Live funds, cumulative return over the last ${WINDOW_MONTHS} months: ${summary}.`}
       >
+        <svg className="fl__under" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+          {series.map((s) => (s.under ? <path key={`u-${s.slug}`} d={s.under} /> : null))}
+        </svg>
         {series.map((s, index) =>
           s.fill.length >= 2 ? (
             <AsciiFill
