@@ -33,7 +33,9 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
   const CLOUD_SRC = "/images/home-hero-density.png";
   // squash: the art is compressed to this fraction of the hero's height and sits on its bottom
   // edge, so the banks read as low clouds behind the fund-line "mountains" in front of them.
-  const CLOUD = { width: 1440, cw: 6, ch: 11, minScale: 0.34, squash: 0.55 };
+  // lift: how far the clouds sit above the bottom of the hero, as a share of its height; the
+  // art's bottom row carries on below that so the clouds still meet the fund lines' fill.
+  const CLOUD = { width: 1440, cw: 6, ch: 11, minScale: 0.34, squash: 0.55, lift: 0.26 };
   // The cloud is drawn as dots on a square grid: denser cells get larger, brighter dots.
   const DOTS = { pitch: 6, minSize: 1.1, maxSize: 3.2, color: "214, 204, 222" };
 
@@ -180,13 +182,14 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
 
     // Wider screens stretch the art to the full width; narrower ones show a centred
     // window, squeezed enough that both cloud banks still reach the sides on a phone.
-    // Vertically it is squashed and anchored to the bottom; rows above it stay empty.
+    // Vertically it is squashed and anchored a little above the bottom (CLOUD.lift); rows
+    // above it stay empty.
     const scaleX = Math.max(width / CLOUD.width, CLOUD.minScale);
     const scaleY = Math.max(1, height / (mapH * CLOUD.ch)) * CLOUD.squash;
     const base = new Float32Array(cols * rows);
     for (let r = 0; r < rows; r++) {
-      const fromBottom = (rows - r - 0.5) * pitch;
-      const v = mapH - 0.5 - fromBottom / scaleY / CLOUD.ch;
+      const fromBottom = (rows - r - 0.5) * pitch - height * CLOUD.lift;
+      const v = Math.min(mapH - 0.5, mapH - 0.5 - fromBottom / scaleY / CLOUD.ch);
       for (let c = 0; c < cols; c++) {
         const u = ((c + 0.5) * pitch - width / 2) / scaleX / CLOUD.cw + mapW / 2 - 0.5;
         base[r * cols + c] = at(u, v);
