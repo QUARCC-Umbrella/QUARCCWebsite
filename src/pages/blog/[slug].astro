@@ -51,7 +51,7 @@ const schema = [
   },
   breadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Papers", path: "/blog/" },
+    { name: "Research", path: "/blog/" },
     { name: post.data.title, path: postUrl(post.id) },
   ]),
 ];
@@ -117,7 +117,7 @@ const schema = [
       <div class="wrap">
         <div class="blog-year__head">
           <h2 id="more-title">More from the archive</h2>
-          <a class="btn btn--ghost" href="/blog/">All papers <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="/blog/">All research <span class="arrow">→</span></a>
         </div>
         <div class="grid grid-3">
           {relatedPosts.map((entry, index) => (

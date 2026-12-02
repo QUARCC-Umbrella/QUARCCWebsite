@@ -188,12 +188,6 @@ export default function FundLines({ portfolios: initial }) {
 
   return (
     <div className="fl">
-      <div className="fl__top">
-        <a className="btn btn--navy btn--sm" href="/paper-fund/">
-          All live strategies <span className="arrow">↗</span>
-        </a>
-      </div>
-
       <div
         className="fl__chart"
         ref={box}

@@ -20,15 +20,18 @@ export const CONTACT = {
   github: "https://github.com/QUARCC-Umbrella",
 };
 
-export const PARTNER_MAILTO = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Partnering with QUARCC")}`;
+// Sponsorship enquiries (the "Sponsor us" card and footer link) go to the research inbox.
+export const PARTNER_EMAIL = "research.quarcc@gmail.com";
+export const PARTNER_MAILTO = `mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Sponsoring QUARCC")}`;
 
 export const NAV = [
   { href: "/paper-fund/", label: "Live Strategies" },
-  { href: "/blog/", label: "Papers" },
+  { href: "/blog/", label: "Research" },
   { href: "/trophies/", label: "Trophies" },
   { href: "/events/", label: "Events" },
   { href: "/teams/", label: "Teams" },
   { href: "/about/", label: "About" },
+  { href: "/sponsor/", label: "Sponsor" },
 ];
 
 export const FOOTER_EXPLORE = [...NAV, { href: "/faq/", label: "FAQ" }];

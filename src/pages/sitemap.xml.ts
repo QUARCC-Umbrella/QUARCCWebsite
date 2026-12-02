@@ -47,6 +47,7 @@ export const GET: APIRoute = async () => {
     { path: "/events/", lastmod: lastEvent, changefreq: "weekly", priority: "0.7" },
     { path: "/trophies/", lastmod: lastTrophy, changefreq: "monthly", priority: "0.7" },
     { path: "/about/", changefreq: "monthly", priority: "0.7" },
+    { path: "/sponsor/", changefreq: "monthly", priority: "0.7" },
     { path: "/teams/", changefreq: "monthly", priority: "0.6" },
     { path: "/join/", changefreq: "monthly", priority: "0.7" },
     { path: "/faq/", changefreq: "monthly", priority: "0.5" },

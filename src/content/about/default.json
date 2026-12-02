@@ -8,8 +8,8 @@
   },
   "offer": {
     "title": [
-      "Lectures, workshops",
-      "and a research group"
+      "Lectures, workshops,",
+      "social events and research"
     ],
     "sub": "We host a variety of events throughout the year, including lectures, workshops and social gatherings, and we run a research group for members who want to keep building.",
     "cards": [
@@ -20,18 +20,18 @@
       },
       {
         "label": "Workshops",
-        "title": "Hands-on sessions",
+        "title": "Workshops",
         "body": "Python for data analysis, algorithmic trading and backtesting, from raw data to a working strategy."
       },
       {
-        "label": "Research",
-        "title": "Research group",
-        "body": "Teams that manage live paper portfolios across research, development and trading."
+        "label": "Social",
+        "title": "Socials",
+        "body": "Poker nights and Tuesday meet-ups with puzzles, chess and people who like building things."
       },
       {
-        "label": "Social",
-        "title": "Gatherings",
-        "body": "Poker nights and Tuesday meet-ups with puzzles, chess and people who like building things."
+        "label": "Research",
+        "title": "Research Pods",
+        "body": "Teams that manage live paper portfolios across research, development and trading."
       }
     ]
   },

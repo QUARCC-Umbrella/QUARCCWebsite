@@ -1,0 +1,36 @@
+---
+// "Lectures, workshops, social events and research": the section heading and the four offer
+// cards, from src/content/about. Shown under the home hero and on About and Sponsor (which pass
+// their panels in as the slot); every copy looks the same.
+import SectionHead from "./SectionHead.astro";
+
+interface Props {
+  offer: {
+    title: string[];
+    sub: string;
+    cards: { label: string; title: string; body: string }[];
+  };
+  /** id for the heading; must be unique on the page. */
+  headingId: string;
+  class?: string;
+}
+
+const { offer, headingId, class: extra } = Astro.props;
+---
+
+<section class:list={["section about-offer", extra]} aria-labelledby={headingId}>
+  <div class="wrap">
+    <SectionHead id={headingId} title={offer.title} sub={offer.sub} />
+    <div class="grid grid-4 offer-cards">
+      {
+        offer.cards.map((card) => (
+          <article class="card">
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </article>
+        ))
+      }
+    </div>
+    <slot />
+  </div>
+</section>

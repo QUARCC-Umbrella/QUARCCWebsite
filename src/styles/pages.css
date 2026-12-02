@@ -16,19 +16,14 @@
   background: var(--bg);
 }
 
-/* The digit cloud, dimmed to a texture and faded out at the bottom and behind the title. */
+/* The digit cloud, dimmed to a texture and faded behind the title. No fade at the bottom: the
+   solid area under the fund lines hides it there, so the clouds run down to the line "ridge". */
 .home-hero__bg {
   position: absolute;
   inset: 0;
   opacity: 0.6;
-  -webkit-mask-image:
-    radial-gradient(42% 32% at 50% 30%, rgba(0, 0, 0, 0.12), #000 100%),
-    linear-gradient(180deg, #000 55%, transparent 100%);
-  mask-image:
-    radial-gradient(42% 32% at 50% 30%, rgba(0, 0, 0, 0.12), #000 100%),
-    linear-gradient(180deg, #000 55%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(42% 32% at 50% 30%, rgba(0, 0, 0, 0.12), #000 100%);
+  mask-image: radial-gradient(42% 32% at 50% 30%, rgba(0, 0, 0, 0.12), #000 100%);
 }
 
 .home-hero::before {
@@ -106,19 +101,11 @@
 
 /* ---- Live strategies chart (FundLines.jsx) ---- */
 
-/* Edge to edge: the lines span the window; the button lines up with the page content. */
+/* Edge to edge: the lines span the window. */
 .fl {
   position: relative;
 }
 
-.fl__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: min(var(--wrap), 100% - 2 * clamp(20px, 5vw, 40px));
-  margin-inline: auto;
-}
 
 .fl__chart {
   /* Side margins of the page content (same maths as .wrap). The lines and fills fade from
@@ -330,47 +317,6 @@
   border-color: rgba(239, 230, 214, 0.38);
 }
 
-.paper-list {
-  margin-top: 40px;
-}
-
-.paper-list a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.paper-list__cat {
-  grid-column: 1;
-  font-size: 12.5px;
-  color: var(--text-soft);
-}
-
-.paper-list__title {
-  grid-column: 1;
-  margin-top: 6px;
-  font-family: var(--serif);
-  letter-spacing: var(--serif-tracking);
-  font-size: 26px;
-  line-height: 1.15;
-  color: var(--cream);
-}
-
-.paper-list__go {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  font-size: 14px;
-  color: var(--text-muted);
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.paper-list a:hover .paper-list__go {
-  color: var(--cream);
-  transform: translate(2px, -2px);
-}
-
 /* ---- Competitions ---- */
 
 .compete {
@@ -467,16 +413,6 @@ a.compete__row:hover {
   background: rgba(239, 230, 214, 0.02);
 }
 
-.compete__row--head {
-  padding-top: 18px;
-  padding-bottom: 18px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-soft);
-}
-
 .compete__meta {
   flex: none;
   font-size: 13px;
@@ -493,6 +429,16 @@ a.compete__row:hover {
 
 .about-offer {
   padding-top: 86px;
+}
+
+/* Takes the glow from the header button while on screen (script in index.astro). */
+.home-research__cta {
+  transition: box-shadow 0.5s ease;
+}
+
+/* On the home page the hero's bottom padding already separates it from this section. */
+.home-offer {
+  padding-top: 0;
 }
 
 .offer-cards .card {
@@ -1943,10 +1889,6 @@ summary:hover .more-toggle::before {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-  }
-
-  .paper-list__title {
-    font-size: 22px;
   }
 
   .home-hero__actions {

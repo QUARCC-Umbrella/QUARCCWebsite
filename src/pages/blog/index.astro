@@ -34,7 +34,7 @@ const schema = [
     "@type": "Blog",
     "@id": `${SITE_URL}/blog/#blog`,
     url: absoluteUrl("/blog/"),
-    name: "QUARCC Blog",
+    name: "QUARCC Research",
     description: "News, publications and research from QUARCC.",
     publisher: { "@id": ORG_ID },
     blogPost: posts.map((post) => ({
@@ -47,22 +47,25 @@ const schema = [
   },
   breadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Papers", path: "/blog/" },
+    { name: "Research", path: "/blog/" },
   ]),
 ];
 ---
 
 <BaseLayout
-  title="Papers | Quant Research and Publications from QUARCC"
+  title="Research | Quant Research and Publications from QUARCC"
   description="News, publications and research from QUARCC: portfolio optimisation, market-neutral and long-short equity funds, and regime-switching models."
   schema={schema}
 >
   <PageHero
-    title={["Papers"]}
+    title={["Research"]}
     sub="News, publications and research from QUARCC: editorial notes, workshop reflections and research write-ups."
   >
+    <div class="hero-actions">
+      <a class="btn btn--cream btn--glow" href="/paper-fund/">See the live strategies <span class="arrow">↗</span></a>
+    </div>
     <div class="tag-filter" role="group" aria-label="Filter posts by tag">
-      <button type="button" class="tag-btn is-active" data-tag="" aria-pressed="true">All papers</button>
+      <button type="button" class="tag-btn is-active" data-tag="" aria-pressed="true">All research</button>
       {tags.map((tag) => (
         <button type="button" class="tag-btn" data-tag={tag} aria-pressed="false">#{tag}</button>
       ))}
@@ -86,7 +89,7 @@ const schema = [
     </section>
   ) : null}
 
-  <section class="section blog-archive" aria-label="All papers">
+  <section class="section blog-archive" aria-label="All research">
     <div class="wrap">
       {years.map((year) => {
         const yearPosts = byYear[year].filter((post) => post.id !== latest?.id);

@@ -4,7 +4,9 @@ import SectionHead from "../components/SectionHead.astro";
 import MemberCard from "../components/MemberCard.astro";
 import AsciiArt from "../components/AsciiArt.astro";
 import FundLines from "../components/fund/FundLines.jsx";
+import OfferSection from "../components/OfferSection.astro";
 import {
+  getAboutContent,
   getHomeContent,
   getLatestBlogPosts,
   getPortfolios,
@@ -18,9 +20,8 @@ import { LIVE_FUNDS, byLiveOrder } from "../lib/funds";
 import { SITE_URL, absoluteUrl } from "../lib/site";
 
 const home = await getHomeContent();
-const posts = await getLatestBlogPosts(6);
-const featuredPosts = posts.slice(0, 2);
-const morePosts = posts.slice(2);
+const about = await getAboutContent();
+const featuredPosts = await getLatestBlogPosts(2);
 const teams = await getTeams();
 const council = teams.find((team) => toContentSlug(team.id) === "executives")?.data.members ?? [];
 const trophies = (await gettrophies()).map((entry) => entry.data);
@@ -53,8 +54,8 @@ const schema = [
       <div class="home-hero__inner">
         <h1 class="home-hero__title">{home.hero.title.join(" ")}</h1>
         <div class="home-hero__actions">
-          <a class="btn btn--cream btn--glow" href="/join/">Join QUARCC</a>
-          <a class="btn btn--navy" href="/blog/">Explore the research <span class="arrow">↗</span></a>
+          <a class="btn btn--navy" href="/join/">Join QUARCC</a>
+          <a class="btn btn--cream btn--glow" href="/blog/">Explore the research <span class="arrow">↗</span></a>
         </div>
       </div>
     </div>
@@ -64,10 +65,12 @@ const schema = [
     </div>
   </section>
 
+  <OfferSection offer={about.offer} headingId="offer-title" class="home-offer" />
+
   <section class="section home-research" aria-labelledby="research-title">
     <div class="wrap">
       <SectionHead id="research-title" title={home.research.title} sub={home.research.sub}>
-        <a class="btn btn--cream" href="/blog/">Read our research</a>
+        <a class="btn btn--cream home-research__cta" href="/blog/">Read our research</a>
       </SectionHead>
       <div class="grid grid-2">
         {featuredPosts.map((post, index) => (
@@ -84,19 +87,6 @@ const schema = [
           </a>
         ))}
       </div>
-      {morePosts.length ? (
-        <ul class="paper-list" role="list">
-          {morePosts.map((post) => (
-            <li>
-              <a href={postUrl(post.id)}>
-                <span class="paper-list__cat">{post.data.category}</span>
-                <span class="paper-list__title">{post.data.title}</span>
-                <span class="paper-list__go" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : null}
     </div>
   </section>
 
@@ -125,10 +115,6 @@ const schema = [
           </a>
         ) : null}
         <div class="compete__table">
-          <div class="compete__row compete__row--head">
-            <span>Competition</span>
-            <span>Season · Result</span>
-          </div>
           {trophies.slice(0, 5).map((trophy) => (
             <a class="compete__row" href="/trophies/">
               <span class="compete__name">{trophy.title}</span>
@@ -153,3 +139,20 @@ const schema = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // While "Read our research" is on screen it takes the glow, and the header's "Join QUARCC"
+  // button goes quiet; once it scrolls out of view the glow returns to the header.
+  const cta = document.querySelector<HTMLElement>(".home-research__cta");
+  const header = document.querySelector<HTMLElement>(".site-header");
+  if (cta && header && "IntersectionObserver" in window) {
+    new IntersectionObserver(
+      ([entry]) => {
+        cta.classList.toggle("btn--glow", entry.isIntersecting);
+        header.classList.toggle("is-quiet", entry.isIntersecting);
+      },
+      // Counts as on screen once fully inside the part of the window below the header.
+      { rootMargin: "-120px 0px 0px 0px", threshold: 1 },
+    ).observe(cta);
+  }
+</script>

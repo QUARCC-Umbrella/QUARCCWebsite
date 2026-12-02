@@ -30,7 +30,9 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
   // The home cloud: one density pixel per 6x11 character cell of the 1440x900 mockup
   // art. It is resampled to fill the whole hero (see cloudDensity).
   const CLOUD_SRC = "/images/home-hero-density.png";
-  const CLOUD = { width: 1440, cw: 6, ch: 11, minScale: 0.34 };
+  // squash: the art is compressed to this fraction of the hero's height and sits on its bottom
+  // edge, so the banks read as low clouds behind the fund-line "mountains" in front of them.
+  const CLOUD = { width: 1440, cw: 6, ch: 11, minScale: 0.34, squash: 0.55 };
   // Denser cells get heavier glyphs, as in the mockup.
   const CLOUD_RAMP: [number, string][] = [
     [0.7, "0896850"],
@@ -183,11 +185,13 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
 
     // Wider screens stretch the art to the full width; narrower ones show a centred
     // window, squeezed enough that both cloud banks still reach the sides on a phone.
+    // Vertically it is squashed and anchored to the bottom; rows above it stay empty.
     const scaleX = Math.max(width / CLOUD.width, CLOUD.minScale);
-    const scaleY = Math.max(1, height / (mapH * CLOUD.ch));
+    const scaleY = Math.max(1, height / (mapH * CLOUD.ch)) * CLOUD.squash;
     const base = new Float32Array(cols * rows);
     for (let r = 0; r < rows; r++) {
-      const v = ((r + 0.5) * CLOUD.ch) / scaleY / CLOUD.ch - 0.5;
+      const fromBottom = (rows - r - 0.5) * CLOUD.ch;
+      const v = mapH - 0.5 - fromBottom / scaleY / CLOUD.ch;
       for (let c = 0; c < cols; c++) {
         const u = ((c + 0.5) * CLOUD.cw - width / 2) / scaleX / CLOUD.cw + mapW / 2 - 0.5;
         base[r * cols + c] = at(u, v);
@@ -205,9 +209,10 @@ const { variant = "logo", seed = 1, align = "end", class: className = "" } = Ast
       const c = i % cols;
       const r = (i - c) / cols;
       const spread = Math.max(base[i], blurred[i] * 1.55);
-      // Low-frequency lumps push the outline in and out into rounded billows.
+      // Low-frequency lumps push the outline in and out into rounded billows (flattened by
+      // the same squash as the art).
       const x = (c * CLOUD.cw) / 120;
-      const y = (r * CLOUD.ch) / 85;
+      const y = (r * CLOUD.ch) / (85 * CLOUD.squash);
       const lump = 0.6 * lumps(x, y) + 0.4 * lumps(x * 2.2 + 17, y * 2.2 + 5);
       const d = Math.min(1, spread * (0.5 + 1.0 * lump));
       // Lift the mid-tones so the cores read denser.

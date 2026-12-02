@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHead from "../components/SectionHead.astro";
+import FaqList from "../components/FaqList.astro";
+import OfferSection from "../components/OfferSection.astro";
+import { getAboutContent, getFaq } from "../lib/content";
+import { SITE_URL, absoluteUrl, breadcrumbSchema } from "../lib/site";
+
+const about = await getAboutContent();
+const faq = await getFaq();
+
+// Sponsor page: a copy of About (same content, from src/content/about) under its own URL.
+const schema = [
+  {
+    "@type": "WebPage",
+    url: absoluteUrl("/sponsor/"),
+    name: "Sponsor QUARCC",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+  },
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Sponsor", path: "/sponsor/" },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Sponsor QUARCC | Support a Student Quant Finance Club in Montreal"
+  description="Sponsor QUARCC, a student-run quantitative finance club in Montreal: back our speaker series, workshops, socials and research pods running live paper portfolios."
+  schema={schema}
+>
+  <PageHero title={about.hero.title} sub={about.hero.sub} />
+
+  <OfferSection offer={about.offer} headingId="offer-title">
+    <div class="about-panels">
+      <div class="terminal">
+        <div class="terminal__bar"><span class="dash-label">Club details</span></div>
+        <dl>
+          {about.clubDetails.map(([label, value]) => (
+            <>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </>
+          ))}
+        </dl>
+        <p class="terminal__prompt">[user@quarcc ~]$<span class="cursor" aria-hidden="true"></span></p>
+      </div>
+      <div class="status card">
+        <p class="dash-label">Project status</p>
+        <dl>
+          {about.projectStatus.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd class:list={{ "is-live": item.live }}>
+                {item.value.includes("@") ? <a href={`mailto:${item.value}`}>{item.value}</a> : item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </OfferSection>
+
+  <section class="section about-halves" aria-labelledby="halves-title">
+    <div class="wrap">
+      <SectionHead id="halves-title" title={about.halves.title} sub={about.halves.sub} />
+      <div class="grid grid-2">
+        {about.halves.cards.map((card) => (
+          <article class="card card--glow half">
+            <p class="label">{card.label}</p>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+            {card.href ? <a class="half__link" href={card.href}>{card.cta} <span class="arrow">→</span></a> : null}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title" class="faq-heading">{about.faqTitle}</h2>
+      <FaqList items={faq} />
+    </div>
+  </section>
+</BaseLayout>

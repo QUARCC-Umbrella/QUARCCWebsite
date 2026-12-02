@@ -14,15 +14,25 @@ const isActive = (href: string) => path.startsWith(href);
 <header class="site-header" data-site-header>
   <div class="site-header__inner">
     <a href="/" class="site-logo" aria-label="QUARCC home">
-      <img src="/quarcc-logo.png" alt="QUARCC" width="60" height="40" />
+      <img src="/quarcc-logo.png" alt="QUARCC" width="75" height="50" />
     </a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      {NAV.map((item) => (
-        <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
-          {item.label}
-        </a>
-      ))}
-    </nav>
+    <div class="nav-dock" data-nav-dock>
+      <div class="nav-dock__clip">
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          {NAV.map((item) => (
+            <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <span class="nav-dock__iconbox">
+        <button class="nav-dock__toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-dock-toggle>
+          <span></span>
+          <b class="sr-only">Show menu</b>
+        </button>
+      </span>
+    </div>
     <a href="/join/" class="site-header__cta btn--glow" aria-current={isActive("/join/") ? "page" : undefined}>
       Join QUARCC
     </a>
@@ -41,8 +51,24 @@ const isActive = (href: string) => path.startsWith(href);
     toggle.setAttribute("aria-expanded", String(open));
   });
 
+  // Desktop: once scrolled, the nav links fold into a menu icon beside "Join QUARCC".
+  // Hover or keyboard focus opens them again (CSS); a click/tap pins them open.
+  const dock = document.querySelector<HTMLElement>("[data-nav-dock]");
+  const dockToggle = document.querySelector<HTMLButtonElement>("[data-dock-toggle]");
+  const setDockOpen = (open: boolean) => {
+    dock?.classList.toggle("is-open", open);
+    dockToggle?.setAttribute("aria-expanded", String(open));
+  };
+  dockToggle?.addEventListener("click", () => setDockOpen(!dock?.classList.contains("is-open")));
+  document.addEventListener("click", (event) => {
+    if (dock?.classList.contains("is-open") && !dock.contains(event.target as Node)) setDockOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setDockOpen(false);
+  });
+
   // The header "Join QUARCC" button stays quiet at the top of the page and gets its
-  // full glow once the visitor has scrolled down.
+  // full glow once the visitor has scrolled down. The same point folds the nav.
   const SCROLL_GLOW = 160;
   let scrolled: boolean | null = null;
   const onScroll = () => {
@@ -50,6 +76,7 @@ const isActive = (href: string) => path.startsWith(href);
     if (next === scrolled) return;
     scrolled = next;
     header?.classList.toggle("is-scrolled", next);
+    if (!next) setDockOpen(false);
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
