@@ -637,9 +637,9 @@ a.compete__row:hover {
   transition: box-shadow 0.5s ease;
 }
 
-/* On the home page the hero's bottom padding already separates it from this section. */
+/* The placements ribbon sits directly above this section on the home page. */
 .home-offer {
-  padding-top: 0;
+  padding-top: 40px;
 }
 
 /* Home: heading and subtitle on the left, the globe panel on the right, cards below. */
