@@ -2,149 +2,149 @@
   "name": "QUARCC Market Neutral US Quant Fund",
   "strategy": "US equity market-neutral long/short",
   "status": "Active",
-  "summary": "US equity market-neutral long/short fund built from machine-learning return forecasts. Out-of-sample results, January 2021 \u2013 present. Benchmark: 3-month US T-bills + 4% a year. Live marks on the 24 Aug 2026 formation: 326 names, 182% gross.",
-  "asOf": "2026-12-01T00:00:00+00:00",
+  "summary": "US equity market-neutral long/short fund built from machine-learning return forecasts. Out-of-sample results, January 2021 \u2013 present. Benchmark: 3-month US T-bills + 4% a year. Live marks on the 24 Aug 2026 formation: 326 names, 183% gross.",
+  "asOf": "2026-12-02T00:00:00+00:00",
   "stats": {
-    "equity": "$1,527,791,543",
-    "dayChange": "+0.12%",
+    "equity": "$1,528,474,596",
+    "dayChange": "+0.04%",
     "sharpe": "0.91",
     "beta": "+0.01"
   },
   "exposures": {
-    "gross": 1.8219,
-    "net": 0.0068,
-    "long": 0.9143,
-    "short": 0.9075,
+    "gross": 1.8298,
+    "net": 0.0071,
+    "long": 0.9185,
+    "short": 0.9114,
     "names": 326,
     "bySector": {
       "Communication Services": {
-        "long": 0.0411,
-        "short": -0.0472
+        "long": 0.0412,
+        "short": -0.0473
       },
       "Consumer Discretionary": {
         "long": 0.0684,
-        "short": -0.0713
+        "short": -0.071
       },
       "Consumer Staples": {
-        "long": 0.0763,
-        "short": -0.0707
+        "long": 0.0776,
+        "short": -0.0712
       },
       "Energy": {
-        "long": 0.0394,
-        "short": -0.0399
+        "long": 0.0398,
+        "short": -0.0403
       },
       "Financials": {
-        "long": 0.1979,
-        "short": -0.1829
+        "long": 0.1984,
+        "short": -0.184
       },
       "Health Care": {
-        "long": 0.1208,
-        "short": -0.1177
+        "long": 0.1223,
+        "short": -0.12
       },
       "Industrials": {
-        "long": 0.1332,
-        "short": -0.1258
+        "long": 0.1348,
+        "short": -0.1261
       },
       "Information Technology": {
-        "long": 0.1824,
-        "short": -0.1994
+        "long": 0.1814,
+        "short": -0.198
       },
       "Materials": {
-        "long": 0.0373,
-        "short": -0.0338
+        "long": 0.0371,
+        "short": -0.0341
       },
       "Real Estate": {
         "long": 0.0,
         "short": -0.0012
       },
       "Utilities": {
-        "long": 0.0174,
-        "short": -0.0176
+        "long": 0.0175,
+        "short": -0.018
       }
     }
   },
   "performance": {
-    "sinceFormation": 0.02,
-    "sinceInception": 0.5284,
+    "sinceFormation": 0.0205,
+    "sinceInception": 0.529,
     "annVol": 0.044,
     "maxDrawdown": -0.0294,
     "liveBeta": 0.0161
   },
   "factsheet": {
     "inception": "04-Jan-2021",
-    "asOf": "01 Dec 2026",
+    "asOf": "02 Dec 2026",
     "top": {
-      "sortino": 1.3307547924603655,
-      "downsideCapture": -0.19470307984944987,
-      "upsideCapture": 0.1578715538545656,
-      "ulcer": 0.009535833277063874,
-      "cagr": 0.07450805425439899,
-      "sharpe": 0.9101714129888785,
-      "volatility": 0.04398039251260493,
+      "sortino": 1.332000244881494,
+      "downsideCapture": -0.1947033408355903,
+      "upsideCapture": 0.15815766638243284,
+      "ulcer": 0.009537795698422252,
+      "cagr": 0.07455358540595247,
+      "sharpe": 0.9110216909900116,
+      "volatility": 0.0439655829584083,
       "maxDrawdown": -0.029416179635506023,
-      "betaMonthly": 0.010865409107546044,
-      "alpha": 0.04007673546388031,
-      "alphaT": 2.443885707595167,
+      "betaMonthly": 0.010869937498486007,
+      "alpha": 0.04012769306233015,
+      "alphaT": 2.44724766496603,
       "sp500": {
-        "sortino": 0.9485984156710753,
-        "sharpe": 0.659101946494072,
-        "volatility": 0.16861946508778203,
+        "sortino": 0.9476909458857489,
+        "sharpe": 0.658470831282984,
+        "volatility": 0.16856295101745927,
         "maxDrawdown": -0.24496487119437937,
-        "ulcer": 0.07819645815895937
+        "ulcer": 0.07818160901642109
       },
       "benchmark": {
-        "cagr": 0.0755257718188116,
-        "volatility": 0.0011934656939140875
+        "cagr": 0.0755452517662758,
+        "volatility": 0.0011930830777145953
       }
     },
     "performance": [
       {
         "period": "1m",
-        "fund": 0.009559995140294486,
-        "benchmark": 0.006453080090307983,
-        "sp500": -0.022058434340761268
+        "fund": 0.009678829645244358,
+        "benchmark": 0.006453080090308205,
+        "sp500": -0.017604042015689325
       },
       {
         "period": "3m",
-        "fund": 0.014360099729914033,
+        "fund": 0.011634158737888534,
         "benchmark": 0.019484435719606896,
-        "sp500": -0.02742502204266406
+        "sp500": -0.03196813667688592
       },
       {
         "period": "6m",
-        "fund": 0.04304536260335534,
-        "benchmark": 0.03931058246010455,
-        "sp500": -0.022084314711408592
+        "fund": 0.037317496894496704,
+        "benchmark": 0.039313056257154866,
+        "sp500": -0.01543094717765603
       },
       {
         "period": "YTD",
-        "fund": 0.058206285496531285,
-        "benchmark": 0.07241805034429993,
-        "sp500": 0.09229973396393731
+        "fund": 0.05867939453901694,
+        "benchmark": 0.07274658476289764,
+        "sp500": 0.09201891812001173
       },
       {
         "period": "1y",
-        "fund": 0.05084538680620421,
-        "benchmark": 0.07954661467604596,
-        "sp500": 0.09317220365056356
+        "fund": 0.052597242377744546,
+        "benchmark": 0.07955218208887338,
+        "sp500": 0.09789295372819384
       },
       {
         "period": "3y",
-        "fund": 0.06694274896974117,
-        "benchmark": 0.08630176621414809,
-        "sp500": 0.18954265294718353
+        "fund": 0.06650803961289031,
+        "benchmark": 0.08627950188773426,
+        "sp500": 0.19015493257421423
       },
       {
         "period": "5y",
-        "fund": 0.07743368728507316,
-        "benchmark": 0.08199140109064329,
-        "sp500": 0.11065929384475814
+        "fund": 0.07701915559471861,
+        "benchmark": 0.08202290933775602,
+        "sp500": 0.11030780538003504
       },
       {
         "period": "Since inception",
-        "fund": 0.07474276147629189,
-        "benchmark": 0.07576379657156496,
-        "sp500": 0.13877290507291296
+        "fund": 0.07477213560507989,
+        "benchmark": 0.07576681020744358,
+        "sp500": 0.13862347358191074
       }
     ],
     "calendar": {
@@ -154,7 +154,7 @@
         "2023": 0.15052875199658988,
         "2024": 0.12244053080213635,
         "2025": 0.0229661743982017,
-        "2026": 0.058206285496531285
+        "2026": 0.05867939453901694
       },
       "benchmark": {
         "2021": 0.04092803307109505,
@@ -162,7 +162,7 @@
         "2023": 0.09416479266433009,
         "2024": 0.09377739458835421,
         "2025": 0.08326631862175393,
-        "2026": 0.07241805034429993
+        "2026": 0.07274658476289764
       },
       "sp500": {
         "2021": 0.2958806942062271,
@@ -170,34 +170,34 @@
         "2023": 0.2617683344756685,
         "2024": 0.24885383395258898,
         "2025": 0.177186999791217,
-        "2026": 0.09229973396393731
+        "2026": 0.09201891812001173
       }
     },
     "keyStatistics": {
       "endingValue": {
-        "fund": 1.5277915425152735,
-        "benchmark": 1.5366017617521148,
-        "sp500": 2.1476694427200123
+        "fund": 1.5284745964752657,
+        "benchmark": 1.5370724984823028,
+        "sp500": 2.1471173052541888
       },
       "cumulative": {
-        "fund": 0.5283564965292038,
-        "benchmark": 0.536921138799721,
-        "sp500": 1.1484636181284338
+        "fund": 0.5290398030721339,
+        "benchmark": 0.5373919733708141,
+        "sp500": 1.1479112764905954
       },
       "cagr": {
-        "fund": 0.07450805425439899,
-        "benchmark": 0.0755257718188116,
-        "sp500": 0.13832459480122972
+        "fund": 0.07455358540595247,
+        "benchmark": 0.0755452517662758,
+        "sp500": 0.13820666765655698
       },
       "volatility": {
-        "fund": 0.04398039251260493,
-        "benchmark": 0.0011934656939140875,
-        "sp500": 0.16861946508778203
+        "fund": 0.0439655829584083,
+        "benchmark": 0.0011930830777145953,
+        "sp500": 0.16856295101745927
       },
       "sharpe": {
-        "fund": 0.9101714129888785,
+        "fund": 0.9110216909900116,
         "benchmark": null,
-        "sp500": 0.659101946494072
+        "sp500": 0.658470831282984
       },
       "maxDrawdown": {
         "fund": -0.029416179635506023,
@@ -214,183 +214,183 @@
         "benchmark": null,
         "sp500": -0.05855053796029697
       },
-      "trackingError": 0.038671363230868415,
-      "alpha": 0.04007673546388031,
-      "betaMonthly": 0.010865409107546044,
-      "betaDaily": 0.015996142389262866
+      "trackingError": 0.038671912095521205,
+      "alpha": 0.04012769306233015,
+      "betaMonthly": 0.010869937498486007,
+      "betaDaily": 0.015996038256995655
     },
     "topHoldings": {
       "longs": [
         {
           "symbol": "COST",
           "name": "COSTCO WHOLESALE CORP NEW",
-          "weight": 0.044464652975076485
+          "weight": 0.0449907496197558
         },
         {
           "symbol": "EXPD",
           "name": "EXPEDITORS INTERNATIONAL WA INC",
-          "weight": 0.041505921242602266
+          "weight": 0.04229288447761799
         },
         {
           "symbol": "MET",
           "name": "METLIFE INC",
-          "weight": 0.039906003598081344
+          "weight": 0.03988819900991268
         },
         {
           "symbol": "PRU",
           "name": "PRUDENTIAL FINANCIAL INC",
-          "weight": 0.03827790110928821
+          "weight": 0.03830832042469657
         },
         {
           "symbol": "IBKR",
           "name": "INTERACTIVE BROKERS GROUP INC",
-          "weight": 0.03115081282270134
+          "weight": 0.03138682918631611
         },
         {
           "symbol": "ABBV",
           "name": "ABBVIE INC",
-          "weight": 0.02835602522078552
+          "weight": 0.02847970222116997
         },
         {
           "symbol": "ABNB",
           "name": "AIRBNB INC",
-          "weight": 0.025745253243639087
+          "weight": 0.025703088061387654
         },
         {
           "symbol": "AVGO",
           "name": "BROADCOM INC",
-          "weight": 0.02536690504008183
+          "weight": 0.02524433300314742
         },
         {
           "symbol": "LRCX",
           "name": "LAM RESH CORP",
-          "weight": 0.024374473055617144
+          "weight": 0.02345648668112344
         },
         {
           "symbol": "PM",
           "name": "PHILIP MORRIS INTERNATIONAL INC",
-          "weight": 0.02251858727617545
+          "weight": 0.023236116918692176
         }
       ],
       "shorts": [
         {
           "symbol": "MSI",
           "name": "MOTOROLA SOLUTIONS INC",
-          "weight": -0.012261972370565888
-        },
-        {
-          "symbol": "MAR",
-          "name": "MARRIOTT INTERNATIONAL INC NEW",
-          "weight": -0.011887363028554516
+          "weight": -0.012569550940541827
         },
         {
           "symbol": "LLY",
           "name": "LILLY ELI & CO",
-          "weight": -0.011824831281594452
+          "weight": -0.012108061338185575
+        },
+        {
+          "symbol": "MAR",
+          "name": "MARRIOTT INTERNATIONAL INC NEW",
+          "weight": -0.011868722433294326
         },
         {
           "symbol": "SPGI",
           "name": "S & P GLOBAL INC",
-          "weight": -0.011631113135744501
-        },
-        {
-          "symbol": "WMT",
-          "name": "WALMART INC",
-          "weight": -0.011622199435459411
+          "weight": -0.01181629744272078
         },
         {
           "symbol": "HLT",
           "name": "HILTON WORLDWIDE HOLDINGS INC",
-          "weight": -0.011595165229204061
+          "weight": -0.011616110185381494
         },
         {
-          "symbol": "SNPS",
-          "name": "SYNOPSYS INC",
-          "weight": -0.0113326756536342
+          "symbol": "WMT",
+          "name": "WALMART INC",
+          "weight": -0.011552247018612271
         },
         {
-          "symbol": "TXN",
-          "name": "TEXAS INSTRUMENTS INC",
-          "weight": -0.011257885908637778
-        },
-        {
-          "symbol": "DIS",
-          "name": "DISNEY WALT CO",
-          "weight": -0.011257194768559114
+          "symbol": "AMGN",
+          "name": "AMGEN INC",
+          "weight": -0.01149833268959952
         },
         {
           "symbol": "PANW",
           "name": "PALO ALTO NETWORKS INC",
-          "weight": -0.011171775119855863
+          "weight": -0.011363684824161283
+        },
+        {
+          "symbol": "DIS",
+          "name": "DISNEY WALT CO",
+          "weight": -0.011283958020349812
+        },
+        {
+          "symbol": "GH",
+          "name": "GUARDANT HEALTH INC",
+          "weight": -0.011184827382628246
         }
       ]
     },
     "sectorExposure": [
       {
         "sector": "Energy",
-        "long": 0.03943997814496622,
-        "short": -0.03988446469829183,
-        "net": -0.00044448655332560844
+        "long": 0.039840959695700194,
+        "short": -0.04034416677107232,
+        "net": -0.0005032070753721238
       },
       {
         "sector": "Materials",
-        "long": 0.03731889415242046,
-        "short": -0.033817473468156174,
-        "net": 0.003501420684264289
+        "long": 0.037066211326716544,
+        "short": -0.03412765297182618,
+        "net": 0.002938558354890361
       },
       {
         "sector": "Industrials",
-        "long": 0.13315470190740494,
-        "short": -0.12584056024472998,
-        "net": 0.007314141662674967
+        "long": 0.13479616107983558,
+        "short": -0.12614576982459835,
+        "net": 0.008650391255237228
       },
       {
         "sector": "Consumer Discretionary",
-        "long": 0.06841132943828951,
-        "short": -0.07133381447264871,
-        "net": -0.0029224850343591985
+        "long": 0.06835813485057893,
+        "short": -0.0709885964464625,
+        "net": -0.002630461595883579
       },
       {
         "sector": "Consumer Staples",
-        "long": 0.07630090675883919,
-        "short": -0.07067859158020992,
-        "net": 0.005622315178629267
+        "long": 0.07762473133673861,
+        "short": -0.07121289854029303,
+        "net": 0.006411832796445582
       },
       {
         "sector": "Health Care",
-        "long": 0.12079328440276242,
-        "short": -0.11768273765450953,
-        "net": 0.003110546748252896
+        "long": 0.12229830442147784,
+        "short": -0.12000742480258632,
+        "net": 0.002290879618891517
       },
       {
         "sector": "Financials",
-        "long": 0.19789890062063528,
-        "short": -0.1828754200673094,
-        "net": 0.01502348055332589
+        "long": 0.19836483707737956,
+        "short": -0.18403322809407507,
+        "net": 0.014331608983304489
       },
       {
         "sector": "Information Technology",
-        "long": 0.18243422854230976,
-        "short": -0.19942313349647248,
-        "net": -0.01698890495416272
+        "long": 0.18142174424183646,
+        "short": -0.1980195289898295,
+        "net": -0.016597784747993033
       },
       {
         "sector": "Communication Services",
-        "long": 0.04113415888509147,
-        "short": -0.047167341101645124,
-        "net": -0.006033182216553655
+        "long": 0.041216219820710095,
+        "short": -0.04726050187939284,
+        "net": -0.006044282058682744
       },
       {
         "sector": "Utilities",
-        "long": 0.01744723192025498,
-        "short": -0.01763849041799179,
-        "net": -0.0001912584977368098
+        "long": 0.01749219004626487,
+        "short": -0.0180417755197144,
+        "net": -0.0005495854734495279
       },
       {
         "sector": "Real Estate",
         "long": 0.0,
-        "short": -0.001179935530014456,
-        "net": -0.001179935530014456
+        "short": -0.001170675118812794,
+        "net": -0.001170675118812794
       }
     ],
     "constraints": {
@@ -401,7 +401,7 @@
       },
       "gross": {
         "limit": "\u2264 200% of NAV",
-        "fund": "182%",
+        "fund": "183%",
         "ok": true
       },
       "net": {
@@ -411,7 +411,7 @@
       },
       "singleName": {
         "limit": "\u2264 5% of NAV",
-        "fund": "4.4%",
+        "fund": "4.5%",
         "ok": true
       },
       "sectorNet": {
@@ -428,10 +428,10 @@
     "keyFacts": {
       "assetClass": "US equity market neutral",
       "inception": "04-Jan-2021",
-      "nav": 1.5277915425152735,
+      "nav": 1.5284745964752657,
       "benchmark": "3-month US T-bills + 4%",
       "holdings": "326 (140 long, 186 short)",
-      "grossNet": "182.2% / +0.7%",
+      "grossNet": "183.0% / +0.7%",
       "rebalancing": "Twice a month"
     },
     "costs": {
@@ -444,24 +444,24 @@
       "sp500Month": [
         {
           "label": "Down",
-          "value": 0.008228148281576324,
+          "value": 0.00822825724054649,
           "months": 25
         },
         {
           "label": "Up",
-          "value": -0.0017544311908901861,
+          "value": -0.001717659868177826,
           "months": 46
         }
       ],
       "sp500Trend": [
         {
           "label": "Low",
-          "value": -0.004558818527149133,
+          "value": -0.0044814844661387795,
           "months": 22
         },
         {
           "label": "Mid",
-          "value": -0.0035445606561038522,
+          "value": -0.003544900871494569,
           "months": 21
         },
         {
@@ -473,17 +473,17 @@
       "vixRange": [
         {
           "label": "Low",
-          "value": 0.006727498702756237,
+          "value": 0.0067273056075344805,
           "months": 37
         },
         {
           "label": "Mid",
-          "value": 0.018929722280636063,
+          "value": 0.01893017084870239,
           "months": 22
         },
         {
           "label": "High",
-          "value": -0.04503095582645955,
+          "value": -0.044889999089395505,
           "months": 12
         }
       ]
@@ -9126,13 +9126,13 @@
         },
         {
           "date": "2026-09-29",
-          "fund": 1.520068,
+          "fund": 1.520069,
           "benchmark": 1.516031,
           "sp500": 2.220755
         },
         {
           "date": "2026-09-30",
-          "fund": 1.519449,
+          "fund": 1.51945,
           "benchmark": 1.516496,
           "sp500": 2.216193
         },
@@ -9144,7 +9144,7 @@
         },
         {
           "date": "2026-10-02",
-          "fund": 1.530027,
+          "fund": 1.530026,
           "benchmark": 1.517425,
           "sp500": 2.236564
         },
@@ -9156,7 +9156,7 @@
         },
         {
           "date": "2026-10-06",
-          "fund": 1.533981,
+          "fund": 1.533982,
           "benchmark": 1.518355,
           "sp500": 2.264025
         },
@@ -9174,13 +9174,13 @@
         },
         {
           "date": "2026-10-09",
-          "fund": 1.543883,
+          "fund": 1.543884,
           "benchmark": 1.519751,
           "sp500": 2.262514
         },
         {
           "date": "2026-10-12",
-          "fund": 1.546367,
+          "fund": 1.546369,
           "benchmark": 1.520216,
           "sp500": 2.261148
         },
@@ -9222,25 +9222,25 @@
         },
         {
           "date": "2026-10-21",
-          "fund": 1.539003,
+          "fund": 1.539002,
           "benchmark": 1.52348,
           "sp500": 2.246589
         },
         {
           "date": "2026-10-22",
-          "fund": 1.530421,
+          "fund": 1.53042,
           "benchmark": 1.523946,
           "sp500": 2.220058
         },
         {
           "date": "2026-10-23",
-          "fund": 1.524569,
+          "fund": 1.524568,
           "benchmark": 1.524413,
           "sp500": 2.208463
         },
         {
           "date": "2026-10-26",
-          "fund": 1.525798,
+          "fund": 1.525799,
           "benchmark": 1.52488,
           "sp500": 2.224155
         },
@@ -9252,31 +9252,31 @@
         },
         {
           "date": "2026-10-28",
-          "fund": 1.520179,
+          "fund": 1.520178,
           "benchmark": 1.525815,
           "sp500": 2.244323
         },
         {
           "date": "2026-10-29",
-          "fund": 1.507093,
+          "fund": 1.507092,
           "benchmark": 1.526282,
           "sp500": 2.23575
         },
         {
           "date": "2026-10-30",
-          "fund": 1.513324,
+          "fund": 1.513323,
           "benchmark": 1.52675,
           "sp500": 2.196112
         },
         {
           "date": "2026-11-02",
-          "fund": 1.513824,
+          "fund": 1.513823,
           "benchmark": 1.527217,
           "sp500": 2.185593
         },
         {
           "date": "2026-11-03",
-          "fund": 1.517648,
+          "fund": 1.517647,
           "benchmark": 1.527685,
           "sp500": 2.192131
         },
@@ -9288,7 +9288,7 @@
         },
         {
           "date": "2026-11-05",
-          "fund": 1.503791,
+          "fund": 1.503792,
           "benchmark": 1.528621,
           "sp500": 2.130088
         },
@@ -9318,19 +9318,19 @@
         },
         {
           "date": "2026-11-12",
-          "fund": 1.52481,
+          "fund": 1.524811,
           "benchmark": 1.530964,
           "sp500": 2.200181
         },
         {
           "date": "2026-11-13",
-          "fund": 1.526853,
+          "fund": 1.526852,
           "benchmark": 1.531433,
           "sp500": 2.192189
         },
         {
           "date": "2026-11-16",
-          "fund": 1.527587,
+          "fund": 1.527586,
           "benchmark": 1.531902,
           "sp500": 2.150285
         },
@@ -9348,13 +9348,13 @@
         },
         {
           "date": "2026-11-19",
-          "fund": 1.537446,
+          "fund": 1.537447,
           "benchmark": 1.533311,
           "sp500": 2.080309
         },
         {
           "date": "2026-11-20",
-          "fund": 1.537732,
+          "fund": 1.537731,
           "benchmark": 1.53378,
           "sp500": 2.004579
         },
@@ -9366,13 +9366,13 @@
         },
         {
           "date": "2026-11-24",
-          "fund": 1.532867,
+          "fund": 1.532865,
           "benchmark": 1.53472,
           "sp500": 2.088765
         },
         {
           "date": "2026-11-25",
-          "fund": 1.528389,
+          "fund": 1.528388,
           "benchmark": 1.53519,
           "sp500": 2.082721
         },
@@ -9393,6 +9393,12 @@
           "fund": 1.527792,
           "benchmark": 1.536602,
           "sp500": 2.147669
+        },
+        {
+          "date": "2026-12-02",
+          "fund": 1.528475,
+          "benchmark": 1.537072,
+          "sp500": 2.147117
         }
       ],
       "growth": [
@@ -9806,27 +9812,27 @@
         },
         {
           "date": "2026-09-30",
-          "fund": 1.5194493069694237,
+          "fund": 1.5194497048296636,
           "benchmark": 1.5164958801556305,
           "sp500": 2.2161926082153616
         },
         {
           "date": "2026-10-31",
-          "fund": 1.5133241707967662,
+          "fund": 1.5133232621153976,
           "benchmark": 1.5267495247908,
           "sp500": 2.1961122403793625
         },
         {
           "date": "2026-11-30",
-          "fund": 1.5259845874678786,
+          "fund": 1.525984915703411,
           "benchmark": 1.5361311691875856,
           "sp500": 2.129855744480551
         },
         {
           "date": "2026-12-31",
-          "fund": 1.5277915425152735,
-          "benchmark": 1.5366017617521148,
-          "sp500": 2.1476694427200123
+          "fund": 1.5284745964752657,
+          "benchmark": 1.5370724984823028,
+          "sp500": 2.1471173052541888
         }
       ],
       "ulcer": {
@@ -10065,15 +10071,15 @@
           },
           {
             "date": "2026-10-31",
-            "value": 0.006494398913467689
+            "value": 0.006494443341550531
           },
           {
             "date": "2026-11-30",
-            "value": 0.0063714323557736655
+            "value": 0.006371477641297919
           },
           {
             "date": "2026-12-31",
-            "value": 0.0054759993742417995
+            "value": 0.0054760520647685875
           }
         ],
         "sp500": [
@@ -10319,14 +10325,14 @@
           },
           {
             "date": "2026-12-31",
-            "value": 0.023618010226741492
+            "value": 0.023647986577847578
           }
         ]
       },
       "capture": {
         "fund": {
-          "up": 0.1578715538545656,
-          "down": -0.19470307984944987
+          "up": 0.15815766638243284,
+          "down": -0.1947033408355903
         },
         "sp500": {
           "up": 1.0,
@@ -10338,2282 +10344,2282 @@
   "holdings": [
     {
       "symbol": "LRCX",
-      "qty": 180064.38,
+      "qty": 180064.51,
       "avgPrice": "309.84",
-      "currentPrice": "206.81",
-      "pl": "-18463801.21"
+      "currentPrice": "199.11",
+      "pl": "-19850311.27"
     },
     {
       "symbol": "IBKR",
-      "qty": 626209.85,
+      "qty": 626210.3,
       "avgPrice": "92.97",
-      "currentPrice": "76.00",
-      "pl": "-10514063.33"
+      "currentPrice": "76.61",
+      "pl": "-10132082.65"
     },
     {
       "symbol": "COST",
-      "qty": 63072.36,
+      "qty": 63072.41,
       "avgPrice": "969.97",
-      "currentPrice": "1077.06",
-      "pl": "8426467.88"
-    },
-    {
-      "symbol": "MRVL",
-      "qty": -70065.81,
-      "avgPrice": "229.24",
-      "currentPrice": "153.67",
-      "pl": "5294873.47"
-    },
-    {
-      "symbol": "SNDK",
-      "qty": 55613.27,
-      "avgPrice": "1493.12",
-      "currentPrice": "93.87",
-      "pl": "-5159242.69"
+      "currentPrice": "1090.29",
+      "pl": "9260921.96"
     },
     {
       "symbol": "EXPD",
-      "qty": 311685.4,
+      "qty": 311685.63,
       "avgPrice": "187.83",
-      "currentPrice": "203.45",
-      "pl": "5105406.92"
+      "currentPrice": "207.40",
+      "pl": "6336568.85"
     },
     {
-      "symbol": "SYF",
-      "qty": 383272.24,
-      "avgPrice": "80.02",
-      "currentPrice": "67.06",
-      "pl": "-4829230.19"
+      "symbol": "SNDK",
+      "qty": 55613.31,
+      "avgPrice": "1493.12",
+      "currentPrice": "90.07",
+      "pl": "-5370576.99"
+    },
+    {
+      "symbol": "MRVL",
+      "qty": -70065.86,
+      "avgPrice": "229.24",
+      "currentPrice": "153.92",
+      "pl": "5277360.84"
     },
     {
       "symbol": "MCK",
-      "qty": 26731.9,
+      "qty": 26731.92,
       "avgPrice": "872.86",
-      "currentPrice": "1044.68",
-      "pl": "4613391.32"
+      "currentPrice": "1055.26",
+      "pl": "4896218.36"
+    },
+    {
+      "symbol": "SYF",
+      "qty": 383272.51,
+      "avgPrice": "80.02",
+      "currentPrice": "67.27",
+      "pl": "-4748746.46"
     },
     {
       "symbol": "APP",
-      "qty": -34916.04,
+      "qty": -34916.07,
       "avgPrice": "298.59",
-      "currentPrice": "427.82",
-      "pl": "-4512199.84"
-    },
-    {
-      "symbol": "DELL",
-      "qty": 54526.53,
-      "avgPrice": "432.59",
-      "currentPrice": "353.01",
-      "pl": "-4339221.15"
-    },
-    {
-      "symbol": "AAPL",
-      "qty": 94146.02,
-      "avgPrice": "310.34",
-      "currentPrice": "351.19",
-      "pl": "3868460.04"
-    },
-    {
-      "symbol": "JBL",
-      "qty": 83636.85,
-      "avgPrice": "304.89",
-      "currentPrice": "258.54",
-      "pl": "-3868204.10"
+      "currentPrice": "422.37",
+      "pl": "-4321910.55"
     },
     {
       "symbol": "NVDA",
-      "qty": -73298.02,
+      "qty": -73298.08,
       "avgPrice": "208.25",
-      "currentPrice": "156.42",
-      "pl": "3774115.24"
+      "currentPrice": "151.72",
+      "pl": "4118618.93"
     },
     {
-      "symbol": "ARWR",
-      "qty": -112552.96,
-      "avgPrice": "86.73",
-      "currentPrice": "53.96",
-      "pl": "3688360.51"
+      "symbol": "DELL",
+      "qty": 54526.57,
+      "avgPrice": "432.59",
+      "currentPrice": "357.15",
+      "pl": "-4113484.29"
     },
     {
-      "symbol": "DD",
-      "qty": 166681.12,
-      "avgPrice": "136.07",
-      "currentPrice": "157.45",
-      "pl": "3650316.55"
+      "symbol": "JBL",
+      "qty": 83636.91,
+      "avgPrice": "304.89",
+      "currentPrice": "256.06",
+      "pl": "-4075626.42"
     },
     {
-      "symbol": "INTC",
-      "qty": -139426.06,
-      "avgPrice": "87.26",
-      "currentPrice": "62.54",
-      "pl": "3446612.09"
-    },
-    {
-      "symbol": "ABBV",
-      "qty": 152098.08,
-      "avgPrice": "262.91",
-      "currentPrice": "284.83",
-      "pl": "3333989.87"
+      "symbol": "AAPL",
+      "qty": 94146.09,
+      "avgPrice": "310.34",
+      "currentPrice": "350.95",
+      "pl": "3845867.77"
     },
     {
       "symbol": "ADP",
-      "qty": 106315.23,
+      "qty": 106315.31,
       "avgPrice": "281.21",
-      "currentPrice": "312.42",
-      "pl": "3318098.31"
+      "currentPrice": "317.16",
+      "pl": "3822035.26"
     },
     {
-      "symbol": "MET",
-      "qty": 604122.62,
-      "avgPrice": "96.21",
-      "currentPrice": "100.92",
-      "pl": "3183726.21"
+      "symbol": "INTC",
+      "qty": -139426.16,
+      "avgPrice": "87.26",
+      "currentPrice": "60.50",
+      "pl": "3731043.94"
     },
     {
-      "symbol": "FCX",
-      "qty": -125106.43,
-      "avgPrice": "77.55",
-      "currentPrice": "52.42",
-      "pl": "3143924.61"
+      "symbol": "ARWR",
+      "qty": -112553.04,
+      "avgPrice": "86.73",
+      "currentPrice": "54.65",
+      "pl": "3610701.58"
     },
     {
-      "symbol": "MU",
-      "qty": -17076.56,
-      "avgPrice": "910.29",
-      "currentPrice": "731.58",
-      "pl": "3051751.96"
+      "symbol": "DD",
+      "qty": 166681.24,
+      "avgPrice": "136.07",
+      "currentPrice": "156.81",
+      "pl": "3543643.20"
     },
     {
-      "symbol": "WMT",
-      "qty": -139429.12,
-      "avgPrice": "106.49",
-      "currentPrice": "127.35",
-      "pl": "-2908491.37"
+      "symbol": "ABBV",
+      "qty": 152098.19,
+      "avgPrice": "262.91",
+      "currentPrice": "286.20",
+      "pl": "3542366.79"
     },
     {
       "symbol": "REGN",
-      "qty": 19289.77,
+      "qty": 19289.79,
       "avgPrice": "828.50",
-      "currentPrice": "977.83",
-      "pl": "2896745.11"
+      "currentPrice": "998.61",
+      "pl": "3297588.97"
     },
     {
-      "symbol": "MAR",
-      "qty": -42468.93,
-      "avgPrice": "360.20",
-      "currentPrice": "427.64",
-      "pl": "-2890435.29"
+      "symbol": "MU",
+      "qty": -17076.57,
+      "avgPrice": "910.29",
+      "currentPrice": "719.51",
+      "pl": "3257868.39"
     },
     {
-      "symbol": "HOOD",
-      "qty": -94763.45,
-      "avgPrice": "103.62",
-      "currentPrice": "73.83",
-      "pl": "2823003.32"
+      "symbol": "MET",
+      "qty": 604123.06,
+      "avgPrice": "96.21",
+      "currentPrice": "100.92",
+      "pl": "3183728.51"
     },
     {
-      "symbol": "DIS",
-      "qty": -131307.43,
-      "avgPrice": "110.61",
-      "currentPrice": "130.98",
-      "pl": "-2674732.31"
-    },
-    {
-      "symbol": "BA",
-      "qty": -72001.39,
-      "avgPrice": "210.46",
-      "currentPrice": "173.57",
-      "pl": "2656131.11"
+      "symbol": "FCX",
+      "qty": -125106.52,
+      "avgPrice": "77.55",
+      "currentPrice": "53.09",
+      "pl": "3060105.51"
     },
     {
       "symbol": "CRWD",
-      "qty": -62373.5,
+      "qty": -62373.55,
       "avgPrice": "190.68",
-      "currentPrice": "232.97",
-      "pl": "-2637775.50"
-    },
-    {
-      "symbol": "INTU",
-      "qty": -27735.0,
-      "avgPrice": "368.20",
-      "currentPrice": "273.72",
-      "pl": "2620402.68"
+      "currentPrice": "239.25",
+      "pl": "-3029483.29"
     },
     {
       "symbol": "MA",
-      "qty": 40374.48,
+      "qty": 40374.51,
       "avgPrice": "598.95",
-      "currentPrice": "661.42",
-      "pl": "2522194.00"
+      "currentPrice": "672.19",
+      "pl": "2957029.32"
     },
     {
-      "symbol": "GEV",
-      "qty": 17407.69,
-      "avgPrice": "941.55",
-      "currentPrice": "802.72",
-      "pl": "-2416709.77"
+      "symbol": "MAR",
+      "qty": -42468.96,
+      "avgPrice": "360.20",
+      "currentPrice": "427.16",
+      "pl": "-2870052.28"
     },
     {
-      "symbol": "ORCL",
-      "qty": -69485.41,
-      "avgPrice": "141.93",
-      "currentPrice": "109.23",
-      "pl": "2272172.83"
-    },
-    {
-      "symbol": "ASTS",
-      "qty": -68964.35,
-      "avgPrice": "62.35",
-      "currentPrice": "29.55",
-      "pl": "2262030.66"
+      "symbol": "WMT",
+      "qty": -139429.22,
+      "avgPrice": "106.49",
+      "currentPrice": "126.64",
+      "pl": "-2809498.73"
     },
     {
       "symbol": "MSI",
-      "qty": -34300.2,
+      "qty": -34300.22,
       "avgPrice": "480.28",
-      "currentPrice": "546.17",
-      "pl": "-2260039.87"
+      "currentPrice": "560.12",
+      "pl": "-2738529.58"
     },
     {
-      "symbol": "RBLX",
-      "qty": -116038.27,
-      "avgPrice": "38.76",
-      "currentPrice": "58.03",
-      "pl": "-2236057.44"
+      "symbol": "DIS",
+      "qty": -131307.52,
+      "avgPrice": "110.61",
+      "currentPrice": "131.35",
+      "pl": "-2723318.03"
     },
     {
-      "symbol": "COF",
-      "qty": 66784.87,
-      "avgPrice": "216.27",
-      "currentPrice": "182.54",
-      "pl": "-2193215.08"
+      "symbol": "BA",
+      "qty": -72001.44,
+      "avgPrice": "210.46",
+      "currentPrice": "172.90",
+      "pl": "2704374.00"
     },
     {
-      "symbol": "ZM",
-      "qty": 152703.97,
-      "avgPrice": "104.83",
-      "currentPrice": "90.52",
-      "pl": "-2185193.86"
-    },
-    {
-      "symbol": "TXN",
-      "qty": -58304.08,
-      "avgPrice": "257.68",
-      "currentPrice": "295.00",
-      "pl": "-2175908.17"
+      "symbol": "HOOD",
+      "qty": -94763.52,
+      "avgPrice": "103.62",
+      "currentPrice": "75.42",
+      "pl": "2672331.36"
     },
     {
       "symbol": "KLAC",
-      "qty": 75813.3,
+      "qty": 75813.35,
       "avgPrice": "181.57",
-      "currentPrice": "152.66",
-      "pl": "-2171292.87"
+      "currentPrice": "146.96",
+      "pl": "-2603430.56"
     },
     {
-      "symbol": "NEM",
-      "qty": -85203.34,
-      "avgPrice": "131.57",
-      "currentPrice": "106.07",
-      "pl": "2142863.88"
+      "symbol": "INTU",
+      "qty": -27735.02,
+      "avgPrice": "368.20",
+      "currentPrice": "276.53",
+      "pl": "2542469.17"
     },
     {
-      "symbol": "HWM",
-      "qty": -54923.37,
-      "avgPrice": "263.29",
-      "currentPrice": "225.18",
-      "pl": "2083243.27"
-    },
-    {
-      "symbol": "FIS",
-      "qty": -145946.79,
-      "avgPrice": "40.93",
-      "currentPrice": "26.71",
-      "pl": "2075363.32"
-    },
-    {
-      "symbol": "HLT",
-      "qty": -47525.14,
-      "avgPrice": "330.07",
-      "currentPrice": "372.75",
-      "pl": "-2034551.18"
-    },
-    {
-      "symbol": "STT",
-      "qty": -84160.67,
-      "avgPrice": "189.91",
-      "currentPrice": "165.79",
-      "pl": "2029955.48"
+      "symbol": "ORCL",
+      "qty": -69485.46,
+      "avgPrice": "141.93",
+      "currentPrice": "107.19",
+      "pl": "2413924.81"
     },
     {
       "symbol": "PANW",
-      "qty": -42931.17,
+      "qty": -42931.2,
       "avgPrice": "350.90",
-      "currentPrice": "397.57",
-      "pl": "-2003597.50"
+      "currentPrice": "404.58",
+      "pl": "-2304546.64"
     },
     {
-      "symbol": "BAC",
-      "qty": -147947.18,
-      "avgPrice": "62.01",
-      "currentPrice": "48.70",
-      "pl": "1969177.00"
+      "symbol": "ZM",
+      "qty": 153127.69,
+      "avgPrice": "104.83",
+      "currentPrice": "89.65",
+      "pl": "-2280071.36"
     },
     {
-      "symbol": "PM",
-      "qty": 191408.19,
-      "avgPrice": "189.83",
-      "currentPrice": "179.74",
-      "pl": "-1931308.59"
+      "symbol": "RBLX",
+      "qty": -116038.35,
+      "avgPrice": "38.76",
+      "currentPrice": "57.97",
+      "pl": "-2229096.75"
     },
     {
-      "symbol": "OTIS",
-      "qty": 287880.37,
-      "avgPrice": "72.19",
-      "currentPrice": "78.37",
-      "pl": "1897131.66"
-    },
-    {
-      "symbol": "AVGO",
-      "qty": 113366.12,
-      "avgPrice": "358.11",
-      "currentPrice": "341.86",
-      "pl": "-1842199.51"
-    },
-    {
-      "symbol": "CVS",
-      "qty": -147454.61,
-      "avgPrice": "93.44",
-      "currentPrice": "81.00",
-      "pl": "1834335.40"
-    },
-    {
-      "symbol": "TSLA",
-      "qty": 24282.15,
-      "avgPrice": "348.95",
-      "currentPrice": "424.46",
-      "pl": "1833545.47"
-    },
-    {
-      "symbol": "BMNR",
-      "qty": -180207.96,
-      "avgPrice": "24.14",
-      "currentPrice": "14.21",
-      "pl": "1789465.07"
-    },
-    {
-      "symbol": "UNH",
-      "qty": -38862.02,
-      "avgPrice": "396.32",
-      "currentPrice": "350.60",
-      "pl": "1776771.63"
-    },
-    {
-      "symbol": "INSM",
-      "qty": -37286.27,
-      "avgPrice": "123.98",
-      "currentPrice": "170.89",
-      "pl": "-1749099.13"
-    },
-    {
-      "symbol": "LVS",
-      "qty": -199560.54,
-      "avgPrice": "46.97",
-      "currentPrice": "37.86",
-      "pl": "1742163.53"
-    },
-    {
-      "symbol": "LLY",
-      "qty": -13120.31,
-      "avgPrice": "1246.93",
-      "currentPrice": "1376.94",
-      "pl": "-1725582.94"
-    },
-    {
-      "symbol": "COR",
-      "qty": 80007.07,
-      "avgPrice": "323.77",
-      "currentPrice": "344.33",
-      "pl": "1693749.71"
-    },
-    {
-      "symbol": "SNPS",
-      "qty": -39718.22,
-      "avgPrice": "394.51",
-      "currentPrice": "435.92",
-      "pl": "-1644731.45"
+      "symbol": "ASTS",
+      "qty": -68964.4,
+      "avgPrice": "62.35",
+      "currentPrice": "30.13",
+      "pl": "2222032.94"
     },
     {
       "symbol": "VEEV",
-      "qty": 93453.86,
+      "qty": 93453.93,
       "avgPrice": "248.46",
-      "currentPrice": "265.71",
-      "pl": "1612079.13"
+      "currentPrice": "272.20",
+      "pl": "2218596.30"
+    },
+    {
+      "symbol": "COF",
+      "qty": 66784.92,
+      "avgPrice": "216.27",
+      "currentPrice": "182.88",
+      "pl": "-2170509.79"
+    },
+    {
+      "symbol": "LLY",
+      "qty": -13120.32,
+      "avgPrice": "1246.93",
+      "currentPrice": "1410.55",
+      "pl": "-2166558.07"
+    },
+    {
+      "symbol": "GEV",
+      "qty": 17407.7,
+      "avgPrice": "941.55",
+      "currentPrice": "819.28",
+      "pl": "-2128439.94"
+    },
+    {
+      "symbol": "HLT",
+      "qty": -47525.17,
+      "avgPrice": "330.07",
+      "currentPrice": "373.59",
+      "pl": "-2074473.80"
+    },
+    {
+      "symbol": "COR",
+      "qty": 80007.13,
+      "avgPrice": "323.77",
+      "currentPrice": "348.89",
+      "pl": "2058583.44"
+    },
+    {
+      "symbol": "FIS",
+      "qty": -145946.89,
+      "avgPrice": "40.93",
+      "currentPrice": "26.91",
+      "pl": "2046175.44"
+    },
+    {
+      "symbol": "OTIS",
+      "qty": 287880.58,
+      "avgPrice": "72.19",
+      "currentPrice": "78.88",
+      "pl": "2043952.13"
+    },
+    {
+      "symbol": "LVS",
+      "qty": -199560.69,
+      "avgPrice": "46.97",
+      "currentPrice": "36.38",
+      "pl": "2037514.61"
+    },
+    {
+      "symbol": "AVGO",
+      "qty": 113366.21,
+      "avgPrice": "358.11",
+      "currentPrice": "340.36",
+      "pl": "-2012250.15"
+    },
+    {
+      "symbol": "BAC",
+      "qty": -147947.29,
+      "avgPrice": "62.01",
+      "currentPrice": "48.50",
+      "pl": "1998767.88"
+    },
+    {
+      "symbol": "STT",
+      "qty": -84160.74,
+      "avgPrice": "189.91",
+      "currentPrice": "166.40",
+      "pl": "1978618.89"
+    },
+    {
+      "symbol": "NEM",
+      "qty": -85203.4,
+      "avgPrice": "131.57",
+      "currentPrice": "108.26",
+      "pl": "1956270.00"
+    },
+    {
+      "symbol": "HWM",
+      "qty": -54923.41,
+      "avgPrice": "263.29",
+      "currentPrice": "227.93",
+      "pl": "1932205.41"
+    },
+    {
+      "symbol": "TSLA",
+      "qty": 24282.17,
+      "avgPrice": "348.95",
+      "currentPrice": "424.59",
+      "pl": "1836703.48"
+    },
+    {
+      "symbol": "BMNR",
+      "qty": -180208.09,
+      "avgPrice": "24.14",
+      "currentPrice": "14.04",
+      "pl": "1820101.74"
+    },
+    {
+      "symbol": "INSM",
+      "qty": -37286.3,
+      "avgPrice": "123.98",
+      "currentPrice": "170.60",
+      "pl": "-1738287.37"
+    },
+    {
+      "symbol": "TXN",
+      "qty": -58304.12,
+      "avgPrice": "257.68",
+      "currentPrice": "284.85",
+      "pl": "-1584122.93"
     },
     {
       "symbol": "FSLR",
-      "qty": -27663.88,
+      "qty": -27663.9,
       "avgPrice": "208.31",
-      "currentPrice": "155.66",
-      "pl": "1456503.26"
+      "currentPrice": "151.82",
+      "pl": "1562733.69"
     },
     {
       "symbol": "KR",
-      "qty": -190783.16,
+      "qty": -190783.3,
       "avgPrice": "59.08",
-      "currentPrice": "66.31",
-      "pl": "-1442320.72"
+      "currentPrice": "66.94",
+      "pl": "-1562515.25"
     },
     {
-      "symbol": "CRWV",
-      "qty": -40832.35,
-      "avgPrice": "86.25",
-      "currentPrice": "51.03",
-      "pl": "1438115.30"
-    },
-    {
-      "symbol": "JPM",
-      "qty": -44439.5,
-      "avgPrice": "354.62",
-      "currentPrice": "324.11",
-      "pl": "1355849.27"
-    },
-    {
-      "symbol": "QRVO",
-      "qty": 71545.97,
-      "avgPrice": "95.37",
-      "currentPrice": "114.17",
-      "pl": "1345064.30"
-    },
-    {
-      "symbol": "ACM",
-      "qty": 65591.39,
-      "avgPrice": "64.65",
-      "currentPrice": "85.09",
-      "pl": "1340687.93"
-    },
-    {
-      "symbol": "RS",
-      "qty": 29233.16,
-      "avgPrice": "382.49",
-      "currentPrice": "426.84",
-      "pl": "1330108.94"
+      "symbol": "AMGN",
+      "qty": -36432.23,
+      "avgPrice": "443.84",
+      "currentPrice": "482.40",
+      "pl": "-1497729.12"
     },
     {
       "symbol": "BIIB",
-      "qty": 35344.33,
+      "qty": 35344.36,
       "avgPrice": "218.12",
-      "currentPrice": "255.59",
-      "pl": "1324352.07"
-    },
-    {
-      "symbol": "EMR",
-      "qty": -100025.17,
-      "avgPrice": "157.57",
-      "currentPrice": "170.20",
-      "pl": "-1319332.01"
-    },
-    {
-      "symbol": "HCA",
-      "qty": -33784.13,
-      "avgPrice": "428.45",
-      "currentPrice": "466.23",
-      "pl": "-1276364.27"
-    },
-    {
-      "symbol": "FTNT",
-      "qty": 192170.6,
-      "avgPrice": "151.99",
-      "currentPrice": "145.50",
-      "pl": "-1247187.20"
-    },
-    {
-      "symbol": "BKR",
-      "qty": 102440.47,
-      "avgPrice": "61.98",
-      "currentPrice": "49.52",
-      "pl": "-1246700.52"
-    },
-    {
-      "symbol": "BDX",
-      "qty": -51928.95,
-      "avgPrice": "189.62",
-      "currentPrice": "213.43",
-      "pl": "-1236428.25"
+      "currentPrice": "259.67",
+      "pl": "1468558.00"
     },
     {
       "symbol": "WAT",
-      "qty": -20789.09,
+      "qty": -20789.1,
       "avgPrice": "410.75",
-      "currentPrice": "469.71",
-      "pl": "-1225724.65"
+      "currentPrice": "480.60",
+      "pl": "-1452118.87"
+    },
+    {
+      "symbol": "UNH",
+      "qty": -38862.05,
+      "avgPrice": "396.32",
+      "currentPrice": "359.25",
+      "pl": "1440616.18"
+    },
+    {
+      "symbol": "CRWV",
+      "qty": -40832.38,
+      "avgPrice": "86.25",
+      "currentPrice": "52.11",
+      "pl": "1394017.37"
+    },
+    {
+      "symbol": "CVS",
+      "qty": -147454.72,
+      "avgPrice": "93.44",
+      "currentPrice": "84.20",
+      "pl": "1362481.62"
+    },
+    {
+      "symbol": "BDX",
+      "qty": -51928.99,
+      "avgPrice": "189.62",
+      "currentPrice": "215.85",
+      "pl": "-1362097.29"
+    },
+    {
+      "symbol": "A",
+      "qty": 44069.47,
+      "avgPrice": "153.20",
+      "currentPrice": "183.92",
+      "pl": "1353814.26"
+    },
+    {
+      "symbol": "QRVO",
+      "qty": 71546.03,
+      "avgPrice": "95.37",
+      "currentPrice": "114.17",
+      "pl": "1345065.28"
+    },
+    {
+      "symbol": "SPGI",
+      "qty": -38591.69,
+      "avgPrice": "434.44",
+      "currentPrice": "468.00",
+      "pl": "-1330641.44"
+    },
+    {
+      "symbol": "JPM",
+      "qty": -44439.54,
+      "avgPrice": "354.62",
+      "currentPrice": "325.10",
+      "pl": "1311855.11"
+    },
+    {
+      "symbol": "SNPS",
+      "qty": -39718.25,
+      "avgPrice": "394.51",
+      "currentPrice": "427.35",
+      "pl": "-1304347.25"
+    },
+    {
+      "symbol": "ANET",
+      "qty": 119460.12,
+      "avgPrice": "188.15",
+      "currentPrice": "198.88",
+      "pl": "1281807.11"
+    },
+    {
+      "symbol": "BKR",
+      "qty": 102440.54,
+      "avgPrice": "61.98",
+      "currentPrice": "49.20",
+      "pl": "-1279482.40"
     },
     {
       "symbol": "ABNB",
-      "qty": 213142.84,
+      "qty": 213143.0,
       "avgPrice": "190.21",
-      "currentPrice": "184.54",
-      "pl": "-1208519.92"
+      "currentPrice": "184.32",
+      "pl": "-1255412.25"
+    },
+    {
+      "symbol": "ACM",
+      "qty": 65591.43,
+      "avgPrice": "64.65",
+      "currentPrice": "83.73",
+      "pl": "1251484.55"
     },
     {
       "symbol": "FICO",
       "qty": -2522.99,
       "avgPrice": "1166.40",
-      "currentPrice": "695.31",
-      "pl": "1188553.73"
-    },
-    {
-      "symbol": "A",
-      "qty": 44069.44,
-      "avgPrice": "153.20",
-      "currentPrice": "179.81",
-      "pl": "1172687.87"
-    },
-    {
-      "symbol": "DJT",
-      "qty": -247780.52,
-      "avgPrice": "9.30",
-      "currentPrice": "4.72",
-      "pl": "1133595.89"
+      "currentPrice": "684.55",
+      "pl": "1215701.94"
     },
     {
       "symbol": "MMM",
-      "qty": -88917.35,
+      "qty": -88917.41,
       "avgPrice": "179.01",
-      "currentPrice": "190.81",
-      "pl": "-1115912.74"
+      "currentPrice": "191.92",
+      "pl": "-1214611.87"
     },
     {
-      "symbol": "C",
-      "qty": -93102.06,
-      "avgPrice": "131.72",
-      "currentPrice": "119.09",
-      "pl": "1108845.56"
-    },
-    {
-      "symbol": "MARA",
-      "qty": 218877.34,
-      "avgPrice": "11.18",
-      "currentPrice": "6.17",
-      "pl": "-1096575.47"
-    },
-    {
-      "symbol": "CSCO",
-      "qty": -133882.18,
-      "avgPrice": "109.80",
-      "currentPrice": "101.68",
-      "pl": "1087123.30"
+      "symbol": "RS",
+      "qty": 29233.18,
+      "avgPrice": "382.49",
+      "currentPrice": "422.63",
+      "pl": "1207038.20"
     },
     {
       "symbol": "WDC",
-      "qty": -10747.31,
+      "qty": -10747.32,
       "avgPrice": "435.24",
-      "currentPrice": "337.22",
-      "pl": "1053451.15"
-    },
-    {
-      "symbol": "SPGI",
-      "qty": -38591.66,
-      "avgPrice": "434.44",
-      "currentPrice": "460.46",
-      "pl": "-1039659.35"
+      "currentPrice": "323.20",
+      "pl": "1204129.28"
     },
     {
       "symbol": "LNG",
-      "qty": -25661.1,
+      "qty": -25661.12,
       "avgPrice": "280.79",
-      "currentPrice": "320.22",
-      "pl": "-1027983.84"
-    },
-    {
-      "symbol": "AIT",
-      "qty": 29406.31,
-      "avgPrice": "338.75",
-      "currentPrice": "303.30",
-      "pl": "-1025398.14"
-    },
-    {
-      "symbol": "BRK/B",
-      "qty": -14587.45,
-      "avgPrice": "504.32",
-      "currentPrice": "573.72",
-      "pl": "-1012369.09"
-    },
-    {
-      "symbol": "MCO",
-      "qty": -33122.31,
-      "avgPrice": "511.35",
-      "currentPrice": "479.67",
-      "pl": "1012217.66"
-    },
-    {
-      "symbol": "SNOW",
-      "qty": -43777.11,
-      "avgPrice": "322.78",
-      "currentPrice": "299.72",
-      "pl": "1009500.17"
-    },
-    {
-      "symbol": "MTB",
-      "qty": -35418.67,
-      "avgPrice": "240.24",
-      "currentPrice": "209.81",
-      "pl": "1006244.35"
+      "currentPrice": "326.09",
+      "pl": "-1178615.37"
     },
     {
       "symbol": "GOOGL",
-      "qty": -20849.47,
+      "qty": -20849.49,
       "avgPrice": "347.84",
-      "currentPrice": "299.98",
-      "pl": "997959.98"
+      "currentPrice": "291.63",
+      "pl": "1171949.68"
+    },
+    {
+      "symbol": "DJT",
+      "qty": -247780.7,
+      "avgPrice": "9.30",
+      "currentPrice": "4.69",
+      "pl": "1142269.04"
     },
     {
       "symbol": "RVTY",
-      "qty": -33769.65,
+      "qty": -33769.67,
       "avgPrice": "122.95",
-      "currentPrice": "152.00",
-      "pl": "-981008.27"
+      "currentPrice": "156.67",
+      "pl": "-1138713.35"
     },
     {
-      "symbol": "UBER",
-      "qty": -72371.49,
-      "avgPrice": "79.29",
-      "currentPrice": "65.96",
-      "pl": "964711.92"
+      "symbol": "CSCO",
+      "qty": -133882.28,
+      "avgPrice": "109.80",
+      "currentPrice": "101.44",
+      "pl": "1119255.83"
     },
     {
-      "symbol": "CEG",
-      "qty": -49091.94,
-      "avgPrice": "273.43",
-      "currentPrice": "253.43",
-      "pl": "961220.27"
-    },
-    {
-      "symbol": "AMGN",
-      "qty": -36432.21,
-      "avgPrice": "443.84",
-      "currentPrice": "466.63",
-      "pl": "-923192.13"
-    },
-    {
-      "symbol": "ANET",
-      "qty": 119460.04,
-      "avgPrice": "188.15",
-      "currentPrice": "195.71",
-      "pl": "903117.87"
-    },
-    {
-      "symbol": "PNC",
-      "qty": -38036.91,
-      "avgPrice": "241.46",
-      "currentPrice": "218.17",
-      "pl": "885879.67"
-    },
-    {
-      "symbol": "AXP",
-      "qty": -40484.6,
-      "avgPrice": "336.29",
-      "currentPrice": "314.51",
-      "pl": "881754.70"
-    },
-    {
-      "symbol": "QDEL",
-      "qty": -145908.63,
-      "avgPrice": "14.49",
-      "currentPrice": "8.46",
-      "pl": "879829.02"
-    },
-    {
-      "symbol": "ALB",
-      "qty": 14774.53,
-      "avgPrice": "141.03",
-      "currentPrice": "83.15",
-      "pl": "-855150.02"
+      "symbol": "C",
+      "qty": -93102.13,
+      "avgPrice": "131.72",
+      "currentPrice": "119.17",
+      "pl": "1101398.20"
     },
     {
       "symbol": "CL",
-      "qty": -167401.39,
+      "qty": -167401.51,
       "avgPrice": "92.02",
-      "currentPrice": "97.12",
-      "pl": "-853747.08"
+      "currentPrice": "98.58",
+      "pl": "-1098153.90"
     },
     {
-      "symbol": "DTM",
-      "qty": 171177.84,
-      "avgPrice": "124.86",
-      "currentPrice": "119.88",
-      "pl": "-852465.63"
+      "symbol": "EMR",
+      "qty": -100025.24,
+      "avgPrice": "157.57",
+      "currentPrice": "167.80",
+      "pl": "-1079272.38"
+    },
+    {
+      "symbol": "IBM",
+      "qty": -45328.59,
+      "avgPrice": "231.04",
+      "currentPrice": "252.66",
+      "pl": "-1052076.50"
+    },
+    {
+      "symbol": "SNOW",
+      "qty": -43777.14,
+      "avgPrice": "322.78",
+      "currentPrice": "298.75",
+      "pl": "1051964.73"
+    },
+    {
+      "symbol": "AIT",
+      "qty": 29406.33,
+      "avgPrice": "338.75",
+      "currentPrice": "302.46",
+      "pl": "-1050100.20"
+    },
+    {
+      "symbol": "MARA",
+      "qty": 218877.5,
+      "avgPrice": "11.18",
+      "currentPrice": "6.39",
+      "pl": "-1048423.21"
+    },
+    {
+      "symbol": "BRK/B",
+      "qty": -14587.46,
+      "avgPrice": "504.32",
+      "currentPrice": "575.96",
+      "pl": "-1045045.74"
+    },
+    {
+      "symbol": "VRSK",
+      "qty": 64347.11,
+      "avgPrice": "189.04",
+      "currentPrice": "205.14",
+      "pl": "1035988.47"
+    },
+    {
+      "symbol": "PWR",
+      "qty": -15563.82,
+      "avgPrice": "616.67",
+      "currentPrice": "679.75",
+      "pl": "-981766.00"
+    },
+    {
+      "symbol": "PRG",
+      "qty": -178369.27,
+      "avgPrice": "39.07",
+      "currentPrice": "44.41",
+      "pl": "-977463.59"
+    },
+    {
+      "symbol": "HCA",
+      "qty": -33784.15,
+      "avgPrice": "428.45",
+      "currentPrice": "456.92",
+      "pl": "-961834.76"
+    },
+    {
+      "symbol": "UBER",
+      "qty": -72371.54,
+      "avgPrice": "79.29",
+      "currentPrice": "66.13",
+      "pl": "952409.45"
+    },
+    {
+      "symbol": "MTB",
+      "qty": -35418.69,
+      "avgPrice": "240.24",
+      "currentPrice": "211.74",
+      "pl": "937887.00"
+    },
+    {
+      "symbol": "APO",
+      "qty": -93364.4,
+      "avgPrice": "132.79",
+      "currentPrice": "122.79",
+      "pl": "874824.41"
+    },
+    {
+      "symbol": "ALB",
+      "qty": 14774.54,
+      "avgPrice": "141.03",
+      "currentPrice": "83.71",
+      "pl": "-846876.89"
+    },
+    {
+      "symbol": "PNC",
+      "qty": -38036.94,
+      "avgPrice": "241.46",
+      "currentPrice": "219.56",
+      "pl": "833008.96"
     },
     {
       "symbol": "GS",
       "qty": -4666.53,
       "avgPrice": "1031.23",
-      "currentPrice": "844.02",
-      "pl": "845295.17"
+      "currentPrice": "846.95",
+      "pl": "831622.84"
     },
     {
       "symbol": "BRBR",
-      "qty": -154744.62,
+      "qty": -154744.73,
       "avgPrice": "10.85",
-      "currentPrice": "16.30",
-      "pl": "-843358.17"
+      "currentPrice": "16.19",
+      "pl": "-826336.86"
     },
     {
-      "symbol": "PFSI",
-      "qty": -55634.08,
-      "avgPrice": "75.18",
-      "currentPrice": "60.03",
-      "pl": "822271.74"
+      "symbol": "PM",
+      "qty": 191408.32,
+      "avgPrice": "189.83",
+      "currentPrice": "185.55",
+      "pl": "-819227.62"
     },
     {
-      "symbol": "APH",
-      "qty": -132333.65,
-      "avgPrice": "77.65",
-      "currentPrice": "83.81",
-      "pl": "-815175.29"
+      "symbol": "QDEL",
+      "qty": -145908.73,
+      "avgPrice": "14.49",
+      "currentPrice": "8.93",
+      "pl": "811252.56"
     },
     {
-      "symbol": "VRSK",
-      "qty": 64347.06,
-      "avgPrice": "189.04",
-      "currentPrice": "201.60",
-      "pl": "808199.11"
-    },
-    {
-      "symbol": "APO",
-      "qty": -93364.33,
-      "avgPrice": "132.79",
-      "currentPrice": "123.53",
-      "pl": "805734.17"
-    },
-    {
-      "symbol": "BMY",
-      "qty": -163024.23,
-      "avgPrice": "66.59",
-      "currentPrice": "61.67",
-      "pl": "802079.21"
-    },
-    {
-      "symbol": "IBM",
-      "qty": -45328.55,
-      "avgPrice": "231.04",
-      "currentPrice": "246.54",
-      "pl": "-774664.99"
+      "symbol": "FTNT",
+      "qty": 192170.74,
+      "avgPrice": "151.99",
+      "currentPrice": "147.84",
+      "pl": "-797508.57"
     },
     {
       "symbol": "COIN",
-      "qty": -10984.49,
+      "qty": -10984.5,
       "avgPrice": "179.48",
-      "currentPrice": "109.59",
-      "pl": "767705.97"
+      "currentPrice": "108.10",
+      "pl": "784073.43"
     },
     {
-      "symbol": "VFC",
-      "qty": 113036.72,
-      "avgPrice": "14.21",
-      "currentPrice": "20.68",
-      "pl": "731347.58"
-    },
-    {
-      "symbol": "HD",
-      "qty": -35655.26,
-      "avgPrice": "334.96",
-      "currentPrice": "355.28",
-      "pl": "-724514.94"
-    },
-    {
-      "symbol": "SCI",
-      "qty": 55595.0,
-      "avgPrice": "83.86",
-      "currentPrice": "71.69",
-      "pl": "-676591.10"
+      "symbol": "ADI",
+      "qty": -42778.18,
+      "avgPrice": "370.04",
+      "currentPrice": "351.77",
+      "pl": "781557.30"
     },
     {
       "symbol": "CRM",
-      "qty": -47419.37,
+      "qty": -47419.4,
       "avgPrice": "208.69",
-      "currentPrice": "194.49",
-      "pl": "673355.05"
+      "currentPrice": "192.37",
+      "pl": "773884.67"
+    },
+    {
+      "symbol": "PFSI",
+      "qty": -55634.12,
+      "avgPrice": "75.18",
+      "currentPrice": "60.96",
+      "pl": "770532.60"
+    },
+    {
+      "symbol": "HD",
+      "qty": -35889.94,
+      "avgPrice": "334.96",
+      "currentPrice": "354.00",
+      "pl": "-761943.43"
+    },
+    {
+      "symbol": "ECL",
+      "qty": -30530.48,
+      "avgPrice": "286.22",
+      "currentPrice": "310.43",
+      "pl": "-739142.86"
+    },
+    {
+      "symbol": "MCO",
+      "qty": -33122.33,
+      "avgPrice": "511.35",
+      "currentPrice": "487.92",
+      "pl": "738959.18"
+    },
+    {
+      "symbol": "GH",
+      "qty": -100315.25,
+      "avgPrice": "163.18",
+      "currentPrice": "170.42",
+      "pl": "-726282.39"
+    },
+    {
+      "symbol": "LMT",
+      "qty": -14303.1,
+      "avgPrice": "560.67",
+      "currentPrice": "606.65",
+      "pl": "-704856.98"
     },
     {
       "symbol": "CIEN",
       "qty": 8741.76,
       "avgPrice": "371.95",
-      "currentPrice": "296.11",
-      "pl": "-662974.92"
+      "currentPrice": "291.34",
+      "pl": "-704673.62"
     },
     {
-      "symbol": "ECL",
-      "qty": -30530.46,
-      "avgPrice": "286.22",
-      "currentPrice": "307.72",
-      "pl": "-656404.79"
-    },
-    {
-      "symbol": "VZ",
-      "qty": -253034.99,
-      "avgPrice": "49.38",
-      "currentPrice": "46.80",
-      "pl": "652830.27"
+      "symbol": "TRGP",
+      "qty": -48580.92,
+      "avgPrice": "293.08",
+      "currentPrice": "307.45",
+      "pl": "-698107.75"
     },
     {
       "symbol": "PG",
-      "qty": 24283.62,
+      "qty": 24283.64,
       "avgPrice": "145.64",
-      "currentPrice": "172.02",
-      "pl": "640601.83"
-    },
-    {
-      "symbol": "DXC",
-      "qty": -152975.69,
-      "avgPrice": "10.63",
-      "currentPrice": "14.71",
-      "pl": "-624140.82"
+      "currentPrice": "174.32",
+      "pl": "696454.66"
     },
     {
       "symbol": "KEYS",
-      "qty": 58899.38,
+      "qty": 58899.42,
       "avgPrice": "310.66",
-      "currentPrice": "300.29",
-      "pl": "-610786.55"
+      "currentPrice": "298.87",
+      "pl": "-694424.17"
     },
     {
-      "symbol": "FISV",
-      "qty": -132721.19,
-      "avgPrice": "52.96",
-      "currentPrice": "57.53",
-      "pl": "-606535.85"
+      "symbol": "VFC",
+      "qty": 113036.8,
+      "avgPrice": "14.21",
+      "currentPrice": "20.33",
+      "pl": "691785.23"
     },
     {
-      "symbol": "PRG",
-      "qty": -178369.14,
-      "avgPrice": "39.07",
-      "currentPrice": "42.30",
-      "pl": "-601104.00"
-    },
-    {
-      "symbol": "LMT",
-      "qty": -14303.09,
-      "avgPrice": "560.67",
-      "currentPrice": "599.25",
-      "pl": "-599013.58"
+      "symbol": "DXC",
+      "qty": -152975.8,
+      "avgPrice": "10.63",
+      "currentPrice": "14.93",
+      "pl": "-657795.95"
     },
     {
       "symbol": "COP",
-      "qty": -78406.73,
+      "qty": -78406.79,
       "avgPrice": "133.35",
-      "currentPrice": "140.00",
-      "pl": "-589618.60"
+      "currentPrice": "140.68",
+      "pl": "-642935.64"
+    },
+    {
+      "symbol": "AXP",
+      "qty": -40484.63,
+      "avgPrice": "336.29",
+      "currentPrice": "320.43",
+      "pl": "642086.30"
     },
     {
       "symbol": "SON",
-      "qty": 61558.44,
+      "qty": 61558.48,
       "avgPrice": "57.49",
-      "currentPrice": "47.66",
-      "pl": "-566953.21"
+      "currentPrice": "46.76",
+      "pl": "-622356.25"
     },
     {
-      "symbol": "WBD",
-      "qty": -249009.42,
-      "avgPrice": "28.70",
-      "currentPrice": "30.95",
-      "pl": "-560271.19"
+      "symbol": "SCI",
+      "qty": 55595.04,
+      "avgPrice": "83.86",
+      "currentPrice": "72.93",
+      "pl": "-607653.74"
     },
     {
-      "symbol": "PWR",
-      "qty": -15563.81,
-      "avgPrice": "616.67",
-      "currentPrice": "652.43",
-      "pl": "-556561.93"
+      "symbol": "TGT",
+      "qty": -79102.64,
+      "avgPrice": "169.89",
+      "currentPrice": "176.26",
+      "pl": "-598015.94"
     },
     {
-      "symbol": "WLK",
-      "qty": 38268.27,
-      "avgPrice": "75.96",
-      "currentPrice": "60.89",
-      "pl": "-550297.66"
+      "symbol": "PSX",
+      "qty": 48552.86,
+      "avgPrice": "241.96",
+      "currentPrice": "252.79",
+      "pl": "585547.44"
     },
     {
-      "symbol": "CFG",
-      "qty": 65734.63,
-      "avgPrice": "69.67",
-      "currentPrice": "61.36",
-      "pl": "-546254.81"
+      "symbol": "PYPL",
+      "qty": -229753.89,
+      "avgPrice": "61.53",
+      "currentPrice": "58.99",
+      "pl": "583574.89"
+    },
+    {
+      "symbol": "CEG",
+      "qty": -49091.98,
+      "avgPrice": "273.43",
+      "currentPrice": "261.14",
+      "pl": "582721.80"
     },
     {
       "symbol": "MELI",
       "qty": 1374.48,
       "avgPrice": "1947.90",
-      "currentPrice": "1551.04",
-      "pl": "-545477.60"
+      "currentPrice": "1524.04",
+      "pl": "-582589.09"
     },
     {
-      "symbol": "NGVT",
-      "qty": -54812.93,
-      "avgPrice": "68.81",
-      "currentPrice": "59.40",
-      "pl": "515789.64"
-    },
-    {
-      "symbol": "PR",
-      "qty": 420027.97,
-      "avgPrice": "23.54",
-      "currentPrice": "22.32",
-      "pl": "-512434.12"
-    },
-    {
-      "symbol": "KKR",
-      "qty": -47389.96,
-      "avgPrice": "107.32",
-      "currentPrice": "96.32",
-      "pl": "510863.78"
-    },
-    {
-      "symbol": "LUV",
-      "qty": -88743.82,
-      "avgPrice": "40.52",
-      "currentPrice": "46.27",
-      "pl": "-510276.99"
+      "symbol": "BMY",
+      "qty": -163024.35,
+      "avgPrice": "66.59",
+      "currentPrice": "63.08",
+      "pl": "572215.46"
     },
     {
       "symbol": "EXPO",
-      "qty": 24812.49,
+      "qty": 24812.5,
       "avgPrice": "70.47",
-      "currentPrice": "90.92",
-      "pl": "507415.34"
+      "currentPrice": "93.34",
+      "pl": "567461.96"
     },
     {
-      "symbol": "WAL",
-      "qty": -58981.57,
-      "avgPrice": "78.39",
-      "currentPrice": "69.35",
-      "pl": "504882.24"
+      "symbol": "FISV",
+      "qty": -132721.29,
+      "avgPrice": "52.96",
+      "currentPrice": "57.20",
+      "pl": "-562738.26"
     },
     {
-      "symbol": "AES",
-      "qty": 1075921.51,
-      "avgPrice": "14.58",
-      "currentPrice": "15.04",
-      "pl": "494923.89"
+      "symbol": "WBD",
+      "qty": -249009.6,
+      "avgPrice": "28.70",
+      "currentPrice": "30.95",
+      "pl": "-560271.60"
     },
     {
-      "symbol": "PSX",
-      "qty": 48552.82,
-      "avgPrice": "241.96",
-      "currentPrice": "250.83",
-      "pl": "490383.49"
+      "symbol": "APH",
+      "qty": -132333.75,
+      "avgPrice": "77.65",
+      "currentPrice": "81.86",
+      "pl": "-557125.07"
     },
     {
-      "symbol": "TKR",
-      "qty": -36119.52,
-      "avgPrice": "122.72",
-      "currentPrice": "108.97",
-      "pl": "481473.26"
-    },
-    {
-      "symbol": "PRU",
-      "qty": 483991.17,
-      "avgPrice": "121.27",
-      "currentPrice": "120.83",
-      "pl": "474311.35"
-    },
-    {
-      "symbol": "QXO",
-      "qty": -350996.98,
-      "avgPrice": "13.41",
-      "currentPrice": "12.06",
-      "pl": "473845.93"
-    },
-    {
-      "symbol": "FB",
-      "qty": 572497.84,
-      "avgPrice": "44.93",
-      "currentPrice": "44.11",
-      "pl": "-471566.47"
+      "symbol": "WLK",
+      "qty": 38268.29,
+      "avgPrice": "75.96",
+      "currentPrice": "60.74",
+      "pl": "-556038.30"
     },
     {
       "symbol": "CVX",
-      "qty": -38642.04,
+      "qty": -38642.07,
       "avgPrice": "203.09",
-      "currentPrice": "213.61",
-      "pl": "-471046.48"
+      "currentPrice": "215.67",
+      "pl": "-550649.48"
     },
     {
-      "symbol": "RTX",
-      "qty": -55849.22,
-      "avgPrice": "209.22",
-      "currentPrice": "200.21",
-      "pl": "459080.57"
-    },
-    {
-      "symbol": "JXN",
-      "qty": 198251.09,
-      "avgPrice": "131.46",
-      "currentPrice": "133.77",
-      "pl": "457960.01"
-    },
-    {
-      "symbol": "ALLY",
-      "qty": 102665.81,
-      "avgPrice": "42.45",
-      "currentPrice": "37.68",
-      "pl": "-449676.25"
-    },
-    {
-      "symbol": "TEAM",
-      "qty": 17767.23,
-      "avgPrice": "171.33",
-      "currentPrice": "146.13",
-      "pl": "-447734.08"
-    },
-    {
-      "symbol": "MAN",
-      "qty": -28321.75,
-      "avgPrice": "61.39",
-      "currentPrice": "44.76",
-      "pl": "444085.02"
-    },
-    {
-      "symbol": "HSY",
-      "qty": -34852.0,
-      "avgPrice": "189.94",
-      "currentPrice": "175.68",
-      "pl": "441923.30"
-    },
-    {
-      "symbol": "GLW",
-      "qty": -16258.45,
-      "avgPrice": "145.28",
-      "currentPrice": "118.17",
-      "pl": "435238.78"
-    },
-    {
-      "symbol": "PYPL",
-      "qty": -229753.73,
-      "avgPrice": "61.53",
-      "currentPrice": "59.64",
-      "pl": "434234.55"
-    },
-    {
-      "symbol": "BCO",
-      "qty": -39432.76,
-      "avgPrice": "112.78",
-      "currentPrice": "123.48",
-      "pl": "-432971.72"
+      "symbol": "PRU",
+      "qty": 483991.52,
+      "avgPrice": "121.27",
+      "currentPrice": "120.98",
+      "pl": "546910.42"
     },
     {
       "symbol": "SHW",
-      "qty": -43635.14,
+      "qty": -43635.17,
       "avgPrice": "346.73",
-      "currentPrice": "355.83",
-      "pl": "-431551.51"
+      "currentPrice": "358.43",
+      "pl": "-545003.27"
     },
     {
-      "symbol": "XYL",
-      "qty": 28146.32,
-      "avgPrice": "113.75",
-      "currentPrice": "97.91",
-      "pl": "-431483.11"
+      "symbol": "CFG",
+      "qty": 65734.68,
+      "avgPrice": "69.67",
+      "currentPrice": "61.38",
+      "pl": "-544940.51"
+    },
+    {
+      "symbol": "WAL",
+      "qty": -58981.61,
+      "avgPrice": "78.39",
+      "currentPrice": "68.73",
+      "pl": "541451.21"
+    },
+    {
+      "symbol": "NGVT",
+      "qty": -54812.97,
+      "avgPrice": "68.81",
+      "currentPrice": "58.98",
+      "pl": "538811.46"
+    },
+    {
+      "symbol": "KKR",
+      "qty": -47389.99,
+      "avgPrice": "107.32",
+      "currentPrice": "96.16",
+      "pl": "518446.54"
+    },
+    {
+      "symbol": "LUV",
+      "qty": -88743.89,
+      "avgPrice": "40.52",
+      "currentPrice": "46.26",
+      "pl": "-509389.92"
+    },
+    {
+      "symbol": "FB",
+      "qty": 572498.25,
+      "avgPrice": "44.93",
+      "currentPrice": "44.06",
+      "pl": "-500878.72"
+    },
+    {
+      "symbol": "ALLY",
+      "qty": 102665.89,
+      "avgPrice": "42.45",
+      "currentPrice": "37.23",
+      "pl": "-495876.23"
+    },
+    {
+      "symbol": "AES",
+      "qty": 1075922.28,
+      "avgPrice": "14.58",
+      "currentPrice": "15.04",
+      "pl": "494924.25"
+    },
+    {
+      "symbol": "TKR",
+      "qty": -36119.55,
+      "avgPrice": "122.72",
+      "currentPrice": "108.82",
+      "pl": "486891.54"
     },
     {
       "symbol": "R",
       "qty": -8265.98,
       "avgPrice": "244.93",
-      "currentPrice": "296.14",
-      "pl": "-430740.00"
+      "currentPrice": "302.63",
+      "pl": "-484386.54"
+    },
+    {
+      "symbol": "QXO",
+      "qty": -350997.24,
+      "avgPrice": "13.41",
+      "currentPrice": "12.03",
+      "pl": "484376.19"
+    },
+    {
+      "symbol": "GLW",
+      "qty": -16258.46,
+      "avgPrice": "145.28",
+      "currentPrice": "115.73",
+      "pl": "474909.75"
+    },
+    {
+      "symbol": "BCO",
+      "qty": -39432.79,
+      "avgPrice": "112.78",
+      "currentPrice": "124.47",
+      "pl": "-472010.50"
+    },
+    {
+      "symbol": "TEAM",
+      "qty": 17767.24,
+      "avgPrice": "171.33",
+      "currentPrice": "144.77",
+      "pl": "-471897.85"
+    },
+    {
+      "symbol": "SBUX",
+      "qty": -145319.2,
+      "avgPrice": "107.49",
+      "currentPrice": "110.01",
+      "pl": "-457755.49"
+    },
+    {
+      "symbol": "D",
+      "qty": -114372.5,
+      "avgPrice": "65.94",
+      "currentPrice": "69.94",
+      "pl": "-457489.99"
     },
     {
       "symbol": "GWW",
-      "qty": -3580.28,
+      "qty": -3580.29,
       "avgPrice": "1321.90",
-      "currentPrice": "1439.66",
-      "pl": "-429777.40"
+      "currentPrice": "1445.07",
+      "pl": "-449147.07"
     },
     {
-      "symbol": "TTWO",
-      "qty": -58069.88,
-      "avgPrice": "233.50",
-      "currentPrice": "240.78",
-      "pl": "-422748.70"
+      "symbol": "MGNI",
+      "qty": -92886.99,
+      "avgPrice": "23.56",
+      "currentPrice": "28.31",
+      "pl": "-441213.20"
     },
     {
-      "symbol": "DG",
-      "qty": -43486.52,
-      "avgPrice": "124.71",
-      "currentPrice": "134.43",
-      "pl": "-422688.94"
+      "symbol": "TDOC",
+      "qty": 274916.13,
+      "avgPrice": "6.20",
+      "currentPrice": "7.78",
+      "pl": "434367.48"
     },
     {
-      "symbol": "FNF",
-      "qty": 252472.37,
-      "avgPrice": "46.86",
-      "currentPrice": "45.19",
-      "pl": "-421628.86"
+      "symbol": "MAN",
+      "qty": -28321.77,
+      "avgPrice": "61.39",
+      "currentPrice": "45.21",
+      "pl": "431340.55"
     },
     {
       "symbol": "CAT",
       "qty": 1914.83,
       "avgPrice": "809.10",
-      "currentPrice": "590.01",
-      "pl": "-419519.60"
+      "currentPrice": "586.16",
+      "pl": "-426891.99"
     },
     {
-      "symbol": "PVH",
-      "qty": -20420.62,
-      "avgPrice": "76.99",
-      "currentPrice": "97.29",
-      "pl": "-415151.25"
-    },
-    {
-      "symbol": "MGNI",
-      "qty": -92886.92,
-      "avgPrice": "23.56",
-      "currentPrice": "28.02",
-      "pl": "-414275.68"
-    },
-    {
-      "symbol": "TDOC",
-      "qty": 274915.93,
-      "avgPrice": "6.20",
-      "currentPrice": "7.70",
-      "pl": "412373.89"
-    },
-    {
-      "symbol": "PINS",
-      "qty": 187489.48,
-      "avgPrice": "23.47",
-      "currentPrice": "21.29",
-      "pl": "-408727.06"
-    },
-    {
-      "symbol": "WFC",
-      "qty": -148375.03,
-      "avgPrice": "84.72",
-      "currentPrice": "81.49",
-      "pl": "405063.83"
-    },
-    {
-      "symbol": "NFLX",
-      "qty": 21003.4,
-      "avgPrice": "80.01",
-      "currentPrice": "61.02",
-      "pl": "-398854.50"
-    },
-    {
-      "symbol": "ILMN",
-      "qty": -26393.51,
-      "avgPrice": "223.22",
-      "currentPrice": "208.35",
-      "pl": "392471.43"
-    },
-    {
-      "symbol": "FTV",
-      "qty": 53479.39,
-      "avgPrice": "60.39",
-      "currentPrice": "67.63",
-      "pl": "390934.37"
-    },
-    {
-      "symbol": "ELF",
-      "qty": -27307.17,
-      "avgPrice": "105.95",
-      "currentPrice": "119.88",
-      "pl": "-380388.88"
-    },
-    {
-      "symbol": "SBUX",
-      "qty": -145319.1,
-      "avgPrice": "107.49",
-      "currentPrice": "109.47",
-      "pl": "-379282.84"
-    },
-    {
-      "symbol": "NKE",
-      "qty": -82790.15,
-      "avgPrice": "40.32",
-      "currentPrice": "35.36",
-      "pl": "373383.57"
-    },
-    {
-      "symbol": "TRGP",
-      "qty": -48580.88,
-      "avgPrice": "293.08",
-      "currentPrice": "300.56",
-      "pl": "-363384.98"
-    },
-    {
-      "symbol": "CI",
-      "qty": -31728.67,
-      "avgPrice": "278.90",
-      "currentPrice": "267.48",
-      "pl": "362341.40"
-    },
-    {
-      "symbol": "ITT",
-      "qty": 15055.54,
-      "avgPrice": "204.57",
-      "currentPrice": "228.60",
-      "pl": "361784.59"
-    },
-    {
-      "symbol": "TFC",
-      "qty": -116821.15,
-      "avgPrice": "50.81",
-      "currentPrice": "47.19",
-      "pl": "360977.34"
+      "symbol": "XYL",
+      "qty": 28146.34,
+      "avgPrice": "113.75",
+      "currentPrice": "98.14",
+      "pl": "-425009.76"
     },
     {
       "symbol": "AIG",
-      "qty": 90735.65,
+      "qty": 90735.72,
       "avgPrice": "76.87",
-      "currentPrice": "80.81",
-      "pl": "357498.48"
+      "currentPrice": "81.48",
+      "pl": "418291.67"
     },
     {
-      "symbol": "MSFT",
-      "qty": -32287.23,
-      "avgPrice": "487.31",
-      "currentPrice": "475.46",
-      "pl": "352253.67"
+      "symbol": "NFLX",
+      "qty": 21003.41,
+      "avgPrice": "80.01",
+      "currentPrice": "60.20",
+      "pl": "-416077.58"
+    },
+    {
+      "symbol": "PR",
+      "qty": 420028.27,
+      "avgPrice": "23.54",
+      "currentPrice": "22.55",
+      "pl": "-415827.99"
+    },
+    {
+      "symbol": "FTV",
+      "qty": 53479.43,
+      "avgPrice": "60.39",
+      "currentPrice": "67.93",
+      "pl": "406978.48"
+    },
+    {
+      "symbol": "VZ",
+      "qty": -253035.17,
+      "avgPrice": "49.38",
+      "currentPrice": "47.82",
+      "pl": "394734.87"
+    },
+    {
+      "symbol": "TTWO",
+      "qty": -58069.92,
+      "avgPrice": "233.50",
+      "currentPrice": "240.29",
+      "pl": "-394294.74"
+    },
+    {
+      "symbol": "NOC",
+      "qty": -18371.25,
+      "avgPrice": "546.79",
+      "currentPrice": "565.61",
+      "pl": "-389837.92"
+    },
+    {
+      "symbol": "PINS",
+      "qty": 187489.61,
+      "avgPrice": "23.47",
+      "currentPrice": "21.42",
+      "pl": "-384353.71"
+    },
+    {
+      "symbol": "ELF",
+      "qty": -27307.19,
+      "avgPrice": "105.95",
+      "currentPrice": "119.99",
+      "pl": "-383392.94"
     },
     {
       "symbol": "MGM",
-      "qty": -37078.76,
+      "qty": -37078.78,
       "avgPrice": "43.69",
-      "currentPrice": "34.34",
-      "pl": "346686.36"
+      "currentPrice": "33.42",
+      "pl": "380799.09"
     },
     {
-      "symbol": "GILD",
-      "qty": 12007.14,
-      "avgPrice": "145.92",
-      "currentPrice": "174.36",
-      "pl": "341483.10"
+      "symbol": "FNF",
+      "qty": 252472.55,
+      "avgPrice": "46.86",
+      "currentPrice": "45.36",
+      "pl": "-378708.83"
     },
     {
-      "symbol": "DVN",
-      "qty": -96778.55,
-      "avgPrice": "47.92",
-      "currentPrice": "44.49",
-      "pl": "331950.44"
+      "symbol": "ITT",
+      "qty": 15055.55,
+      "avgPrice": "204.57",
+      "currentPrice": "229.53",
+      "pl": "375786.51"
     },
     {
-      "symbol": "T",
-      "qty": 123341.11,
-      "avgPrice": "25.40",
-      "currentPrice": "22.77",
-      "pl": "-324387.12"
+      "symbol": "DG",
+      "qty": -43486.55,
+      "avgPrice": "124.71",
+      "currentPrice": "133.32",
+      "pl": "-374419.18"
+    },
+    {
+      "symbol": "NKE",
+      "qty": -82790.21,
+      "avgPrice": "40.32",
+      "currentPrice": "35.46",
+      "pl": "365104.82"
+    },
+    {
+      "symbol": "DTM",
+      "qty": 171177.96,
+      "avgPrice": "124.86",
+      "currentPrice": "122.73",
+      "pl": "-364609.06"
+    },
+    {
+      "symbol": "HSY",
+      "qty": -34852.02,
+      "avgPrice": "189.94",
+      "currentPrice": "177.96",
+      "pl": "362461.01"
+    },
+    {
+      "symbol": "THC",
+      "qty": -38433.09,
+      "avgPrice": "278.59",
+      "currentPrice": "269.25",
+      "pl": "358965.10"
     },
     {
       "symbol": "SAIC",
-      "qty": 15164.11,
+      "qty": 15164.12,
       "avgPrice": "126.49",
-      "currentPrice": "147.79",
-      "pl": "322995.45"
+      "currentPrice": "150.01",
+      "pl": "356660.02"
     },
     {
-      "symbol": "BKH",
-      "qty": 21959.72,
-      "avgPrice": "72.03",
-      "currentPrice": "86.70",
-      "pl": "322149.15"
+      "symbol": "PVH",
+      "qty": -20420.64,
+      "avgPrice": "76.99",
+      "currentPrice": "94.39",
+      "pl": "-355931.70"
+    },
+    {
+      "symbol": "TFC",
+      "qty": -116821.23,
+      "avgPrice": "50.81",
+      "currentPrice": "47.28",
+      "pl": "350463.69"
+    },
+    {
+      "symbol": "WFC",
+      "qty": -148375.14,
+      "avgPrice": "84.72",
+      "currentPrice": "81.86",
+      "pl": "350165.32"
+    },
+    {
+      "symbol": "GILD",
+      "qty": 12007.15,
+      "avgPrice": "145.92",
+      "currentPrice": "174.21",
+      "pl": "339682.28"
     },
     {
       "symbol": "SCHW",
-      "qty": -16209.04,
+      "qty": -16209.05,
       "avgPrice": "113.65",
-      "currentPrice": "93.50",
-      "pl": "320128.48"
-    },
-    {
-      "symbol": "D",
-      "qty": -114372.42,
-      "avgPrice": "65.94",
-      "currentPrice": "68.67",
-      "pl": "-312236.69"
+      "currentPrice": "92.36",
+      "pl": "338607.02"
     },
     {
       "symbol": "BAH",
-      "qty": 25054.77,
+      "qty": 25054.79,
       "avgPrice": "75.22",
-      "currentPrice": "87.06",
-      "pl": "309426.39"
+      "currentPrice": "88.07",
+      "pl": "334731.94"
     },
     {
-      "symbol": "GH",
-      "qty": -100315.18,
-      "avgPrice": "163.18",
-      "currentPrice": "160.14",
-      "pl": "304958.13"
+      "symbol": "BKH",
+      "qty": 21959.74,
+      "avgPrice": "72.03",
+      "currentPrice": "86.70",
+      "pl": "322149.39"
     },
     {
-      "symbol": "EXE",
-      "qty": 37706.9,
-      "avgPrice": "96.33",
-      "currentPrice": "87.78",
-      "pl": "-299015.73"
+      "symbol": "MSFT",
+      "qty": -32287.25,
+      "avgPrice": "487.31",
+      "currentPrice": "476.54",
+      "pl": "317383.69"
     },
     {
       "symbol": "EL",
-      "qty": 22127.81,
+      "qty": 22127.83,
       "avgPrice": "103.78",
-      "currentPrice": "116.46",
-      "pl": "287882.84"
+      "currentPrice": "117.72",
+      "pl": "315764.11"
     },
     {
-      "symbol": "FAST",
-      "qty": -116361.67,
-      "avgPrice": "51.02",
-      "currentPrice": "53.49",
-      "pl": "-287413.33"
+      "symbol": "BRO",
+      "qty": -142186.93,
+      "avgPrice": "74.62",
+      "currentPrice": "76.61",
+      "pl": "-309967.52"
     },
     {
-      "symbol": "ROP",
-      "qty": -4086.8,
-      "avgPrice": "414.47",
-      "currentPrice": "482.82",
-      "pl": "-279332.64"
-    },
-    {
-      "symbol": "WDAY",
-      "qty": 10686.97,
-      "avgPrice": "199.15",
-      "currentPrice": "173.20",
-      "pl": "-277326.95"
-    },
-    {
-      "symbol": "CNS",
-      "qty": 19578.14,
-      "avgPrice": "83.16",
-      "currentPrice": "68.39",
-      "pl": "-274289.79"
-    },
-    {
-      "symbol": "ROKU",
-      "qty": 116442.74,
-      "avgPrice": "158.18",
-      "currentPrice": "160.52",
-      "pl": "272476.02"
-    },
-    {
-      "symbol": "REZI",
-      "qty": -91623.82,
-      "avgPrice": "19.28",
-      "currentPrice": "22.10",
-      "pl": "-258379.19"
+      "symbol": "DVN",
+      "qty": -96778.62,
+      "avgPrice": "47.92",
+      "currentPrice": "44.76",
+      "pl": "305820.45"
     },
     {
       "symbol": "V",
       "qty": -5916.79,
       "avgPrice": "382.41",
-      "currentPrice": "424.97",
-      "pl": "-256019.47"
+      "currentPrice": "433.11",
+      "pl": "-304182.36"
     },
     {
-      "symbol": "FAF",
-      "qty": 35115.04,
-      "avgPrice": "71.59",
-      "currentPrice": "64.44",
-      "pl": "-251072.53"
+      "symbol": "EXE",
+      "qty": 37706.93,
+      "avgPrice": "96.33",
+      "currentPrice": "87.66",
+      "pl": "-303540.78"
     },
     {
-      "symbol": "THC",
-      "qty": -38433.07,
-      "avgPrice": "278.59",
-      "currentPrice": "272.07",
-      "pl": "250583.60"
+      "symbol": "ROP",
+      "qty": -4086.8,
+      "avgPrice": "414.47",
+      "currentPrice": "488.50",
+      "pl": "-302545.87"
+    },
+    {
+      "symbol": "CI",
+      "qty": -31912.91,
+      "avgPrice": "278.90",
+      "currentPrice": "268.03",
+      "pl": "295513.59"
+    },
+    {
+      "symbol": "T",
+      "qty": 123341.2,
+      "avgPrice": "25.40",
+      "currentPrice": "23.05",
+      "pl": "-289851.82"
+    },
+    {
+      "symbol": "CNS",
+      "qty": 19578.16,
+      "avgPrice": "83.16",
+      "currentPrice": "67.77",
+      "pl": "-286428.45"
+    },
+    {
+      "symbol": "DOW",
+      "qty": 185663.03,
+      "avgPrice": "31.08",
+      "currentPrice": "29.18",
+      "pl": "-285921.07"
     },
     {
       "symbol": "CME",
       "qty": 6039.35,
       "avgPrice": "277.86",
-      "currentPrice": "318.83",
-      "pl": "247431.99"
+      "currentPrice": "323.63",
+      "pl": "276421.05"
+    },
+    {
+      "symbol": "AJG",
+      "qty": -16322.28,
+      "avgPrice": "271.27",
+      "currentPrice": "288.19",
+      "pl": "-276172.93"
+    },
+    {
+      "symbol": "ROKU",
+      "qty": 116442.83,
+      "avgPrice": "158.18",
+      "currentPrice": "160.52",
+      "pl": "272476.21"
     },
     {
       "symbol": "WYNN",
-      "qty": -15904.66,
+      "qty": -15904.67,
       "avgPrice": "99.41",
-      "currentPrice": "83.83",
-      "pl": "243182.22"
+      "currentPrice": "82.27",
+      "pl": "267993.68"
+    },
+    {
+      "symbol": "RTX",
+      "qty": -55849.26,
+      "avgPrice": "209.22",
+      "currentPrice": "203.76",
+      "pl": "260816.03"
+    },
+    {
+      "symbol": "FAST",
+      "qty": -116361.76,
+      "avgPrice": "51.02",
+      "currentPrice": "53.26",
+      "pl": "-260650.34"
+    },
+    {
+      "symbol": "GM",
+      "qty": -52513.85,
+      "avgPrice": "86.80",
+      "currentPrice": "81.86",
+      "pl": "259418.44"
+    },
+    {
+      "symbol": "VRSN",
+      "qty": 5819.5,
+      "avgPrice": "290.79",
+      "currentPrice": "334.07",
+      "pl": "256348.87"
+    },
+    {
+      "symbol": "EW",
+      "qty": 17706.15,
+      "avgPrice": "90.50",
+      "currentPrice": "104.91",
+      "pl": "255145.57"
+    },
+    {
+      "symbol": "DUK",
+      "qty": 24204.49,
+      "avgPrice": "121.97",
+      "currentPrice": "131.31",
+      "pl": "251000.60"
     },
     {
       "symbol": "FFIV",
       "qty": 5285.73,
       "avgPrice": "379.04",
-      "currentPrice": "333.29",
-      "pl": "-241822.04"
+      "currentPrice": "331.72",
+      "pl": "-250120.81"
     },
     {
-      "symbol": "EW",
-      "qty": 17706.13,
-      "avgPrice": "90.50",
-      "currentPrice": "104.11",
-      "pl": "240980.47"
+      "symbol": "RNG",
+      "qty": -35285.48,
+      "avgPrice": "67.08",
+      "currentPrice": "74.03",
+      "pl": "-249115.46"
     },
     {
-      "symbol": "DUK",
-      "qty": 24204.48,
-      "avgPrice": "121.97",
-      "currentPrice": "130.44",
-      "pl": "229942.52"
+      "symbol": "WDAY",
+      "qty": 10686.98,
+      "avgPrice": "199.15",
+      "currentPrice": "176.15",
+      "pl": "-245800.56"
     },
     {
-      "symbol": "TREX",
-      "qty": -33652.94,
-      "avgPrice": "47.27",
-      "currentPrice": "53.92",
-      "pl": "-223792.08"
+      "symbol": "PGR",
+      "qty": -44041.72,
+      "avgPrice": "223.81",
+      "currentPrice": "229.37",
+      "pl": "-244871.96"
     },
     {
-      "symbol": "VRSN",
-      "qty": 5819.49,
-      "avgPrice": "290.79",
-      "currentPrice": "327.87",
-      "pl": "220267.83"
-    },
-    {
-      "symbol": "LPX",
-      "qty": -31682.81,
-      "avgPrice": "72.62",
-      "currentPrice": "79.14",
-      "pl": "-216076.78"
+      "symbol": "FAF",
+      "qty": 35115.06,
+      "avgPrice": "71.59",
+      "currentPrice": "64.75",
+      "pl": "-240187.04"
     },
     {
       "symbol": "NDAQ",
-      "qty": 16664.76,
+      "qty": 16664.77,
       "avgPrice": "98.46",
-      "currentPrice": "111.29",
-      "pl": "213808.88"
-    },
-    {
-      "symbol": "PNFP",
-      "qty": -38289.81,
-      "avgPrice": "101.34",
-      "currentPrice": "95.32",
-      "pl": "211359.73"
-    },
-    {
-      "symbol": "IT",
-      "qty": -8822.16,
-      "avgPrice": "202.78",
-      "currentPrice": "179.21",
-      "pl": "207938.20"
-    },
-    {
-      "symbol": "AMD",
-      "qty": -29770.7,
-      "avgPrice": "456.75",
-      "currentPrice": "463.70",
-      "pl": "-207055.21"
-    },
-    {
-      "symbol": "DOW",
-      "qty": 185662.9,
-      "avgPrice": "31.08",
-      "currentPrice": "29.61",
-      "pl": "-206085.82"
+      "currentPrice": "112.85",
+      "pl": "239806.07"
     },
     {
       "symbol": "WTRG",
-      "qty": 43523.89,
+      "qty": 43523.92,
       "avgPrice": "41.34",
-      "currentPrice": "45.70",
-      "pl": "204127.02"
-    },
-    {
-      "symbol": "TGT",
-      "qty": -79102.58,
-      "avgPrice": "169.89",
-      "currentPrice": "171.28",
-      "pl": "-204084.66"
-    },
-    {
-      "symbol": "ODFL",
-      "qty": -10722.65,
-      "avgPrice": "201.17",
-      "currentPrice": "182.72",
-      "pl": "194401.72"
-    },
-    {
-      "symbol": "NOC",
-      "qty": -18371.24,
-      "avgPrice": "546.79",
-      "currentPrice": "554.95",
-      "pl": "-194000.26"
-    },
-    {
-      "symbol": "MTH",
-      "qty": -22896.22,
-      "avgPrice": "71.98",
-      "currentPrice": "63.52",
-      "pl": "193702.03"
-    },
-    {
-      "symbol": "AR",
-      "qty": 253531.02,
-      "avgPrice": "37.90",
-      "currentPrice": "38.65",
-      "pl": "190148.26"
-    },
-    {
-      "symbol": "SLAB",
-      "qty": -37888.36,
-      "avgPrice": "218.08",
-      "currentPrice": "223.08",
-      "pl": "-189441.81"
-    },
-    {
-      "symbol": "PEP",
-      "qty": -101542.82,
-      "avgPrice": "143.14",
-      "currentPrice": "141.28",
-      "pl": "188869.64"
-    },
-    {
-      "symbol": "ATR",
-      "qty": 19601.23,
-      "avgPrice": "134.75",
-      "currentPrice": "143.78",
-      "pl": "186211.64"
+      "currentPrice": "46.29",
+      "pl": "229806.28"
     },
     {
       "symbol": "SPB",
-      "qty": -18457.62,
+      "qty": -18457.63,
       "avgPrice": "87.87",
-      "currentPrice": "77.43",
-      "pl": "183284.16"
+      "currentPrice": "75.25",
+      "pl": "223521.94"
     },
     {
-      "symbol": "MOS",
-      "qty": -77516.16,
-      "avgPrice": "23.80",
-      "currentPrice": "21.48",
-      "pl": "179837.48"
-    },
-    {
-      "symbol": "CART",
-      "qty": -32828.03,
-      "avgPrice": "51.78",
-      "currentPrice": "57.17",
-      "pl": "-176943.11"
-    },
-    {
-      "symbol": "RLI",
-      "qty": 29227.36,
-      "avgPrice": "66.43",
-      "currentPrice": "66.57",
-      "pl": "172441.44"
-    },
-    {
-      "symbol": "GOLF",
-      "qty": 22950.36,
-      "avgPrice": "89.41",
-      "currentPrice": "81.91",
-      "pl": "-172127.73"
-    },
-    {
-      "symbol": "CPRT",
-      "qty": 56286.75,
-      "avgPrice": "33.26",
-      "currentPrice": "30.23",
-      "pl": "-170548.84"
-    },
-    {
-      "symbol": "AJG",
-      "qty": -16322.27,
-      "avgPrice": "271.27",
-      "currentPrice": "281.61",
-      "pl": "-168772.22"
-    },
-    {
-      "symbol": "MHK",
-      "qty": -12088.85,
-      "avgPrice": "134.07",
-      "currentPrice": "147.75",
-      "pl": "-165375.47"
-    },
-    {
-      "symbol": "BSX",
-      "qty": 35154.68,
-      "avgPrice": "49.01",
-      "currentPrice": "44.32",
-      "pl": "-164875.47"
-    },
-    {
-      "symbol": "ED",
-      "qty": -14824.89,
-      "avgPrice": "107.71",
-      "currentPrice": "117.95",
-      "pl": "-163666.84"
-    },
-    {
-      "symbol": "GGG",
-      "qty": 20917.92,
-      "avgPrice": "79.87",
-      "currentPrice": "72.25",
-      "pl": "-159394.59"
-    },
-    {
-      "symbol": "ZTS",
-      "qty": 66320.21,
-      "avgPrice": "76.65",
-      "currentPrice": "79.04",
-      "pl": "158505.29"
-    },
-    {
-      "symbol": "EBAY",
-      "qty": -70553.68,
-      "avgPrice": "106.76",
-      "currentPrice": "109.00",
-      "pl": "-158040.24"
-    },
-    {
-      "symbol": "MRK",
-      "qty": 18145.23,
-      "avgPrice": "149.78",
-      "currentPrice": "141.10",
-      "pl": "-157500.60"
-    },
-    {
-      "symbol": "VRTX",
-      "qty": 5586.62,
-      "avgPrice": "547.59",
-      "currentPrice": "519.73",
-      "pl": "-155643.13"
-    },
-    {
-      "symbol": "DAL",
-      "qty": -156804.64,
-      "avgPrice": "82.25",
-      "currentPrice": "83.23",
-      "pl": "-153668.55"
-    },
-    {
-      "symbol": "TAP",
-      "qty": 39513.27,
-      "avgPrice": "42.49",
-      "currentPrice": "38.61",
-      "pl": "-153311.50"
-    },
-    {
-      "symbol": "CNO",
-      "qty": -54078.3,
-      "avgPrice": "54.06",
-      "currentPrice": "56.89",
-      "pl": "-153041.58"
-    },
-    {
-      "symbol": "CMCSA",
-      "qty": 121251.71,
-      "avgPrice": "26.61",
-      "currentPrice": "25.35",
-      "pl": "-152777.16"
-    },
-    {
-      "symbol": "PHM",
-      "qty": 69806.38,
-      "avgPrice": "129.33",
-      "currentPrice": "127.15",
-      "pl": "-152177.91"
-    },
-    {
-      "symbol": "PAYX",
-      "qty": 14550.6,
-      "avgPrice": "124.74",
-      "currentPrice": "114.31",
-      "pl": "-151762.80"
-    },
-    {
-      "symbol": "NRG",
-      "qty": -15478.19,
-      "avgPrice": "111.78",
-      "currentPrice": "101.53",
-      "pl": "150138.42"
-    },
-    {
-      "symbol": "SNX",
-      "qty": -23268.74,
-      "avgPrice": "243.19",
-      "currentPrice": "236.75",
-      "pl": "149850.71"
-    },
-    {
-      "symbol": "DE",
-      "qty": -24639.33,
-      "avgPrice": "647.10",
-      "currentPrice": "653.14",
-      "pl": "-148821.56"
+      "symbol": "TREX",
+      "qty": -33652.97,
+      "avgPrice": "47.27",
+      "currentPrice": "53.87",
+      "pl": "-222109.60"
     },
     {
       "symbol": "PFE",
-      "qty": -207208.75,
+      "qty": -207208.9,
       "avgPrice": "27.97",
-      "currentPrice": "28.27",
-      "pl": "-145046.13"
+      "currentPrice": "28.61",
+      "pl": "-215497.26"
     },
     {
-      "symbol": "INSP",
-      "qty": -28008.52,
-      "avgPrice": "61.47",
-      "currentPrice": "56.31",
-      "pl": "144523.98"
+      "symbol": "MTH",
+      "qty": -22896.24,
+      "avgPrice": "71.98",
+      "currentPrice": "62.81",
+      "pl": "209958.50"
     },
     {
-      "symbol": "BC",
-      "qty": -20282.81,
-      "avgPrice": "81.25",
-      "currentPrice": "73.72",
-      "pl": "142993.83"
+      "symbol": "ILMN",
+      "qty": -26393.52,
+      "avgPrice": "223.22",
+      "currentPrice": "215.53",
+      "pl": "202966.21"
     },
     {
-      "symbol": "LHX",
-      "qty": -22483.45,
-      "avgPrice": "261.58",
-      "currentPrice": "267.92",
-      "pl": "-142545.06"
-    },
-    {
-      "symbol": "LEN",
-      "qty": 19283.56,
-      "avgPrice": "87.59",
-      "currentPrice": "80.26",
-      "pl": "-141348.47"
-    },
-    {
-      "symbol": "AWK",
-      "qty": 11902.73,
-      "avgPrice": "139.91",
-      "currentPrice": "150.94",
-      "pl": "141285.41"
-    },
-    {
-      "symbol": "TTC",
-      "qty": 19691.75,
-      "avgPrice": "99.09",
-      "currentPrice": "106.21",
-      "pl": "140205.28"
-    },
-    {
-      "symbol": "LW",
-      "qty": -41072.73,
-      "avgPrice": "54.80",
-      "currentPrice": "51.05",
-      "pl": "138415.09"
-    },
-    {
-      "symbol": "ALK",
-      "qty": -37874.17,
-      "avgPrice": "41.56",
-      "currentPrice": "38.05",
-      "pl": "132938.33"
+      "symbol": "CPRT",
+      "qty": 56286.79,
+      "avgPrice": "33.26",
+      "currentPrice": "29.66",
+      "pl": "-202632.43"
     },
     {
       "symbol": "TMO",
       "qty": 2729.21,
       "avgPrice": "628.26",
-      "currentPrice": "676.96",
-      "pl": "132912.38"
+      "currentPrice": "702.50",
+      "pl": "202616.47"
     },
     {
-      "symbol": "RJF",
-      "qty": 9941.7,
-      "avgPrice": "176.08",
-      "currentPrice": "162.87",
-      "pl": "-131329.84"
+      "symbol": "LPX",
+      "qty": -31682.84,
+      "avgPrice": "72.62",
+      "currentPrice": "78.56",
+      "pl": "-197700.89"
+    },
+    {
+      "symbol": "PAYC",
+      "qty": 10909.32,
+      "avgPrice": "229.62",
+      "currentPrice": "247.08",
+      "pl": "194404.03"
+    },
+    {
+      "symbol": "AR",
+      "qty": 253531.2,
+      "avgPrice": "37.90",
+      "currentPrice": "38.64",
+      "pl": "187613.09"
+    },
+    {
+      "symbol": "ED",
+      "qty": -14824.91,
+      "avgPrice": "107.71",
+      "currentPrice": "119.38",
+      "pl": "-184866.57"
+    },
+    {
+      "symbol": "RLI",
+      "qty": 29227.38,
+      "avgPrice": "66.43",
+      "currentPrice": "66.84",
+      "pl": "180332.96"
+    },
+    {
+      "symbol": "ODFL",
+      "qty": -10722.66,
+      "avgPrice": "201.17",
+      "currentPrice": "184.07",
+      "pl": "179926.26"
+    },
+    {
+      "symbol": "PEP",
+      "qty": -101542.89,
+      "avgPrice": "143.14",
+      "currentPrice": "141.37",
+      "pl": "179730.92"
+    },
+    {
+      "symbol": "LNC",
+      "qty": -253525.23,
+      "avgPrice": "41.91",
+      "currentPrice": "41.21",
+      "pl": "177467.66"
+    },
+    {
+      "symbol": "PNFP",
+      "qty": -38289.83,
+      "avgPrice": "101.34",
+      "currentPrice": "96.24",
+      "pl": "176133.24"
+    },
+    {
+      "symbol": "CART",
+      "qty": -32828.06,
+      "avgPrice": "51.78",
+      "currentPrice": "57.11",
+      "pl": "-174973.55"
+    },
+    {
+      "symbol": "BSX",
+      "qty": 35154.71,
+      "avgPrice": "49.01",
+      "currentPrice": "44.09",
+      "pl": "-172961.17"
+    },
+    {
+      "symbol": "ATR",
+      "qty": 19601.24,
+      "avgPrice": "134.75",
+      "currentPrice": "143.07",
+      "pl": "172294.89"
+    },
+    {
+      "symbol": "IT",
+      "qty": -8822.16,
+      "avgPrice": "202.78",
+      "currentPrice": "183.40",
+      "pl": "170973.49"
+    },
+    {
+      "symbol": "AWK",
+      "qty": 11902.74,
+      "avgPrice": "139.91",
+      "currentPrice": "153.38",
+      "pl": "170328.19"
+    },
+    {
+      "symbol": "ALK",
+      "qty": -37874.2,
+      "avgPrice": "41.56",
+      "currentPrice": "37.08",
+      "pl": "169676.40"
+    },
+    {
+      "symbol": "GOLF",
+      "qty": 22950.38,
+      "avgPrice": "89.41",
+      "currentPrice": "82.20",
+      "pl": "-165472.25"
+    },
+    {
+      "symbol": "SNX",
+      "qty": -23268.76,
+      "avgPrice": "243.19",
+      "currentPrice": "236.08",
+      "pl": "165440.89"
+    },
+    {
+      "symbol": "PHM",
+      "qty": 69806.43,
+      "avgPrice": "129.33",
+      "currentPrice": "126.98",
+      "pl": "-164045.11"
+    },
+    {
+      "symbol": "MHK",
+      "qty": -12088.86,
+      "avgPrice": "134.07",
+      "currentPrice": "147.46",
+      "pl": "-161869.83"
+    },
+    {
+      "symbol": "EBAY",
+      "qty": -70553.73,
+      "avgPrice": "106.76",
+      "currentPrice": "109.05",
+      "pl": "-161568.04"
+    },
+    {
+      "symbol": "GGG",
+      "qty": 20917.94,
+      "avgPrice": "79.87",
+      "currentPrice": "72.20",
+      "pl": "-160440.60"
+    },
+    {
+      "symbol": "CMCSA",
+      "qty": 121251.8,
+      "avgPrice": "26.61",
+      "currentPrice": "25.29",
+      "pl": "-160052.38"
+    },
+    {
+      "symbol": "SLAB",
+      "qty": -37888.39,
+      "avgPrice": "218.08",
+      "currentPrice": "222.30",
+      "pl": "-159889.01"
+    },
+    {
+      "symbol": "REZI",
+      "qty": -91623.89,
+      "avgPrice": "19.28",
+      "currentPrice": "21.01",
+      "pl": "-158509.33"
+    },
+    {
+      "symbol": "LEN",
+      "qty": 19283.57,
+      "avgPrice": "87.59",
+      "currentPrice": "79.51",
+      "pl": "-155811.25"
     },
     {
       "symbol": "CR",
       "qty": 10272.03,
       "avgPrice": "206.08",
-      "currentPrice": "218.55",
-      "pl": "130660.17"
+      "currentPrice": "220.71",
+      "pl": "152847.86"
     },
     {
-      "symbol": "PGR",
-      "qty": -44041.69,
-      "avgPrice": "223.81",
-      "currentPrice": "226.57",
-      "pl": "-121555.06"
+      "symbol": "BC",
+      "qty": -20282.83,
+      "avgPrice": "81.25",
+      "currentPrice": "73.27",
+      "pl": "152121.21"
     },
     {
-      "symbol": "RNG",
-      "qty": -35285.45,
-      "avgPrice": "67.08",
-      "currentPrice": "70.40",
-      "pl": "-121029.10"
+      "symbol": "JXN",
+      "qty": 199602.56,
+      "avgPrice": "131.46",
+      "currentPrice": "131.33",
+      "pl": "151697.95"
     },
     {
-      "symbol": "DCI",
-      "qty": 17314.47,
-      "avgPrice": "92.43",
-      "currentPrice": "85.51",
-      "pl": "-119816.14"
+      "symbol": "MOS",
+      "qty": -77516.21,
+      "avgPrice": "23.80",
+      "currentPrice": "21.88",
+      "pl": "148831.13"
     },
     {
-      "symbol": "VST",
-      "qty": -25437.1,
-      "avgPrice": "135.44",
-      "currentPrice": "131.01",
-      "pl": "112686.36"
+      "symbol": "RJF",
+      "qty": 9941.71,
+      "avgPrice": "176.08",
+      "currentPrice": "161.15",
+      "pl": "-148429.67"
     },
     {
-      "symbol": "DXCM",
-      "qty": 17926.95,
-      "avgPrice": "91.06",
-      "currentPrice": "84.82",
-      "pl": "-111864.14"
+      "symbol": "NRG",
+      "qty": -15478.2,
+      "avgPrice": "111.78",
+      "currentPrice": "101.78",
+      "pl": "146268.98"
+    },
+    {
+      "symbol": "TTC",
+      "qty": 19691.77,
+      "avgPrice": "99.09",
+      "currentPrice": "106.24",
+      "pl": "140796.13"
+    },
+    {
+      "symbol": "TAP",
+      "qty": 39513.3,
+      "avgPrice": "42.49",
+      "currentPrice": "38.93",
+      "pl": "-140667.36"
+    },
+    {
+      "symbol": "HLI",
+      "qty": 12779.49,
+      "avgPrice": "128.27",
+      "currentPrice": "138.56",
+      "pl": "139935.43"
+    },
+    {
+      "symbol": "MRK",
+      "qty": 18145.24,
+      "avgPrice": "149.78",
+      "currentPrice": "142.72",
+      "pl": "-128105.42"
+    },
+    {
+      "symbol": "PAYX",
+      "qty": 14550.61,
+      "avgPrice": "124.74",
+      "currentPrice": "116.02",
+      "pl": "-126881.36"
+    },
+    {
+      "symbol": "INSP",
+      "qty": -28008.54,
+      "avgPrice": "61.47",
+      "currentPrice": "56.94",
+      "pl": "126878.70"
     },
     {
       "symbol": "JLL",
       "qty": -4944.31,
       "avgPrice": "387.21",
-      "currentPrice": "364.60",
-      "pl": "111790.86"
+      "currentPrice": "361.90",
+      "pl": "125140.58"
+    },
+    {
+      "symbol": "CNO",
+      "qty": -54078.33,
+      "avgPrice": "54.06",
+      "currentPrice": "56.34",
+      "pl": "-123298.60"
     },
     {
       "symbol": "HUBB",
       "qty": 7781.93,
       "avgPrice": "465.32",
-      "currentPrice": "449.47",
-      "pl": "-110659.00"
-    },
-    {
-      "symbol": "CHTR",
-      "qty": 30372.93,
-      "avgPrice": "150.30",
-      "currentPrice": "146.86",
-      "pl": "-104482.88"
-    },
-    {
-      "symbol": "BRO",
-      "qty": -142186.83,
-      "avgPrice": "74.62",
-      "currentPrice": "73.75",
-      "pl": "96687.05"
-    },
-    {
-      "symbol": "STZ",
-      "qty": 13553.72,
-      "avgPrice": "136.51",
-      "currentPrice": "143.60",
-      "pl": "96095.90"
-    },
-    {
-      "symbol": "HLI",
-      "qty": 12779.48,
-      "avgPrice": "128.27",
-      "currentPrice": "135.07",
-      "pl": "95334.94"
-    },
-    {
-      "symbol": "WCC",
-      "qty": -10166.42,
-      "avgPrice": "336.52",
-      "currentPrice": "327.64",
-      "pl": "90277.82"
-    },
-    {
-      "symbol": "PAYC",
-      "qty": 10909.31,
-      "avgPrice": "229.62",
-      "currentPrice": "237.42",
-      "pl": "89019.96"
-    },
-    {
-      "symbol": "TMUS",
-      "qty": 8902.52,
-      "avgPrice": "181.57",
-      "currentPrice": "170.31",
-      "pl": "-88936.20"
+      "currentPrice": "448.74",
+      "pl": "-116339.89"
     },
     {
       "symbol": "BYD",
-      "qty": -19525.08,
+      "qty": -19525.1,
       "avgPrice": "80.79",
-      "currentPrice": "76.24",
-      "pl": "88839.12"
+      "currentPrice": "74.86",
+      "pl": "115783.82"
     },
     {
-      "symbol": "UAL",
-      "qty": -13529.76,
-      "avgPrice": "113.57",
-      "currentPrice": "107.18",
-      "pl": "86455.17"
+      "symbol": "LHX",
+      "qty": -22483.46,
+      "avgPrice": "261.58",
+      "currentPrice": "266.46",
+      "pl": "-109719.30"
     },
     {
-      "symbol": "XOM",
-      "qty": -89936.05,
-      "avgPrice": "164.05",
-      "currentPrice": "162.11",
-      "pl": "81841.81"
+      "symbol": "DXCM",
+      "qty": 17926.96,
+      "avgPrice": "91.06",
+      "currentPrice": "85.09",
+      "pl": "-107023.94"
     },
     {
-      "symbol": "EVR",
-      "qty": -5411.22,
-      "avgPrice": "289.23",
-      "currentPrice": "301.90",
-      "pl": "-73376.15"
-    },
-    {
-      "symbol": "DOV",
-      "qty": 7951.25,
-      "avgPrice": "203.08",
-      "currentPrice": "211.39",
-      "pl": "70130.02"
-    },
-    {
-      "symbol": "XYZ",
-      "qty": -34509.35,
-      "avgPrice": "81.38",
-      "currentPrice": "79.51",
-      "pl": "64532.49"
+      "symbol": "STZ",
+      "qty": 13553.73,
+      "avgPrice": "136.51",
+      "currentPrice": "143.89",
+      "pl": "100026.56"
     },
     {
       "symbol": "PFGC",
-      "qty": -18373.06,
+      "qty": -18373.07,
       "avgPrice": "105.78",
-      "currentPrice": "109.29",
-      "pl": "-64489.44"
-    },
-    {
-      "symbol": "GM",
-      "qty": -52513.82,
-      "avgPrice": "86.80",
-      "currentPrice": "85.62",
-      "pl": "61966.30"
-    },
-    {
-      "symbol": "IFF",
-      "qty": -35300.64,
-      "avgPrice": "85.41",
-      "currentPrice": "83.69",
-      "pl": "60717.11"
-    },
-    {
-      "symbol": "LYV",
-      "qty": -13395.22,
-      "avgPrice": "184.59",
-      "currentPrice": "189.09",
-      "pl": "-60278.48"
+      "currentPrice": "111.19",
+      "pl": "-99398.32"
     },
     {
       "symbol": "APD",
       "qty": -5600.85,
       "avgPrice": "304.25",
-      "currentPrice": "314.77",
-      "pl": "-58920.92"
+      "currentPrice": "320.99",
+      "pl": "-93758.26"
     },
     {
-      "symbol": "IEX",
-      "qty": 9406.16,
-      "avgPrice": "232.95",
-      "currentPrice": "239.19",
-      "pl": "58694.46"
+      "symbol": "ZTS",
+      "qty": 66320.25,
+      "avgPrice": "76.65",
+      "currentPrice": "78.00",
+      "pl": "89532.34"
     },
     {
-      "symbol": "BALL",
-      "qty": 27590.24,
-      "avgPrice": "64.22",
-      "currentPrice": "66.00",
-      "pl": "54628.67"
+      "symbol": "UAL",
+      "qty": -13529.77,
+      "avgPrice": "113.57",
+      "currentPrice": "106.99",
+      "pl": "89025.88"
+    },
+    {
+      "symbol": "LW",
+      "qty": -41072.76,
+      "avgPrice": "54.80",
+      "currentPrice": "52.36",
+      "pl": "84609.88"
+    },
+    {
+      "symbol": "WCC",
+      "qty": -10166.43,
+      "avgPrice": "336.52",
+      "currentPrice": "328.52",
+      "pl": "81331.43"
+    },
+    {
+      "symbol": "MCD",
+      "qty": 8080.63,
+      "avgPrice": "270.62",
+      "currentPrice": "278.60",
+      "pl": "79674.99"
+    },
+    {
+      "symbol": "LYV",
+      "qty": -13395.23,
+      "avgPrice": "184.59",
+      "currentPrice": "190.51",
+      "pl": "-79299.75"
+    },
+    {
+      "symbol": "DOV",
+      "qty": 7951.26,
+      "avgPrice": "203.08",
+      "currentPrice": "212.16",
+      "pl": "76252.54"
     },
     {
       "symbol": "CLX",
-      "qty": -16326.95,
+      "qty": -16326.96,
       "avgPrice": "105.64",
-      "currentPrice": "108.91",
-      "pl": "-53389.14"
+      "currentPrice": "110.16",
+      "pl": "-73797.88"
     },
     {
-      "symbol": "DT",
-      "qty": 35838.27,
-      "avgPrice": "49.05",
-      "currentPrice": "47.64",
-      "pl": "-50531.96"
+      "symbol": "DAL",
+      "qty": -156804.76,
+      "avgPrice": "82.25",
+      "currentPrice": "82.71",
+      "pl": "-72130.19"
     },
     {
-      "symbol": "PENN",
-      "qty": 200834.04,
-      "avgPrice": "18.26",
-      "currentPrice": "18.50",
-      "pl": "48200.17"
+      "symbol": "GPN",
+      "qty": -51572.24,
+      "avgPrice": "94.03",
+      "currentPrice": "95.34",
+      "pl": "-67559.63"
     },
     {
-      "symbol": "GE",
-      "qty": -10884.43,
-      "avgPrice": "341.32",
-      "currentPrice": "337.01",
-      "pl": "46911.89"
+      "symbol": "BALL",
+      "qty": 27590.26,
+      "avgPrice": "64.22",
+      "currentPrice": "66.39",
+      "pl": "65388.91"
+    },
+    {
+      "symbol": "EVR",
+      "qty": -5411.22,
+      "avgPrice": "289.23",
+      "currentPrice": "300.26",
+      "pl": "-64501.79"
+    },
+    {
+      "symbol": "CHTR",
+      "qty": 30372.95,
+      "avgPrice": "150.30",
+      "currentPrice": "152.30",
+      "pl": "60745.90"
+    },
+    {
+      "symbol": "TMUS",
+      "qty": 8902.53,
+      "avgPrice": "181.57",
+      "currentPrice": "173.62",
+      "pl": "-59468.89"
+    },
+    {
+      "symbol": "PRMB",
+      "qty": -211536.39,
+      "avgPrice": "23.02",
+      "currentPrice": "23.17",
+      "pl": "-57114.83"
     },
     {
       "symbol": "ORLY",
-      "qty": -23782.26,
+      "qty": -23782.28,
       "avgPrice": "90.68",
-      "currentPrice": "92.65",
-      "pl": "-46851.05"
+      "currentPrice": "93.08",
+      "pl": "-57077.46"
+    },
+    {
+      "symbol": "XYZ",
+      "qty": -34509.38,
+      "avgPrice": "81.38",
+      "currentPrice": "79.81",
+      "pl": "54179.72"
     },
     {
       "symbol": "ATO",
-      "qty": 9481.9,
+      "qty": 9481.91,
       "avgPrice": "167.82",
-      "currentPrice": "171.60",
-      "pl": "46176.86"
+      "currentPrice": "172.11",
+      "pl": "51012.67"
     },
     {
       "symbol": "ADSK",
       "qty": 6573.2,
       "avgPrice": "254.42",
-      "currentPrice": "247.66",
-      "pl": "-44434.80"
-    },
-    {
-      "symbol": "RAMP",
-      "qty": -50370.26,
-      "avgPrice": "37.63",
-      "currentPrice": "38.50",
-      "pl": "-43822.13"
-    },
-    {
-      "symbol": "DPZ",
-      "qty": 8858.44,
-      "avgPrice": "346.86",
-      "currentPrice": "351.69",
-      "pl": "42786.27"
-    },
-    {
-      "symbol": "TXT",
-      "qty": -35099.44,
-      "avgPrice": "82.11",
-      "currentPrice": "83.32",
-      "pl": "-42470.32"
-    },
-    {
-      "symbol": "BR",
-      "qty": 10447.97,
-      "avgPrice": "184.31",
-      "currentPrice": "180.66",
-      "pl": "-38135.10"
-    },
-    {
-      "symbol": "MTCH",
-      "qty": 41726.22,
-      "avgPrice": "41.52",
-      "currentPrice": "42.42",
-      "pl": "37553.60"
-    },
-    {
-      "symbol": "ADI",
-      "qty": -42778.15,
-      "avgPrice": "370.04",
-      "currentPrice": "369.19",
-      "pl": "36361.42"
-    },
-    {
-      "symbol": "AMZN",
-      "qty": 88403.03,
-      "avgPrice": "262.07",
-      "currentPrice": "262.48",
-      "pl": "36245.24"
-    },
-    {
-      "symbol": "CHRW",
-      "qty": 11150.52,
-      "avgPrice": "142.25",
-      "currentPrice": "145.48",
-      "pl": "36016.18"
-    },
-    {
-      "symbol": "KHC",
-      "qty": -65740.53,
-      "avgPrice": "25.27",
-      "currentPrice": "24.81",
-      "pl": "30240.64"
-    },
-    {
-      "symbol": "VAC",
-      "qty": -26361.26,
-      "avgPrice": "113.45",
-      "currentPrice": "112.34",
-      "pl": "29261.00"
-    },
-    {
-      "symbol": "JNJ",
-      "qty": 5983.73,
-      "avgPrice": "271.70",
-      "currentPrice": "265.81",
-      "pl": "-27166.14"
-    },
-    {
-      "symbol": "MLM",
-      "qty": 3082.11,
-      "avgPrice": "532.25",
-      "currentPrice": "540.03",
-      "pl": "26537.00"
-    },
-    {
-      "symbol": "GPN",
-      "qty": -51572.2,
-      "avgPrice": "94.03",
-      "currentPrice": "93.53",
-      "pl": "25786.10"
-    },
-    {
-      "symbol": "RMD",
-      "qty": 7748.91,
-      "avgPrice": "232.45",
-      "currentPrice": "235.12",
-      "pl": "25648.89"
-    },
-    {
-      "symbol": "LNC",
-      "qty": -253525.05,
-      "avgPrice": "41.91",
-      "currentPrice": "42.01",
-      "pl": "-25352.51"
-    },
-    {
-      "symbol": "MCD",
-      "qty": 8080.62,
-      "avgPrice": "270.62",
-      "currentPrice": "271.82",
-      "pl": "24888.32"
-    },
-    {
-      "symbol": "ALL",
-      "qty": 6200.97,
-      "avgPrice": "259.11",
-      "currentPrice": "261.72",
-      "pl": "22571.53"
-    },
-    {
-      "symbol": "CPNG",
-      "qty": -147809.84,
-      "avgPrice": "16.44",
-      "currentPrice": "16.29",
-      "pl": "22171.48"
-    },
-    {
-      "symbol": "ITW",
-      "qty": 5679.34,
-      "avgPrice": "282.12",
-      "currentPrice": "285.71",
-      "pl": "20388.82"
-    },
-    {
-      "symbol": "CDNS",
-      "qty": 5074.71,
-      "avgPrice": "315.92",
-      "currentPrice": "312.13",
-      "pl": "-19233.14"
-    },
-    {
-      "symbol": "OLN",
-      "qty": -89127.17,
-      "avgPrice": "17.37",
-      "currentPrice": "16.95",
-      "pl": "18716.71"
-    },
-    {
-      "symbol": "GDDY",
-      "qty": 17333.17,
-      "avgPrice": "100.52",
-      "currentPrice": "101.50",
-      "pl": "16986.50"
+      "currentPrice": "246.87",
+      "pl": "-49627.67"
     },
     {
       "symbol": "FCNCA",
       "qty": -1717.69,
       "avgPrice": "2180.96",
-      "currentPrice": "2188.09",
-      "pl": "-16129.11"
+      "currentPrice": "2149.98",
+      "pl": "49332.09"
     },
     {
-      "symbol": "CBU",
-      "qty": 26149.57,
-      "avgPrice": "62.53",
-      "currentPrice": "61.92",
-      "pl": "-15951.24"
+      "symbol": "ALL",
+      "qty": 6200.97,
+      "avgPrice": "259.11",
+      "currentPrice": "265.93",
+      "pl": "48677.65"
     },
     {
-      "symbol": "CMG",
-      "qty": -48148.99,
-      "avgPrice": "38.02",
-      "currentPrice": "38.34",
-      "pl": "-15407.68"
+      "symbol": "GDDY",
+      "qty": 17333.18,
+      "avgPrice": "100.52",
+      "currentPrice": "103.30",
+      "pl": "48186.24"
     },
     {
-      "symbol": "POST",
-      "qty": 26118.55,
-      "avgPrice": "82.38",
-      "currentPrice": "82.76",
-      "pl": "9925.05"
+      "symbol": "IFF",
+      "qty": -35300.67,
+      "avgPrice": "85.41",
+      "currentPrice": "84.10",
+      "pl": "46243.88"
     },
     {
-      "symbol": "CRNX",
-      "qty": -48381.93,
-      "avgPrice": "84.78",
-      "currentPrice": "84.95",
-      "pl": "-8224.93"
+      "symbol": "OLN",
+      "qty": -89127.24,
+      "avgPrice": "17.37",
+      "currentPrice": "16.65",
+      "pl": "45454.89"
+    },
+    {
+      "symbol": "IEX",
+      "qty": 9406.17,
+      "avgPrice": "232.95",
+      "currentPrice": "237.75",
+      "pl": "45149.62"
+    },
+    {
+      "symbol": "CDNS",
+      "qty": 5074.71,
+      "avgPrice": "315.92",
+      "currentPrice": "307.10",
+      "pl": "-44758.95"
+    },
+    {
+      "symbol": "RAMP",
+      "qty": -50370.3,
+      "avgPrice": "37.63",
+      "currentPrice": "38.50",
+      "pl": "-43822.16"
+    },
+    {
+      "symbol": "VRTX",
+      "qty": 5586.62,
+      "avgPrice": "547.59",
+      "currentPrice": "539.87",
+      "pl": "-43128.71"
+    },
+    {
+      "symbol": "TXT",
+      "qty": -35099.47,
+      "avgPrice": "82.11",
+      "currentPrice": "83.26",
+      "pl": "-40364.39"
+    },
+    {
+      "symbol": "PENN",
+      "qty": 200834.19,
+      "avgPrice": "18.26",
+      "currentPrice": "18.46",
+      "pl": "40166.84"
+    },
+    {
+      "symbol": "DE",
+      "qty": -24639.35,
+      "avgPrice": "647.10",
+      "currentPrice": "645.51",
+      "pl": "39176.56"
+    },
+    {
+      "symbol": "DPZ",
+      "qty": 8858.45,
+      "avgPrice": "346.86",
+      "currentPrice": "351.25",
+      "pl": "38888.58"
     },
     {
       "symbol": "BF/B",
-      "qty": 64536.68,
+      "qty": 64536.73,
       "avgPrice": "28.51",
-      "currentPrice": "28.63",
-      "pl": "7744.40"
+      "currentPrice": "29.11",
+      "pl": "38722.04"
     },
     {
-      "symbol": "PRMB",
-      "qty": -211536.24,
-      "avgPrice": "23.02",
-      "currentPrice": "22.87",
-      "pl": "6346.09"
+      "symbol": "RMD",
+      "qty": 7748.91,
+      "avgPrice": "232.45",
+      "currentPrice": "236.41",
+      "pl": "35645.00"
     },
     {
-      "symbol": "AME",
-      "qty": 6491.15,
-      "avgPrice": "241.98",
-      "currentPrice": "242.89",
-      "pl": "5906.95"
+      "symbol": "AMZN",
+      "qty": 88403.09,
+      "avgPrice": "262.07",
+      "currentPrice": "262.47",
+      "pl": "35361.24"
+    },
+    {
+      "symbol": "GE",
+      "qty": -10884.44,
+      "avgPrice": "341.32",
+      "currentPrice": "338.16",
+      "pl": "34394.82"
+    },
+    {
+      "symbol": "VST",
+      "qty": -25437.12,
+      "avgPrice": "135.44",
+      "currentPrice": "134.14",
+      "pl": "33068.26"
+    },
+    {
+      "symbol": "MLM",
+      "qty": 3082.12,
+      "avgPrice": "532.25",
+      "currentPrice": "541.60",
+      "pl": "31375.95"
+    },
+    {
+      "symbol": "CBU",
+      "qty": 26149.58,
+      "avgPrice": "62.53",
+      "currentPrice": "61.35",
+      "pl": "-30856.51"
+    },
+    {
+      "symbol": "AMD",
+      "qty": -29770.72,
+      "avgPrice": "456.75",
+      "currentPrice": "457.75",
+      "pl": "-29919.57"
+    },
+    {
+      "symbol": "VAC",
+      "qty": -26361.28,
+      "avgPrice": "113.45",
+      "currentPrice": "112.41",
+      "pl": "27415.73"
+    },
+    {
+      "symbol": "DCI",
+      "qty": 17314.48,
+      "avgPrice": "92.43",
+      "currentPrice": "90.87",
+      "pl": "-27010.59"
+    },
+    {
+      "symbol": "BR",
+      "qty": 10447.98,
+      "avgPrice": "184.31",
+      "currentPrice": "182.14",
+      "pl": "-22672.12"
+    },
+    {
+      "symbol": "CHRW",
+      "qty": 11150.53,
+      "avgPrice": "142.25",
+      "currentPrice": "144.24",
+      "pl": "22189.55"
+    },
+    {
+      "symbol": "CPNG",
+      "qty": -147809.95,
+      "avgPrice": "16.44",
+      "currentPrice": "16.59",
+      "pl": "-22171.49"
+    },
+    {
+      "symbol": "KHC",
+      "qty": -65740.57,
+      "avgPrice": "25.27",
+      "currentPrice": "25.55",
+      "pl": "-18407.36"
+    },
+    {
+      "symbol": "JNJ",
+      "qty": 5983.74,
+      "avgPrice": "271.70",
+      "currentPrice": "267.53",
+      "pl": "-16874.14"
+    },
+    {
+      "symbol": "DT",
+      "qty": 35838.3,
+      "avgPrice": "49.05",
+      "currentPrice": "49.51",
+      "pl": "16485.62"
+    },
+    {
+      "symbol": "ITW",
+      "qty": 5679.34,
+      "avgPrice": "282.12",
+      "currentPrice": "284.52",
+      "pl": "13630.42"
     },
     {
       "symbol": "UHS",
       "qty": -9301.03,
       "avgPrice": "176.19",
-      "currentPrice": "176.57",
-      "pl": "-5301.58"
+      "currentPrice": "174.65",
+      "pl": "12556.39"
     },
     {
       "symbol": "DHI",
-      "qty": 12744.22,
+      "qty": 12744.23,
       "avgPrice": "148.97",
-      "currentPrice": "148.16",
-      "pl": "-3823.27"
+      "currentPrice": "147.73",
+      "pl": "-9303.29"
+    },
+    {
+      "symbol": "MTCH",
+      "qty": 41726.25,
+      "avgPrice": "41.52",
+      "currentPrice": "41.31",
+      "pl": "-8762.51"
+    },
+    {
+      "symbol": "CRNX",
+      "qty": -48381.97,
+      "avgPrice": "84.78",
+      "currentPrice": "84.95",
+      "pl": "-8224.93"
+    },
+    {
+      "symbol": "POST",
+      "qty": 26118.57,
+      "avgPrice": "82.38",
+      "currentPrice": "82.67",
+      "pl": "7574.39"
+    },
+    {
+      "symbol": "XOM",
+      "qty": -89936.12,
+      "avgPrice": "164.05",
+      "currentPrice": "163.06",
+      "pl": "-3597.44"
     },
     {
       "symbol": "BLK",
       "qty": 1398.62,
       "avgPrice": "1166.62",
-      "currentPrice": "1166.45",
-      "pl": "-237.77"
+      "currentPrice": "1167.61",
+      "pl": "1384.64"
+    },
+    {
+      "symbol": "AME",
+      "qty": 6491.16,
+      "avgPrice": "241.98",
+      "currentPrice": "242.15",
+      "pl": "1103.50"
+    },
+    {
+      "symbol": "CMG",
+      "qty": -48149.02,
+      "avgPrice": "38.02",
+      "currentPrice": "38.01",
+      "pl": "481.49"
     },
     {
       "symbol": "ASGN",
-      "qty": -81690.39,
+      "qty": -81690.45,
       "avgPrice": "32.50",
       "currentPrice": "32.50",
       "pl": "0.00"
     },
     {
       "symbol": "MMC",
-      "qty": -86185.7,
+      "qty": -86185.76,
       "avgPrice": "194.67",
       "currentPrice": "194.67",
       "pl": "0.00"
     },
     {
       "symbol": "WYND",
-      "qty": -22228.74,
+      "qty": -22228.75,
       "avgPrice": "73.12",
       "currentPrice": "73.12",
       "pl": "0.00"
@@ -18378,183 +18384,187 @@
     },
     {
       "time": "2026-09-29",
-      "value": 1520067894.29
+      "value": 1520068660.03
     },
     {
       "time": "2026-09-30",
-      "value": 1519449306.97
+      "value": 1519449704.83
     },
     {
       "time": "2026-10-01",
-      "value": 1524685596.85
+      "value": 1524686159.11
     },
     {
       "time": "2026-10-02",
-      "value": 1530027345.34
+      "value": 1530026373.25
     },
     {
       "time": "2026-10-05",
-      "value": 1533546682.05
+      "value": 1533547065.06
     },
     {
       "time": "2026-10-06",
-      "value": 1533981010.12
+      "value": 1533982212.49
     },
     {
       "time": "2026-10-07",
-      "value": 1537750134.51
+      "value": 1537750141.58
     },
     {
       "time": "2026-10-08",
-      "value": 1543760844.63
+      "value": 1543760602.63
     },
     {
       "time": "2026-10-09",
-      "value": 1543883146.85
+      "value": 1543883910.56
     },
     {
       "time": "2026-10-12",
-      "value": 1546367477.61
+      "value": 1546368633.05
     },
     {
       "time": "2026-10-13",
-      "value": 1547166789.5
+      "value": 1547167393.35
     },
     {
       "time": "2026-10-14",
-      "value": 1547039338.34
+      "value": 1547038922.71
     },
     {
       "time": "2026-10-15",
-      "value": 1537794838.64
+      "value": 1537794806.21
     },
     {
       "time": "2026-10-16",
-      "value": 1539076339.57
+      "value": 1539076350.24
     },
     {
       "time": "2026-10-19",
-      "value": 1545004287.06
+      "value": 1545003920.48
     },
     {
       "time": "2026-10-20",
-      "value": 1540838989.58
+      "value": 1540838662.12
     },
     {
       "time": "2026-10-21",
-      "value": 1539003149.25
+      "value": 1539001723.53
     },
     {
       "time": "2026-10-22",
-      "value": 1530420943.91
+      "value": 1530420090.13
     },
     {
       "time": "2026-10-23",
-      "value": 1524569457.79
+      "value": 1524568288.76
     },
     {
       "time": "2026-10-26",
-      "value": 1525798251.41
+      "value": 1525799361.61
     },
     {
       "time": "2026-10-27",
-      "value": 1528166871.5
+      "value": 1528166943.25
     },
     {
       "time": "2026-10-28",
-      "value": 1520178827.91
+      "value": 1520178003.99
     },
     {
       "time": "2026-10-29",
-      "value": 1507092883.46
+      "value": 1507092313.06
     },
     {
       "time": "2026-10-30",
-      "value": 1513324170.8
+      "value": 1513323262.12
     },
     {
       "time": "2026-11-02",
-      "value": 1513823774.91
+      "value": 1513822565.75
     },
     {
       "time": "2026-11-03",
-      "value": 1517647814.62
+      "value": 1517646541.42
     },
     {
       "time": "2026-11-04",
-      "value": 1509395701.56
+      "value": 1509395943.03
     },
     {
       "time": "2026-11-05",
-      "value": 1503791456.99
+      "value": 1503791671.81
     },
     {
       "time": "2026-11-06",
-      "value": 1506175301.52
+      "value": 1506174821.34
     },
     {
       "time": "2026-11-09",
-      "value": 1503075263.65
+      "value": 1503074962.67
     },
     {
       "time": "2026-11-10",
-      "value": 1506182574.9
+      "value": 1506182953.13
     },
     {
       "time": "2026-11-11",
-      "value": 1511995516.15
+      "value": 1511995727.34
     },
     {
       "time": "2026-11-12",
-      "value": 1524810156.48
+      "value": 1524811112.19
     },
     {
       "time": "2026-11-13",
-      "value": 1526853431.78
+      "value": 1526852267.46
     },
     {
       "time": "2026-11-16",
-      "value": 1527587353.5
+      "value": 1527586319.87
     },
     {
       "time": "2026-11-17",
-      "value": 1535486829.42
+      "value": 1535486952.53
     },
     {
       "time": "2026-11-18",
-      "value": 1537087104.6
+      "value": 1537087382.59
     },
     {
       "time": "2026-11-19",
-      "value": 1537446007.87
+      "value": 1537446914.7
     },
     {
       "time": "2026-11-20",
-      "value": 1537731884.83
+      "value": 1537730645.37
     },
     {
       "time": "2026-11-23",
-      "value": 1530898223.54
+      "value": 1530897913.37
     },
     {
       "time": "2026-11-24",
-      "value": 1532866714.18
+      "value": 1532865373.34
     },
     {
       "time": "2026-11-25",
-      "value": 1528388662.89
+      "value": 1528387651.84
     },
     {
       "time": "2026-11-27",
-      "value": 1530892816.77
+      "value": 1530893245.9
     },
     {
       "time": "2026-11-30",
-      "value": 1525984587.47
+      "value": 1525984915.7
     },
     {
       "time": "2026-12-01",
-      "value": 1527791542.52
+      "value": 1527791928.39
+    },
+    {
+      "time": "2026-12-02",
+      "value": 1528474596.48
     }
   ],
   "order": 0,
