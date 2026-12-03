@@ -15,6 +15,8 @@ export const CONTACT = {
   instagramHandle: "@quarcc.mtl",
   linkedin: "https://www.linkedin.com/company/quarcc/",
   linkedinHandle: "/company/quarcc",
+  x: "https://x.com/quarccmtl",
+  xHandle: "@quarccmtl",
   discord: "https://discord.gg/Zum75d7Ppp",
   discordHandle: "discord.gg/Zum75d7Ppp",
   github: "https://github.com/QUARCC-Umbrella",
@@ -41,6 +43,7 @@ export const COMMUNITY = [
   { href: CONTACT.discord, label: "Discord" },
   { href: CONTACT.linkedin, label: "LinkedIn" },
   { href: CONTACT.instagram, label: "Instagram" },
+  { href: CONTACT.x, label: "X" },
   { href: CONTACT.github, label: "GitHub" },
 ];
 
@@ -79,7 +82,7 @@ export const organizationSchema = {
     addressCountry: "CA",
   },
   parentOrganization: { "@type": "CollegeOrUniversity", name: "Concordia University" },
-  sameAs: [CONTACT.instagram, CONTACT.linkedin, CONTACT.github],
+  sameAs: [CONTACT.instagram, CONTACT.linkedin, CONTACT.x, CONTACT.github],
 };
 
 export const websiteSchema = {

@@ -146,6 +146,7 @@ export function linkLabel(url?: string) {
   if (url.includes("instagram.com")) return "Instagram";
   if (url.includes("github.com")) return "GitHub";
   if (url.includes("linkedin.com")) return "LinkedIn";
+  if (url.includes("x.com") || url.includes("twitter.com")) return "X";
   if (url.includes("discord")) return "Discord";
   return "Details";
 }

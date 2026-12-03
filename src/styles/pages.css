@@ -931,6 +931,114 @@ a.compete__row:hover {
   padding-top: 40px;
 }
 
+/* ================= Sponsor ================= */
+
+.sponsor-stats {
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.sponsor-placements {
+  padding-top: 56px;
+}
+
+.sponsor-offers,
+.sponsor-subjects,
+.sponsor-proof {
+  padding-top: 84px;
+}
+
+.sponsor-offers .path-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sponsor-offers .path-card__rows {
+  margin: auto 0 0;
+  padding-top: 26px;
+}
+
+.sponsor-subject {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 32px 30px;
+}
+
+.sponsor-subject__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sponsor-subject__num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
+
+.sponsor-subject h3 {
+  margin-top: 14px;
+  font-size: 34px;
+  line-height: 1.06;
+}
+
+.sponsor-subject__body {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.sponsor-subject__foot {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.sponsor-subject__proof {
+  margin-top: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(239, 230, 214, 0.78);
+}
+
+.sponsor-subject .half__link {
+  margin-top: 14px;
+}
+
+.sponsor-proof .compete__feature h3 {
+  margin-top: 14px;
+}
+
+.sponsor-speakers__head {
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sponsor-speaker-row {
+  align-items: center;
+}
+
+.sponsor-speaker-row__who {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sponsor-speaker-row__role {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.sponsor-speakers__more .compete__name {
+  color: var(--text-muted);
+}
+
 /* ================= Events ================= */
 
 .events-upcoming {
@@ -1743,6 +1851,18 @@ summary:hover .more-toggle::before {
   padding-top: 120px;
 }
 
+.join-channels {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.join-channels .channel {
+  padding: 24px 20px 26px;
+}
+
+.join-channels .channel__value {
+  font-size: 16px;
+}
+
 .channel {
   display: block;
   padding: 26px 26px 28px;
@@ -2094,6 +2214,10 @@ summary:hover .more-toggle::before {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .join-channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 960px) {
@@ -2156,7 +2280,8 @@ summary:hover .more-toggle::before {
   }
 
   .teams-stats,
-  .trophy-stats {
+  .trophy-stats,
+  .sponsor-stats {
     margin-top: 0;
   }
 
@@ -2270,6 +2395,9 @@ summary:hover .more-toggle::before {
   .about-offer,
   .about-halves,
   .about-faq,
+  .sponsor-offers,
+  .sponsor-subjects,
+  .sponsor-proof,
   .events-speakers,
   .events-past,
   .blog-archive,
@@ -2369,5 +2497,29 @@ summary:hover .more-toggle::before {
   .fc-card__link,
   .event-row__link {
     padding-block: 8px;
+  }
+
+  .sponsor-placements {
+    padding-top: 32px;
+  }
+
+  .sponsor-subject {
+    padding: 26px 22px 24px;
+  }
+
+  .sponsor-subject h3 {
+    font-size: 28px;
+  }
+
+  .sponsor-speakers__head {
+    padding: 16px 20px;
+  }
+
+  .sponsor-speaker-row {
+    align-items: flex-start;
+  }
+
+  .join-channels {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,23 +1,119 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionHead from "../components/SectionHead.astro";
-import FaqList from "../components/FaqList.astro";
-import OfferSection from "../components/OfferSection.astro";
-import { getAboutContent, getFaq } from "../lib/content";
-import { SITE_URL, absoluteUrl, breadcrumbSchema } from "../lib/site";
+import PlacementsRibbon from "../components/PlacementsRibbon.astro";
+import AsciiArt from "../components/AsciiArt.astro";
+import { eventEnd, getEvents } from "../lib/content";
+import { ORG_ID, PARTNER_MAILTO, SITE_URL, absoluteUrl, breadcrumbSchema } from "../lib/site";
 
-const about = await getAboutContent();
-const faq = await getFaq();
+type Event = CollectionEntry<"events">["data"];
+type SpeakerEvent = Event & { speaker: NonNullable<Event["speaker"]> };
 
-// Sponsor page: a copy of About (same content, from src/content/about) under its own URL.
+const events: Event[] = (await getEvents()).map((entry) => entry.data);
+const endTime = (event: Event) => new Date(eventEnd(event)).getTime() || 0;
+const speakers = events
+  .filter((event): event is SpeakerEvent => Boolean(event.speaker))
+  .sort((a, b) => endTime(b) - endTime(a))
+  .slice(0, 4);
+
+const stats = [
+  { value: "350+", label: "cross-university members on Discord", accent: true },
+  { value: "50–75", label: "in-person turnout at weekly sessions" },
+  { value: "25", label: "quant, finance & tech placement firms" },
+  { value: "$13,000", label: "won at McGill FIAM, plus Cornell & McHacks" },
+];
+
+const offers = [
+  {
+    label: "Recruiting",
+    title: "Vetted résumé book & intros",
+    body: "Skip generic job boards. Get early access to our résumé book of STEM, CS, mathematics, and finance students—filterable by QRG research pod, live strategy work, and competition results.",
+    rows: [
+      ["Signal", "QRG leads, analysts & competition finalists"],
+      ["Disciplines", "CS, mathematics, engineering & finance"],
+      ["Delivery", "Early résumé drop + warm exec introductions"],
+    ],
+  },
+  {
+    label: "Technical talks",
+    title: "Desk deep-dives & workshops",
+    body: "Put your quants, traders, or engineers in front of 50–75 students in person at Concordia’s Hall Building. Lead a technical lecture, live workshop, or recruiting Q&A with students who already know the math.",
+    rows: [
+      ["Attendance", "50–75 in person · 350+ Discord reach"],
+      ["Past desks", "TDAM, National Bank, Mackenzie"],
+      ["Formats", "Desk lecture, coding workshop or panel"],
+    ],
+  },
+  {
+    label: "Research grants",
+    title: "Sponsored QRG research pods",
+    body: "Back a semester-long research pod or propose a quantitative problem statement. Your team gets first look at the working paper, benchmarks, open-source codebase, and the researchers who built it.",
+    rows: [
+      ["Deliverables", "Paper, reproducible benchmarks & code"],
+      ["Focus areas", "Optimization, alpha, NLP & risk modelling"],
+      ["Engagement", "Direct reviews with QRG leads"],
+    ],
+  },
+  {
+    label: "Competitions",
+    title: "Case judging & team backing",
+    body: "Guest-judge a trading challenge, author a custom quant case, or sponsor QUARCC teams competing at McGill FIAM, Cornell, HEC, and McHacks—watching candidates solve hard problems under time pressure.",
+    rows: [
+      ["Formats", "Case sponsor, guest judge or prize track"],
+      ["Footprint", "Cross-university Montreal quant talent"],
+      ["Signal", "Live evaluation on real technical problems"],
+    ],
+  },
+];
+
+const subjects = [
+  {
+    num: "01",
+    label: "Convex optimization",
+    title: "Structure-preserving interior-point solvers",
+    body: "QRG researchers build custom interior-point kernels for factor-risk QPs and CVaR/drawdown scenario models—retaining low-rank plus diagonal structure that general-purpose modelling layers discard.",
+    proof: "23.6 ms vs 1,165 ms (CVXPY) on 1,000-name QPs · 17–24× faster CVaR at 360k scenarios",
+    cta: "Read the paper",
+    href: "/research/factor-risk-quadratic-programming/",
+  },
+  {
+    num: "02",
+    label: "Systematic equities",
+    title: "Live daily-marked paper portfolios",
+    body: "Two active US equity paper books—a 326-name market-neutral fund at 180% gross and a 475-name monthly long-short book built on 147 cross-sectional characteristics, audited for delisting and borrow sensitivity.",
+    proof: "2 live daily-marked funds · 326 & 475 names · transparent out-of-sample factsheets",
+    cta: "Inspect live funds",
+    href: "/paper-fund/",
+  },
+  {
+    num: "03",
+    label: "Probabilistic modelling",
+    title: "Endogenous Markov state-switching",
+    body: "Stock-level regime-detection frameworks using three-state endogenous Markov models with time-varying transition probabilities, duration dependence, and heteroskedastic emissions.",
+    proof: "3-state endogenous HMMs · volatility clustering & probabilistic transition ranking",
+    cta: "Read the framework",
+    href: "/research/state-switching-theorem/",
+  },
+  {
+    num: "04",
+    label: "Applied ML & execution",
+    title: "Financial NLP, deep learning & HFT",
+    body: "Competition teams build temporal fusion transformers, regional LLMs fine-tuned on SEC 10-K and Form-4 filings without look-ahead bias, and automated market-making systems for HFT tracks.",
+    proof: "1st in National Bank HFT (McHacks XIII) · 2nd ($10k) & 4th ($3k) at McGill FIAM",
+    cta: "See competition results",
+    href: "/trophies/",
+  },
+];
+
 const schema = [
   {
     "@type": "WebPage",
     url: absoluteUrl("/sponsor/"),
     name: "Sponsor QUARCC",
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    about: { "@id": `${SITE_URL}/#organization` },
+    about: { "@id": ORG_ID },
   },
   breadcrumbSchema([
     { name: "Home", path: "/" },
@@ -27,62 +123,140 @@ const schema = [
 ---
 
 <BaseLayout
-  title="Sponsor QUARCC | Support a Student Quant Finance Club in Montreal"
-  description="Sponsor QUARCC, a student-run quantitative finance club in Montreal: back our speaker series, workshops, socials and research pods running live paper portfolios."
+  title="Sponsor QUARCC | Partner With Montreal's Student Quant Club"
+  description="Sponsor QUARCC to recruit vetted quantitative students across Montreal, host technical desk talks, fund QRG research pods, and back competition-winning teams."
   schema={schema}
 >
-  <PageHero title={about.hero.title} sub={about.hero.sub} />
+  <PageHero
+    title={["Back students", "shipping real quant work"]}
+    sub="QUARCC is Montreal’s cross-university quantitative finance club: 350+ students publishing optimization and regime-switching research, running live paper funds, and placing at North America’s toughest trading competitions."
+  >
+    <div class="hero-actions">
+      <a class="btn btn--cream btn--glow" href={PARTNER_MAILTO}>Sponsor QUARCC <span class="arrow">→</span></a>
+      <a class="btn btn--navy" href="/research/">Explore our research <span class="arrow">↗</span></a>
+    </div>
+  </PageHero>
 
-  <OfferSection offer={about.offer} headingId="offer-title">
-    <div class="about-panels">
-      <div class="terminal">
-        <div class="terminal__bar"><span class="dash-label">Club details</span></div>
-        <dl>
-          {about.clubDetails.map(([label, value]) => (
-            <>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </>
-          ))}
-        </dl>
-        <p class="terminal__prompt">[user@quarcc ~]$<span class="cursor" aria-hidden="true"></span></p>
-      </div>
-      <div class="status card">
-        <p class="dash-label">Project status</p>
-        <dl>
-          {about.projectStatus.map((item) => (
-            <div>
-              <dt>{item.label}</dt>
-              <dd class:list={{ "is-live": item.live }}>
-                {item.value.includes("@") ? <a href={`mailto:${item.value}`}>{item.value}</a> : item.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+  <section class="sponsor-stats" aria-label="Club reach and track record">
+    <div class="wrap">
+      <div class="stat-strip stat-strip--4">
+        {stats.map((stat) => (
+          <div class="stat stat--big">
+            <p class:list={["stat__big", { "is-accent": stat.accent }]}>{stat.value}</p>
+            <p class="stat__mono">{stat.label}</p>
+          </div>
+        ))}
       </div>
     </div>
-  </OfferSection>
+  </section>
 
-  <section class="section about-halves" aria-labelledby="halves-title">
+  <div class="sponsor-placements">
+    <PlacementsRibbon />
+  </div>
+
+  <section class="section sponsor-offers" id="what-we-offer" aria-labelledby="offers-title">
     <div class="wrap">
-      <SectionHead id="halves-title" title={about.halves.title} sub={about.halves.sub} />
+      <SectionHead
+        id="offers-title"
+        title={["What we offer", "our partners"]}
+        sub="Every partnership is built around high-signal access—connecting your desk directly with students who already code, model, and ship."
+      />
       <div class="grid grid-2">
-        {about.halves.cards.map((card) => (
-          <article class="card card--glow half">
-            <p class="label">{card.label}</p>
-            <h3>{card.title}</h3>
-            <p>{card.body}</p>
-            {card.href ? <a class="half__link" href={card.href}>{card.cta} <span class="arrow">→</span></a> : null}
+        {offers.map((offer) => (
+          <article class="card card--glow path-card">
+            <p class="label">{offer.label}</p>
+            <h3>{offer.title}</h3>
+            <p>{offer.body}</p>
+            <dl class="path-card__rows">
+              {offer.rows.map(([label, value]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section about-faq" aria-labelledby="faq-title">
+  <section class="section sponsor-subjects" id="subjects" aria-labelledby="subjects-title">
     <div class="wrap">
-      <h2 id="faq-title" class="faq-heading">{about.faqTitle}</h2>
-      <FaqList items={faq} />
+      <SectionHead
+        id="subjects-title"
+        title={["Desk-grade subjects,", "not textbook pitches"]}
+        sub="Our research pods, live paper funds, and competition teams tackle graduate- and desk-level quantitative engineering—and publish the benchmarks, failure modes, and code openly."
+      >
+        <a class="btn btn--navy" href="/research/">Read all research <span class="arrow">↗</span></a>
+      </SectionHead>
+      <div class="grid grid-2">
+        {subjects.map((subject) => (
+          <a class="card sponsor-subject" href={subject.href}>
+            <div class="sponsor-subject__top">
+              <p class="label">{subject.label}</p>
+              <span class="sponsor-subject__num" aria-hidden="true">{subject.num}</span>
+            </div>
+            <h3>{subject.title}</h3>
+            <p class="sponsor-subject__body">{subject.body}</p>
+            <div class="sponsor-subject__foot">
+              <p class="sponsor-subject__proof">{subject.proof}</p>
+              <span class="half__link">{subject.cta} <span class="arrow">→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section sponsor-proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <SectionHead
+        id="proof-title"
+        title={["Proven under pressure,", "trusted by real desks"]}
+        sub="From beating Ivy League teams in trading competitions to hosting heads of quantitative investing and algorithmic trading desks in Montreal."
+      />
+      <div class="panel compete">
+        <a class="compete__feature" href="/trophies/">
+          <div class="compete__art" aria-hidden="true"><AsciiArt variant="logo" seed={9} align="center" /></div>
+          <p class="label">Competition record</p>
+          <h3>Tested at North America’s toughest events</h3>
+          <p class="compete__summary">
+            Every semester, QUARCC teams take research out of notebooks and into live trading competitions and
+            48-hour HFT hackathons across Canada and the US.
+          </p>
+          <dl class="compete__stats">
+            <div>
+              <dt>3× 1st</dt>
+              <dd>McHacks XIII · incl. NBC HFT</dd>
+            </div>
+            <div>
+              <dt>$13k</dt>
+              <dd>McGill FIAM ’24–’25</dd>
+            </div>
+            <div>
+              <dt>3rd</dt>
+              <dd>Cornell Trading Competition</dd>
+            </div>
+          </dl>
+        </a>
+        <div class="compete__table">
+          <div class="sponsor-speakers__head"><span class="dash-label">Recent desk speakers</span></div>
+          {speakers.map((event) => (
+            <a class="compete__row sponsor-speaker-row" href="/events/">
+              <span class="sponsor-speaker-row__who">
+                <span class="compete__name">{event.speaker.name}</span>
+                <span class="sponsor-speaker-row__role">{event.speaker.role}</span>
+              </span>
+              <span class="compete__meta"><b>{event.speaker.org}</b></span>
+            </a>
+          ))}
+          <a class="compete__row sponsor-speakers__more" href="/events/">
+            <span class="compete__name">All speakers, workshops &amp; events</span>
+            <span class="compete__meta"><b>View schedule →</b></span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
