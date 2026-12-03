@@ -148,7 +148,7 @@ A GPU changes that. On a second machine, with a Ryzen 5 3600 limited to one BLAS
 - **Drawdown measures gain least.** CDaR is only 1.2–2.4× faster, with up to 61 iterations, and drawdown measures aren't batched.
 - **GPU results are narrow.** They come from one card on one machine and a few problem sizes.
 - **Synthetic data, one main machine.** Absolute times and ratios will differ elsewhere, and they vary with the data, as the table above shows.
-- **Computation, not investment results.** The [QUARCC Purple](/blog/quarcc-purple-market-neutral-us-equities) and [US Long-Short](/blog/us-long-short-portfolio) results were both solved with Clarabel, not with this method.
+- **Computation, not investment results.** The [QUARCC Purple](/research/quarcc-purple-market-neutral-us-equities) and [US Long-Short](/research/us-long-short-portfolio) results were both solved with Clarabel, not with this method.
 - **Factor-risk weights differ slightly.** Gaps near $5 \times 10^{-4}$ come mainly from the default quadratic soft-band penalty. Stopping at six iterations is 2.7–4.9× faster but leaves gaps up to $1.9 \times 10^{-2}$, which suits screening and warm starts only.
 - **Signs must be fixed in the factor-risk kernel.** Free-sign support selection with minimum positions still needs an outer ladder or a first-stage sign assignment.
 - **Coverage is partial.** Entropic value at risk, tracking-error constraints, and other measures that need exponential, power, or second-order cones are not supported, nor are integer constraints.

@@ -33,7 +33,7 @@ where $\mathrm{IC}^+_{\text{leg},t}$ is the leg's rank IC over the last 36 month
 
 The chart above shows the book's defining asymmetry. Rank IC is strongly positive in the short pool and slightly negative in the long pool, so the long floor binds in 82% of months before 2021 and 91% after. In the evaluation window, shorts contribute +44.8% a year and longs +9.8%, and longs mostly hedge the factor, beta, and industry exposure of the shorts.
 
-The skill also appears in the median stock and not the mean. The bottom quintile by score has a median return about 1.3 to 1.4% a month below the universe ($t = -3.5$), but its mean difference is zero ($t = 0.0$). Forecasts find typical losers, and rare large winners in the same names offset them. [QUARCC Purple](/blog/quarcc-purple-market-neutral-us-equities), which keeps a \$500 million floor on shorts, works in the same anomaly territory without access to those names.
+The skill also appears in the median stock and not the mean. The bottom quintile by score has a median return about 1.3 to 1.4% a month below the universe ($t = -3.5$), but its mean difference is zero ($t = 0.0$). Forecasts find typical losers, and rare large winners in the same names offset them. [QUARCC Purple](/research/quarcc-purple-market-neutral-us-equities), which keeps a \$500 million floor on shorts, works in the same anomaly territory without access to those names.
 
 ## Risk and construction
 
@@ -108,4 +108,4 @@ Three results stand out:
 
 - [Paper (PDF)](/papers/us-long-short-portfolio-2026.pdf)
 - [Paper-fund page](/paper-fund/us-long-short-equities)
-- [QUARCC Purple](/blog/quarcc-purple-market-neutral-us-equities)
+- [QUARCC Purple](/research/quarcc-purple-market-neutral-us-equities)

@@ -11,6 +11,7 @@ const channels = [
   { label: "Email", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
   { label: "Instagram", value: CONTACT.instagramHandle, href: CONTACT.instagram },
   { label: "LinkedIn", value: CONTACT.linkedinHandle, href: CONTACT.linkedin },
+  { label: "X", value: CONTACT.xHandle, href: CONTACT.x },
   { label: "Discord", value: CONTACT.discordHandle, href: CONTACT.discord },
 ];
 const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
@@ -96,7 +97,7 @@ const schema = [
   <section class="section join-contact" aria-labelledby="contact-title">
     <div class="wrap">
       <SectionHead id="contact-title" title={join.contact.title} sub={join.contact.sub} />
-      <div class="grid grid-4">
+      <div class="grid join-channels">
         {channels.map((channel) => (
           <a class="card channel" href={channel.href} {...external(channel.href)}>
             <span class="channel__top"><span class="label">{channel.label}</span><span aria-hidden="true">↗</span></span>

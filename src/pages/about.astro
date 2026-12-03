@@ -2,12 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionHead from "../components/SectionHead.astro";
-import FaqList from "../components/FaqList.astro";
-import { getAboutContent, getFaq } from "../lib/content";
+import OfferSection from "../components/OfferSection.astro";
+import { getAboutContent } from "../lib/content";
 import { SITE_URL, absoluteUrl, breadcrumbSchema } from "../lib/site";
 
 const about = await getAboutContent();
-const faq = await getFaq();
 
 const schema = [
   {
@@ -31,48 +30,35 @@ const schema = [
 >
   <PageHero title={about.hero.title} sub={about.hero.sub} />
 
-  <section class="section about-offer" aria-labelledby="offer-title">
-    <div class="wrap">
-      <SectionHead id="offer-title" title={about.offer.title} sub={about.offer.sub} />
-      <div class="grid grid-4 offer-cards">
-        {about.offer.cards.map((card) => (
-          <article class="card">
-            <p class="label">{card.label}</p>
-            <h3>{card.title}</h3>
-            <p>{card.body}</p>
-          </article>
-        ))}
+  <OfferSection offer={about.offer} headingId="offer-title">
+    <div class="about-panels">
+      <div class="terminal">
+        <div class="terminal__bar"><span class="dash-label">Club details</span></div>
+        <dl>
+          {about.clubDetails.map(([label, value]) => (
+            <>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </>
+          ))}
+        </dl>
+        <p class="terminal__prompt">[user@quarcc ~]$<span class="cursor" aria-hidden="true"></span></p>
       </div>
-
-      <div class="about-panels">
-        <div class="terminal">
-          <div class="terminal__bar"><span class="dash-label">Club details</span></div>
-          <dl>
-            {about.clubDetails.map(([label, value]) => (
-              <>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </>
-            ))}
-          </dl>
-          <p class="terminal__prompt">[user@quarcc ~]$<span class="cursor" aria-hidden="true"></span></p>
-        </div>
-        <div class="status card">
-          <p class="dash-label">Project status</p>
-          <dl>
-            {about.projectStatus.map((item) => (
-              <div>
-                <dt>{item.label}</dt>
-                <dd class:list={{ "is-live": item.live }}>
-                  {item.value.includes("@") ? <a href={`mailto:${item.value}`}>{item.value}</a> : item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      <div class="status card">
+        <p class="dash-label">Project status</p>
+        <dl>
+          {about.projectStatus.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd class:list={{ "is-live": item.live }}>
+                {item.value.includes("@") ? <a href={`mailto:${item.value}`}>{item.value}</a> : item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
-  </section>
+  </OfferSection>
 
   <section class="section about-halves" aria-labelledby="halves-title">
     <div class="wrap">
@@ -87,13 +73,6 @@ const schema = [
           </article>
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="section about-faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <h2 id="faq-title" class="faq-heading">{about.faqTitle}</h2>
-      <FaqList items={faq} />
     </div>
   </section>
 </BaseLayout>

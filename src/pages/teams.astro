@@ -8,6 +8,8 @@ import { CONTACT, ORG_ID, absoluteUrl, breadcrumbSchema } from "../lib/site";
 
 const teams = await getTeams();
 const isAlumni = (team: (typeof teams)[number]) => toContentSlug(team.id) === "alumni";
+// On these teams every card has the same role, which the section heading already says.
+const ROLE_IN_HEADING = ["executives", "qrg", "sma"];
 const current = teams.filter((team) => !isAlumni(team));
 const alumni = teams.filter(isAlumni).flatMap((team) => team.data.members);
 const person = (member: { name: string; linkedin: string }) => ({
@@ -79,7 +81,9 @@ const schema = [
           </p>
         ) : null}
         <div class="grid grid-4">
-          {team.data.members.map((member) => <MemberCard {...member} />)}
+          {team.data.members.map((member) => (
+            <MemberCard {...member} linkCard showRole={!ROLE_IN_HEADING.includes(toContentSlug(team.id))} />
+          ))}
         </div>
       </div>
     </section>

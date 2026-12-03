@@ -1,3 +1,4 @@
+import { THUMB_COLOR_IDS, THUMB_STYLE_IDS } from "./lib/thumbs";
 import { defineCollection, z } from "astro:content";
 
 const titleLines = z.array(z.string());
@@ -24,6 +25,10 @@ const blog = defineCollection({
       category: z.string().default("Research"),
       // Short slug-like name shown on the card thumbnail, e.g. "factor-risk-qp".
       label: z.string().optional(),
+      // Card thumbnail look (src/lib/thumbs.ts); either part can be left out.
+      thumbnail: z
+        .object({ style: z.enum(THUMB_STYLE_IDS).optional(), color: z.enum(THUMB_COLOR_IDS).optional() })
+        .optional(),
       tags: z.array(z.string()).default([]),
       draft: z.boolean().default(false),
       featured: z.boolean().default(false),

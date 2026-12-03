@@ -27,3 +27,35 @@ dist-ssr
 
 # local secrets
 .env
+.env.*
+!.env.example
+# Cloudflare Wrangler local secrets
+.dev.vars*
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Tool caches
+.eslintcache
+__pycache__/
+*.py[cod]
+
+# LaTeX build output (papers/build_papers.py); the PDFs in Public/papers stay tracked
+papers/*.aux
+papers/*.out
+papers/*.toc
+papers/*.fls
+papers/*.fdb_latexmk
+papers/*.synctex.gz
+papers/*.bbl
+papers/*.blg
+
+# Claude Code local settings and notes
+.claude/settings.local.json
+/Claude.md
+/CLAUDE.md
+
+# Design mockups and archives (kept locally, not in the repo)
+/new website look/
+*.zip

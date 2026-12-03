@@ -3,8 +3,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHead from "../components/SectionHead.astro";
 import MemberCard from "../components/MemberCard.astro";
 import AsciiArt from "../components/AsciiArt.astro";
-import FundCards from "../components/fund/FundCards.jsx";
+import ThumbArt from "../components/ThumbArt.astro";
+import FundLines from "../components/fund/FundLines.jsx";
+import OfferSection from "../components/OfferSection.astro";
+import GlobePanel from "../components/GlobePanel.astro";
+import PlacementsRibbon from "../components/PlacementsRibbon.astro";
 import {
+  getAboutContent,
   getHomeContent,
   getLatestBlogPosts,
   getPortfolios,
@@ -18,15 +23,41 @@ import { LIVE_FUNDS, byLiveOrder } from "../lib/funds";
 import { SITE_URL, absoluteUrl } from "../lib/site";
 
 const home = await getHomeContent();
-const posts = await getLatestBlogPosts(3);
+const about = await getAboutContent();
+const featuredPosts = await getLatestBlogPosts(2);
 const teams = await getTeams();
 const council = teams.find((team) => toContentSlug(team.id) === "executives")?.data.members ?? [];
 const trophies = (await gettrophies()).map((entry) => entry.data);
-const featured = trophies.find((trophy) => trophy.featured) ?? trophies[0];
+// The latest competition is the highlight; the table lists the rest, so each appears once.
+const [featured, ...otherTrophies] = trophies;
 const funds = (await getPortfolios())
   .map((entry) => ({ id: toContentSlug(entry.id), slug: toContentSlug(entry.id), ...entry.data }))
   .filter((portfolio) => LIVE_FUNDS.includes(portfolio.slug))
   .sort(byLiveOrder);
+
+// The hero chart only draws the last 3 months of daily marks (FundLines' WINDOW_MONTHS), so it gets
+// just those, with a month to spare, instead of each fund's full record and holdings. The full data
+// made the page about 600 KB bigger, which held up the hero cloud and the dots under the lines.
+type Mark = { date: string; fund: number };
+const dailyOf = (fund: (typeof funds)[number]): Mark[] =>
+  ((fund.factsheet as { series?: { daily?: Mark[] } } | undefined)?.series?.daily ?? []).filter(
+    (mark) => typeof mark?.date === "string" && Number.isFinite(mark.fund),
+  );
+const latestMark = Math.max(...funds.flatMap((fund) => dailyOf(fund).map((mark) => Date.parse(mark.date))));
+const chartFrom = new Date(Number.isFinite(latestMark) ? latestMark : Date.now());
+chartFrom.setUTCMonth(chartFrom.getUTCMonth() - 4);
+const heroFunds = funds.map((fund) => ({
+  id: fund.id,
+  slug: fund.slug,
+  name: fund.name,
+  factsheet: {
+    series: {
+      daily: dailyOf(fund)
+        .filter((mark) => Date.parse(mark.date) >= chartFrom.getTime())
+        .map(({ date, fund: value }) => ({ date, fund: value })),
+    },
+  },
+}));
 
 const schema = [
   {
@@ -45,53 +76,83 @@ const schema = [
   description="QUARCC is Montreal's student quant club: published research, live paper funds, trading competitions, workshops and a speaker series at Concordia University."
   schema={schema}
 >
+  <!-- The hero's dot cloud is drawn from this small density map; fetch it with the HTML. -->
+  <link slot="head" rel="preload" href="/images/home-hero-density.png" as="image" fetchpriority="high" />
   <section class="home-hero">
     <div class="home-hero__bg" aria-hidden="true"><AsciiArt variant="cloud" seed={5} /></div>
-    <div class="wrap home-hero__inner">
-      <div class="home-hero__halo" aria-hidden="true"></div>
-      <h1 class="home-hero__title">{home.hero.title[0]}<br /> {home.hero.title[1]}</h1>
-      <p class="home-hero__sub">{home.hero.sub}</p>
-      <div class="home-hero__actions">
-        <a class="btn btn--navy" href="/blog/">Explore the research</a>
-        <a class="btn btn--cream" href="/join/">Join QUARCC <span class="arrow">→</span></a>
+    <div class="home-hero__col">
+      <div class="home-hero__inner">
+        <h1 class="home-hero__title">{home.hero.title.join(" ")}</h1>
+        <div class="home-hero__actions">
+          <a class="btn btn--navy" href="/join/">Join QUARCC</a>
+          <a class="btn btn--cream btn--glow" href="/research/">Explore the research <span class="arrow">↗</span></a>
+        </div>
       </div>
     </div>
 
-    <div class="strategies">
-      <div class="strategies__head">
-        <h2>{home.strategies.title}</h2>
-        <a class="strategies__all" href="/paper-fund/">All strategies <span class="arrow">→</span></a>
-      </div>
-      <FundCards client:visible portfolios={funds} variant="compact" />
+    <div class="home-hero__strategies">
+      <!-- client:idle: the lines and their dots are painted without React (server markup plus
+           the prepaint script below), so React can wait until the hero cloud has drawn. -->
+      <FundLines client:idle portfolios={heroFunds} />
     </div>
+    <script>
+      // Paint the dots under the fund lines now, from the server-rendered markup; React redraws
+      // the same thing once it has loaded.
+      import { prepaintFills } from "../components/fund/asciiFillDraw.js";
+      prepaintFills();
+    </script>
   </section>
 
+  <PlacementsRibbon />
+
+  <OfferSection offer={about.offer} headingId="offer-title" cards={false} class="home-offer">
+    <dl slot="stats" class="offer-stats">
+      <div>
+        <dt>350+</dt>
+        <dd>Discord members</dd>
+      </div>
+      <div>
+        <dt>50–75</dt>
+        <dd>In-person turnout</dd>
+      </div>
+    </dl>
+    <GlobePanel slot="aside" />
+  </OfferSection>
+
   <section class="section home-research" aria-labelledby="research-title">
-    <div class="home-research__art" aria-hidden="true"><AsciiArt variant="logo" seed={7} align="center" /></div>
     <div class="wrap">
-      <SectionHead id="research-title" title={home.research.title} sub={home.research.sub} />
-      <div class="grid grid-3">
-        {posts.map((post) => (
-          <a class="card research-card" href={postUrl(post.id)}>
-            <p class="label">{post.data.category}</p>
-            <h3>{post.data.title}</h3>
-            <p>{post.data.description}</p>
-            <span class="research-card__path">{post.data.label ?? toContentSlug(post.id)}/ <span class="arrow">→</span></span>
+      <SectionHead id="research-title" title={home.research.title} sub={home.research.sub}>
+        <a class="btn btn--cream home-research__cta" href="/research/" data-glow-handoff>Read our research</a>
+      </SectionHead>
+      <div class="grid grid-2">
+        {featuredPosts.map((post, index) => (
+          <a class="card paper-card" href={postUrl(post.id)}>
+            <div class="paper-card__art" aria-hidden="true"><ThumbArt slug={post.id} thumbnail={post.data.thumbnail} /></div>
+            <div class="paper-card__body">
+              <p class="label label--muted">{post.data.category}</p>
+              <h3>{post.data.title}</h3>
+              <div class="paper-card__foot">
+                <p>{post.data.description}</p>
+                <span class="btn btn--navy btn--sm">Read</span>
+              </div>
+            </div>
           </a>
         ))}
       </div>
-      <a class="btn btn--navy research-more" href="/blog/">Explore the research</a>
     </div>
   </section>
 
   <section class="section home-compete" aria-labelledby="compete-title">
     <div class="wrap">
-      <SectionHead id="compete-title" title={home.compete.title} sub={home.compete.sub} />
-      <div class="compete">
+      <SectionHead id="compete-title" title={home.compete.title} sub={home.compete.sub}>
+        <a class="btn btn--navy" href="/trophies/">All trophies <span class="arrow">↗</span></a>
+      </SectionHead>
+      <div class="panel compete">
         {featured ? (
           <a class="compete__feature" href="/trophies/">
+            <div class="compete__art" aria-hidden="true"><AsciiArt variant="logo" seed={9} align="center" /></div>
             <h3>{featured.title}</h3>
-            <p>{featured.summary} {featured.categories.length ? `Categories: ${featured.categories.join(", ")}.` : ""}</p>
+            <p class="compete__summary">{featured.summary} {featured.categories.length ? `Categories: ${featured.categories.join(", ")}.` : ""}</p>
             {featured.highlights.length ? (
               <dl class="compete__stats">
                 {featured.highlights.map((item) => (
@@ -105,11 +166,7 @@ const schema = [
           </a>
         ) : null}
         <div class="compete__table">
-          <div class="compete__row compete__row--head">
-            <span>Competition</span>
-            <span>Season · Result</span>
-          </div>
-          {trophies.slice(0, 5).map((trophy) => (
+          {otherTrophies.slice(0, 5).map((trophy) => (
             <a class="compete__row" href="/trophies/">
               <span class="compete__name">{trophy.title}</span>
               <span class="compete__meta">
@@ -124,9 +181,11 @@ const schema = [
 
   <section class="section home-people" aria-labelledby="people-title">
     <div class="wrap">
-      <SectionHead id="people-title" title={home.people.title} sub={home.people.sub} />
+      <SectionHead id="people-title" title={home.people.title} sub={home.people.sub}>
+        <a class="btn btn--navy" href="/teams/">Meet the teams <span class="arrow">↗</span></a>
+      </SectionHead>
       <div class="grid grid-4">
-        {council.map((member) => <MemberCard {...member} />)}
+        {council.map((member) => <MemberCard {...member} linkCard showRole={false} />)}
       </div>
     </div>
   </section>

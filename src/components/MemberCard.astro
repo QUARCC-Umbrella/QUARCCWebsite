@@ -8,9 +8,18 @@ interface Props {
   role: string;
   linkedin?: string;
   image?: string;
+  /** Make the whole card the LinkedIn link (home page) instead of showing a "LinkedIn" text link. */
+  linkCard?: boolean;
+  /** Hide the role line where it only repeats the section heading (e.g. "Research Lead" under "Research Leads"). */
+  showRole?: boolean;
 }
 
-const { name, role, linkedin, image } = Astro.props;
+const { name, role, linkedin, image, linkCard = false, showRole = true } = Astro.props;
+const wholeCard = linkCard && Boolean(linkedin);
+const Tag = wholeCard ? "a" : "article";
+const linkAttrs = wholeCard
+  ? { href: linkedin, target: "_blank", rel: "noopener noreferrer", "aria-label": `${name}, ${role}, on LinkedIn` }
+  : {};
 
 // A photo saved as src/assets/team/<name-slug>.jpg (or .jpeg/.png/.webp) replaces the
 // initials automatically, resized and optimised at build time. See that folder's README.
@@ -19,7 +28,7 @@ const slug = nameSlug(name);
 const photo = Object.entries(photos).find(([path]) => path.replace(/^.*\/|\.[a-z]+$/gi, "") === slug)?.[1].default;
 ---
 
-<article class="card member">
+<Tag class:list={["card member", { "member--link": wholeCard, "member--no-role": !showRole }]} {...linkAttrs}>
   <div class="avatar" aria-hidden="true">
     {photo ? (
       <Image src={photo} alt="" width={104} height={104} loading="lazy" />
@@ -30,12 +39,12 @@ const photo = Object.entries(photos).find(([path]) => path.replace(/^.*\/|\.[a-z
     )}
   </div>
   <h3 class="member__name">{name}</h3>
-  <p class="member__role">{role}</p>
-  {linkedin ? (
+  {showRole ? <p class="member__role">{role}</p> : null}
+  {linkedin && !wholeCard ? (
     <div class="member__links">
       <a class="is-accent" href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${name} on LinkedIn`}>
         LinkedIn<span class="ext">↗</span>
       </a>
     </div>
   ) : null}
-</article>
+</Tag>

@@ -15,23 +15,37 @@ export const CONTACT = {
   instagramHandle: "@quarcc.mtl",
   linkedin: "https://www.linkedin.com/company/quarcc/",
   linkedinHandle: "/company/quarcc",
-  discord: "https://discord.gg/9w7AZxP5",
-  discordHandle: "discord.gg/9w7AZxP5",
+  x: "https://x.com/quarccmtl",
+  xHandle: "@quarccmtl",
+  discord: "https://discord.gg/Zum75d7Ppp",
+  discordHandle: "discord.gg/Zum75d7Ppp",
   github: "https://github.com/QUARCC-Umbrella",
 };
 
-export const PARTNER_MAILTO = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Partnering with QUARCC")}`;
+// Sponsorship enquiries (the "Sponsor us" card and footer link) go to the research inbox.
+export const PARTNER_EMAIL = "research.quarcc@gmail.com";
+export const PARTNER_MAILTO = `mailto:${PARTNER_EMAIL}?subject=${encodeURIComponent("Sponsoring QUARCC")}`;
 
 export const NAV = [
   { href: "/paper-fund/", label: "Live Strategies" },
-  { href: "/blog/", label: "Papers" },
+  { href: "/research/", label: "Research" },
   { href: "/trophies/", label: "Trophies" },
   { href: "/events/", label: "Events" },
   { href: "/teams/", label: "Teams" },
   { href: "/about/", label: "About" },
+  { href: "/sponsor/", label: "Sponsor" },
 ];
 
 export const FOOTER_EXPLORE = [...NAV, { href: "/faq/", label: "FAQ" }];
+
+// External community links (footer and the header's dropdown card).
+export const COMMUNITY = [
+  { href: CONTACT.discord, label: "Discord" },
+  { href: CONTACT.linkedin, label: "LinkedIn" },
+  { href: CONTACT.instagram, label: "Instagram" },
+  { href: CONTACT.x, label: "X" },
+  { href: CONTACT.github, label: "GitHub" },
+];
 
 export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();
@@ -68,7 +82,7 @@ export const organizationSchema = {
     addressCountry: "CA",
   },
   parentOrganization: { "@type": "CollegeOrUniversity", name: "Concordia University" },
-  sameAs: [CONTACT.instagram, CONTACT.linkedin, CONTACT.github],
+  sameAs: [CONTACT.instagram, CONTACT.linkedin, CONTACT.x, CONTACT.github],
 };
 
 export const websiteSchema = {

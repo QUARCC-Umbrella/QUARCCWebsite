@@ -1,11 +1,4 @@
 @font-face {
-  font-family: "Geist Serif";
-  src: url("/fonts/GeistSerif-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Geist";
   src: url("/fonts/Geist-Variable.woff2") format("woff2");
   font-weight: 100 900;
@@ -21,7 +14,7 @@
 
 .fx,
 .fxi {
-  --fx-serif: "Geist Serif", "Times New Roman", serif;
+  --fx-serif: "QUARCCSUFFIX", "QUARCCSUFFIX Fallback", "Times New Roman", serif;
   --fx-sans: "Geist", system-ui, sans-serif;
   --fx-mono: "Geist Mono", ui-monospace, monospace;
   --fx-fund: #d1baff;
@@ -54,7 +47,7 @@
 .fxi h2 {
   font-family: var(--fx-serif);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--serif-tracking);
   color: #fafafa;
 }
 
@@ -1000,6 +993,7 @@ a.fxi-row:hover .fxi-name strong {
 
 .fxi-name strong {
   font-family: var(--fx-serif);
+  letter-spacing: var(--serif-tracking);
   font-size: 1.3rem;
   font-weight: 400;
   line-height: 1.15;
@@ -1096,7 +1090,7 @@ a.fxi-row:hover .fxi-name strong {
      content and hides the edge once the table is scrolled to its end. */
   .fx-scroll {
     background:
-      linear-gradient(to left, var(--bg, #0a060e) 40%, rgba(10, 6, 14, 0)) right center / 24px 100% no-repeat local,
-      radial-gradient(farthest-side at 100% 50%, rgba(178, 68, 208, 0.28), rgba(178, 68, 208, 0)) right center / 14px 100% no-repeat scroll;
+      linear-gradient(to left, var(--bg, #08060a) 40%, rgba(5, 4, 6, 0)) right center / 24px 100% no-repeat local,
+      radial-gradient(farthest-side at 100% 50%, rgba(178, 68, 208, 0.112), rgba(178, 68, 208, 0)) right center / 14px 100% no-repeat scroll;
   }
 }
