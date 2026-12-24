@@ -60,3 +60,5 @@ The site crops it to a circle and resizes it at build time, so any reasonably si
 - `william-cielen.jpg` (William Cielen)
 - `shiri-rosen.jpg` (Shiri Rosen)
 - `thomas-ballard.jpg` (Thomas Ballard)
+- `huzaifa-fareed.jpg` (Huzaifa Fareed)
+- `derek-gallagher.jpg` (Derek Gallagher)
