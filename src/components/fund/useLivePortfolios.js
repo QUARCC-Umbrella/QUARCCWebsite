@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { portfolioFeedUrl } from "../../lib/portfolioFeed.js";
 
-// Start from the build-time snapshot, then poll the live API (or the same-origin
-// /portfolios.json snapshot) and merge whatever it returns over each entry.
+// Start from the build-time data, then poll the live feed and merge whatever it
+// returns over each entry.
 export default function useLivePortfolios(initial) {
   const [portfolios, setPortfolios] = useState(initial);
 
@@ -27,7 +27,7 @@ export default function useLivePortfolios(initial) {
           }),
         );
       } catch {
-        // Keep the checked-in snapshot.
+        // Keep the build-time data.
       }
     }
 

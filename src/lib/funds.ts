@@ -1,5 +1,4 @@
-// Content entries in src/content/portfolios that are published as live funds.
-// Any other entries in that folder are not published as live funds.
+// Slugs in the live feed that are published as live funds. Others are ignored.
 // Listed in display order.
 export const LIVE_FUNDS = ["us-long-short-equities", "market-neutral-us-equities"];
 

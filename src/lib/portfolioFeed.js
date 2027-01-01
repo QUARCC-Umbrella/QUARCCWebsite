@@ -1,9 +1,8 @@
-// The configured live API serves /portfolios. Without one, read the checked-in
-// snapshot, which needs its extension: Amplify treats an extensionless path as a
-// directory, so /portfolios redirects to /portfolios/ and 404s.
-export const SNAPSHOT_URL = "/portfolios.json";
+// Written by the live pipeline in quant-fund after each US close. Set
+// PUBLIC_PAPER_FUND_API_BASE to read from a running live API instead.
+const FEED_URL = "https://quarcc-live-feed.s3.us-east-1.amazonaws.com/portfolios.json";
 
 export function portfolioFeedUrl() {
   const configured = import.meta.env.PUBLIC_PAPER_FUND_API_BASE;
-  return configured ? `${configured.replace(/\/$/, "")}/portfolios` : SNAPSHOT_URL;
+  return configured ? `${configured.replace(/\/$/, "")}/portfolios` : FEED_URL;
 }
