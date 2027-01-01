@@ -1,5 +1,7 @@
 import { THUMB_COLOR_IDS, THUMB_STYLE_IDS } from "./lib/thumbs";
 import { defineCollection, z } from "astro:content";
+import { LIVE_FUNDS } from "./lib/funds";
+import { portfolioFeedUrl } from "./lib/portfolioFeed.js";
 
 const titleLines = z.array(z.string());
 const headed = z.object({ title: titleLines, sub: z.string().default("") });
@@ -84,8 +86,21 @@ const teams = defineCollection({
   }),
 });
 
+// The live feed, read at build time. Any problem fails the build, which leaves the
+// last good deployment up instead of publishing a site without its funds.
+async function loadPortfolios() {
+  const response = await fetch(portfolioFeedUrl(), { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`Live feed ${response.url} returned ${response.status}`);
+  const { portfolios: items } = (await response.json()) as { portfolios: { slug: string }[] };
+  return LIVE_FUNDS.map((slug, order) => {
+    const item = items.find((entry) => entry.slug === slug);
+    if (!item) throw new Error(`Live feed has no "${slug}"`);
+    return { ...item, id: slug, order };
+  });
+}
+
 const portfolios = defineCollection({
-  type: "data",
+  loader: loadPortfolios,
   schema: z.object({
     name: z.string(),
     strategy: z.string(),

@@ -3,7 +3,7 @@
 Astro-based QUARCC website with:
 
 - file-based blog content in `src/content/blog`
-- local structured site data for teams, events, trophies, and portfolio fallbacks
+- local structured site data for teams, events, and trophies
 - static Astro pages and layouts
 - React islands only where interactivity is still useful (`AsciiLogoAnimation`, the fund pages in `src/components/fund/`)
 
@@ -23,7 +23,6 @@ npm run build
 - `src/content/teams/*.json`: team sections and members
 - `src/content/trophies/*.json`: trophy entries
 - `src/content/{home,about,join}`: page copy for home/about/join
-- `src/content/portfolios/*.json`: rendered paper-fund fallback snapshots
 
 ## Blog Frontmatter
 
@@ -51,16 +50,15 @@ The strategy pipeline, holdings and market-data service live in a separate
 service. This repo only renders the result. It currently serves two paper books:
 **QUARCC Market Neutral US Quant Fund** and **QUARCC US Long-Short Portfolio**.
 
-The site fetches:
+The site reads one public file, in the browser and at build time:
 
 ```text
-${PUBLIC_PAPER_FUND_API_BASE}/portfolios
+https://quarcc-live-feed.s3.us-east-1.amazonaws.com/portfolios.json
 ```
 
-Set `PUBLIC_PAPER_FUND_API_BASE` to the deployed paper-fund API. If it
-is unset, the page defaults to the same-origin `/portfolios.json` snapshot in
-`Public/portfolios.json`, and `src/content/portfolios/market-neutral-us-equities.json` is the
-build-time fallback.
+The pipeline repository uploads it after each US close and then starts an Amplify
+rebuild, so nothing is committed here. If the feed can't be read, the build fails
+and the last deployment stays up.
 
-The live service writes both files; the weekday Action in the pipeline repository
-commits them here when `WEBSITE_REPO_TOKEN` is configured.
+To read from a running paper-fund API instead, set `PUBLIC_PAPER_FUND_API_BASE`;
+the site then fetches `${PUBLIC_PAPER_FUND_API_BASE}/portfolios`.
